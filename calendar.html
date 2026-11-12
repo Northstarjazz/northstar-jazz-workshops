@@ -1124,11 +1124,12 @@ body.fh-menu-open .fh-item:nth-child(6) { transition-delay: 0.36s; }
       <span class="cal-key k-ens"><i></i>Ensembles</span>
       <span class="cal-key k-class"><i></i>Classes</span>
       <span class="cal-key k-vocal"><i></i>Vocal</span>
+      <span class="cal-key k-jam"><i></i>Jam sessions</span>
     </div>
   </div>
   <div id="calGrid"></div>
   <div class="cal-list" id="calList"></div>
-  <p class="cal-note">Our Second Sunday Jams are on pause while we look for a new room &mdash; <a href="/community-programs/jam-sessions">more here</a>. The schedule can occasionally shift; members always get changes by email. Questions? <a href="mailto:hello@northstarjazzworkshops.com">hello@northstarjazzworkshops.com</a>.</p>
+  <p class="cal-note">Our monthly jams meet the fourth Tuesday at MetroNOME Brewery in Saint Paul &mdash; free and open to all levels. The schedule can occasionally shift; members always get changes by email. Questions? <a href="mailto:hello@northstarjazzworkshops.com">hello@northstarjazzworkshops.com</a>.</p>
 </div></section>
 
 <script>
@@ -1142,7 +1143,8 @@ body.fh-menu-open .fh-item:nth-child(6) { transition-delay: 0.36s; }
     t12:["Ensemble 14 Rehearsal","ens"], t13:["Ensemble 5 Rehearsal","ens"], t14:["Ensemble 15 Rehearsal","ens"],
     t15:["Ensemble 6 Rehearsal","ens"], t16:["Ensemble 7 Rehearsal","ens"], t17:["Ensemble 8 Rehearsal","ens"],
     t18:["Foundations of Jazz 2","class"], t19:["Open Spaces Ensemble","class"], t20:["Foundations of Jazz 1","class"],
-    t21:["Jazz Singer's Playground","vocal"], t22:["Ensemble 4 Rehearsal","ens"]
+    t21:["Jazz Singer's Playground","vocal"], t22:["Ensemble 4 Rehearsal","ens"],
+    jam:["Monthly Jam \u00b7 MetroNOME Brewery, St.\u00a0Paul","jam"]
   };
   // key|dates  (2026, MM-DD) at fixed time
   var S = [
@@ -1170,7 +1172,8 @@ body.fh-menu-open .fh-item:nth-child(6) { transition-delay: 0.36s; }
     ["t18","17:30",["08-04","08-18","09-01","09-15","10-06","10-20"]],
     ["t20","17:30",["08-05","08-19","09-02","09-16","10-07","10-21"]],
     ["t19","19:45",["08-05","08-19","09-02","09-16","10-07","10-21"]],
-    ["t21","17:30",["08-10","08-24","09-14","09-28","10-12","10-26"]]
+    ["t21","17:30",["08-10","08-24","09-14","09-28","10-12","10-26"]],
+    ["jam","18:00",["10-27","11-24","12-22"]]
   ];
   var byDate = {};
   S.forEach(function(row){
