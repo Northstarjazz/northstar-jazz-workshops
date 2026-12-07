@@ -14,6 +14,9 @@ Going from the staging branch to production. In order.
    staging, catastrophic for production. Netlify adds no noindex of its own
    to branch deploys, which is why the file has to exist until this step.
 
+   **Delete `review.html` at the same time.** It is the internal walk-through
+   checklist, unlinked and noindexed, and has no business on the live site.
+
 4. **Delete the old pages** being replaced, and the six dead ones:
    `play.html`, `play-v2.html`, `play-v3.html`, `play-v2.backup.html`,
    `foundations.html`, `go.html`.

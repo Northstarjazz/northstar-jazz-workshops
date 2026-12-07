@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Review the new site — North Star Jazz Workshops</title>
+
+<!--
+     INTERNAL REVIEW PAGE. Not linked from anywhere, not in pages.json, not in
+     the sitemap. It exists so Ben can walk the whole site before switchover.
+
+     It is deliberately self-contained: no /css/nsjw.css, no /js/nsjw.js. A
+     broken stylesheet should never take down the tool you use to find broken
+     stylesheets.
+
+     DELETE THIS FILE AT SWITCHOVER, along with _headers. See SWITCHOVER.md.
+
+     Tick state lives in this browser's localStorage only. It is per-browser,
+     not shared, and clearing site data wipes it. That is fine for a checklist;
+     do not put anything in here you would be sad to lose.
+-->
+
+<style>
+  :root{
+    --charcoal:#3f3f3f; --red:#c6373e; --red-t:#93292e; --taupe:#dbd2c6;
+    --taupe-2:#d2c7b8; --mustard:#deab22; --olive-t:#4b5240;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--taupe); color:var(--charcoal);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header{background:var(--charcoal);color:var(--taupe);padding:38px 0 34px;border-bottom:3px solid var(--red)}
+  header h1{margin:0 0 10px;font-size:30px;letter-spacing:-.02em}
+  header p{margin:0;max-width:60ch;color:rgba(219,210,198,.82);font-size:15px}
+  .bar{
+    position:sticky;top:0;z-index:5;background:var(--taupe-2);
+    border-bottom:2px solid var(--charcoal);padding:12px 0;font-size:14px;
+  }
+  .bar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .count{font-weight:700}
+  button{
+    font:inherit;font-size:13px;padding:6px 12px;border:2px solid var(--charcoal);
+    background:transparent;color:var(--charcoal);border-radius:3px;cursor:pointer;
+  }
+  button:hover{background:var(--charcoal);color:var(--taupe)}
+  h2{
+    margin:42px 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--olive-t);
+  }
+  h2 + p.note{margin:0 0 14px;font-size:14px;color:rgba(63,63,63,.72)}
+  ul{list-style:none;margin:0;padding:0}
+  li{
+    display:flex;gap:14px;align-items:flex-start;
+    background:#e6dfd5;border:2px solid var(--charcoal);border-radius:4px;
+    padding:13px 16px;margin-bottom:9px;
+  }
+  li.done{opacity:.5}
+  li input{margin:4px 0 0;width:17px;height:17px;flex:0 0 auto;accent-color:var(--red-t);cursor:pointer}
+  .meta{flex:1;min-width:0}
+  .meta a{color:var(--red-t);font-weight:700;text-decoration:none;font-size:16px}
+  .meta a:hover{text-decoration:underline}
+  .path{font-size:12.5px;color:rgba(63,63,63,.6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .meta p{margin:4px 0 0;font-size:14px;color:rgba(63,63,63,.8)}
+  .flag{
+    display:inline-block;margin-top:6px;font-size:12px;font-weight:700;
+    background:var(--mustard);color:#3f3f3f;padding:2px 8px;border-radius:3px;
+  }
+  .open{background:#e6dfd5;border:2px solid var(--charcoal);border-radius:4px;padding:4px 22px 18px;margin:12px 0 0}
+  .open li{display:list-item;background:none;border:0;padding:0;margin:10px 0 0;font-size:14.5px}
+  .open{list-style:disc}
+  footer{padding:40px 0 70px;font-size:13.5px;color:rgba(63,63,63,.7)}
+  footer code{font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Review the new site</h1>
+    <p>Every page on the rebuild, in one list. Open each one, read it as a stranger
+      would, and tick it off. Ticks are saved in this browser only &mdash; they
+      won't follow you to your phone.</p>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <span class="count"><span id="n">0</span> of <span id="t">0</span> reviewed</span>
+  <button type="button" id="reset">Clear all ticks</button>
+  <span style="font-size:13px;color:rgba(63,63,63,.7)">Links open in a new tab.</span>
+</div></div>
+
+<div class="wrap">
+
+<h2>Core pages</h2>
+<p class="note">The ones most people actually land on. Read these hardest.</p>
+<ul data-list>
+  <li data-k="home"><input type="checkbox"><div class="meta">
+    <a href="/" target="_blank" rel="noopener">Home</a> <span class="path">/</span>
+    <p>The whole pitch in one page. Check the hero, the three program cards and the enquiry form.</p>
+  </div></li>
+  <li data-k="programs"><input type="checkbox"><div class="meta">
+    <a href="/programs" target="_blank" rel="noopener">Programs</a> <span class="path">/programs</span>
+    <p>The hub everything else hangs off. Every course listed here should still be running.</p>
+  </div></li>
+  <li data-k="ensembles"><input type="checkbox"><div class="meta">
+    <a href="/ensembles" target="_blank" rel="noopener">Ensembles</a> <span class="path">/ensembles</span>
+    <p>Venue now reads North Star HQ. Check the level descriptions and the sign-up widget.</p>
+  </div></li>
+  <li data-k="pl"><input type="checkbox"><div class="meta">
+    <a href="/private-lessons" target="_blank" rel="noopener">Private lessons</a> <span class="path">/private-lessons</span>
+    <p>Six booking widgets, four rate tiers, the instrument filter. Try the filter chips.</p>
+  </div></li>
+  <li data-k="instructors"><input type="checkbox"><div class="meta">
+    <a href="/instructors" target="_blank" rel="noopener">Instructors</a> <span class="path">/instructors</span>
+    <p>Twelve people. Read every bio &mdash; this is where stale facts hide.</p>
+  </div></li>
+  <li data-k="who"><input type="checkbox"><div class="meta">
+    <a href="/who-we-are" target="_blank" rel="noopener">Who we are</a> <span class="path">/who-we-are</span>
+    <p>The founding story. Still mentions Jazz Central as 2024 history, which is accurate.</p>
+  </div></li>
+  <li data-k="events"><input type="checkbox"><div class="meta">
+    <a href="/events" target="_blank" rel="noopener">Events</a> <span class="path">/events</span>
+    <p>Upcoming plus the archive of visiting artists.</p>
+    <span class="flag">Has a Pete James Johnson clinic in the archive</span>
+  </div></li>
+</ul>
+
+<h2>Courses</h2>
+<p class="note">Each one carries dates, tuition and a MyMusicStaff sign-up widget. Check the dates.</p>
+<ul data-list>
+  <li data-k="foj"><input type="checkbox"><div class="meta">
+    <a href="/foundations-of-jazz" target="_blank" rel="noopener">Foundations of Jazz</a> <span class="path">/foundations-of-jazz</span></div></li>
+  <li data-k="improv"><input type="checkbox"><div class="meta">
+    <a href="/improv-lab" target="_blank" rel="noopener">Improv Lab</a> <span class="path">/improv-lab</span></div></li>
+  <li data-k="guitar"><input type="checkbox"><div class="meta">
+    <a href="/jazz-guitar-foundations" target="_blank" rel="noopener">Jazz Guitar Foundations</a> <span class="path">/jazz-guitar-foundations</span></div></li>
+  <li data-k="jsp"><input type="checkbox"><div class="meta">
+    <a href="/jazz-singers-playground" target="_blank" rel="noopener">The Jazz Singer's Playground</a> <span class="path">/jazz-singers-playground</span></div></li>
+  <li data-k="open"><input type="checkbox"><div class="meta">
+    <a href="/open-spaces-ensemble" target="_blank" rel="noopener">Open Spaces Ensemble</a> <span class="path">/open-spaces-ensemble</span></div></li>
+  <li data-k="jssing"><input type="checkbox"><div class="meta">
+    <a href="/jam-session-skills-for-singers" target="_blank" rel="noopener">Jam Session Skills for Singers</a> <span class="path">/jam-session-skills-for-singers</span></div></li>
+</ul>
+
+<h2>Community and events</h2>
+<ul data-list>
+  <li data-k="jams"><input type="checkbox"><div class="meta">
+    <a href="/community-programs/jam-sessions" target="_blank" rel="noopener">Jam sessions</a> <span class="path">/community-programs/jam-sessions</span>
+    <p>Fourth Tuesday at MetroNOME. Check the day and the venue.</p></div></li>
+  <li data-k="njuclinic"><input type="checkbox"><div class="meta">
+    <a href="/clinic-new-jazz-underground" target="_blank" rel="noopener">New Jazz Underground clinic</a> <span class="path">/clinic-new-jazz-underground</span>
+    <p>9 January 2027.</p>
+    <span class="flag">Still needs the Eventbrite ticket URL</span></div></li>
+</ul>
+
+<h2>Paid search</h2>
+<ul data-list>
+  <li data-k="jlm"><input type="checkbox"><div class="meta">
+    <a href="/jazz-lessons-minneapolis" target="_blank" rel="noopener">Jazz lessons in Minneapolis</a> <span class="path">/jazz-lessons-minneapolis</span>
+    <p>Where ad traffic lands. The form captures UTMs and gclid and posts to the
+      MyMusicStaff thank-you page. Worth submitting a test enquiry.</p></div></li>
+</ul>
+
+<h2>Utility</h2>
+<p class="note">Nobody browses to these, but they are the pages people hit when something matters.</p>
+<ul data-list>
+  <li data-k="scholar"><input type="checkbox"><div class="meta">
+    <a href="/scholarship-fund" target="_blank" rel="noopener">Scholarship fund</a> <span class="path">/scholarship-fund</span></div></li>
+  <li data-k="policies"><input type="checkbox"><div class="meta">
+    <a href="/enrollment-policies" target="_blank" rel="noopener">Enrollment policies</a> <span class="path">/enrollment-policies</span>
+    <p>Billing, cancellations, withdrawals. The page you'll be quoted back at.</p></div></li>
+  <li data-k="tyform"><input type="checkbox"><div class="meta">
+    <a href="/thank-you-form" target="_blank" rel="noopener">Thank you (contact form)</a> <span class="path">/thank-you-form</span></div></li>
+  <li data-k="tymms"><input type="checkbox"><div class="meta">
+    <a href="/thank-you-mms" target="_blank" rel="noopener">Thank you (sign-up)</a> <span class="path">/thank-you-mms</span></div></li>
+  <li data-k="404"><input type="checkbox"><div class="meta">
+    <a href="/404" target="_blank" rel="noopener">Not found</a> <span class="path">/404</span></div></li>
+</ul>
+
+<h2>Still open</h2>
+<p class="note">Known gaps. None of these block a review pass, but they block going live.</p>
+<ul class="open">
+  <li>Two Pete James Johnson mentions left on purpose: his past clinic in the
+    events archive, and a line in Chris Graham's bio listing him among past
+    collaborators. Both are historical record &mdash; your call whether they stay.</li>
+  <li>The New Jazz Underground clinic has no ticket link yet.</li>
+  <li><code>/vocal-jazz-ensembles</code> currently redirects to <code>/ensembles</code>,
+    even though vocal ensembles are still active in MyMusicStaff. Worth deciding
+    before the redirects go live.</li>
+  <li>Nothing has been checked on a real phone. Browser resizing hasn't worked
+    reliably here, so the mobile pass needs your actual handset.</li>
+  <li>The BN Cringe Sans webfont licence covers northstarjazzworkshops.com only.
+    It is served from our own origin and must not be copied to another site.</li>
+  <li>Switchover steps live in <code>redesign/SWITCHOVER.md</code>. Deleting
+    <code>_headers</code> is part of it, and so is deleting this page.</li>
+</ul>
+
+<footer>
+  <p>This page is noindexed and unlinked. It is part of the staging branch only
+    &mdash; delete <code>redesign/review.html</code> at switchover.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var KEY = 'nsjw_review_v1';
+  var items = [].slice.call(document.querySelectorAll('li[data-k]'));
+  var state = {};
+
+  /* localStorage throws in a few contexts (private mode, storage disabled).
+     A checklist that cannot remember ticks is still a usable checklist, so
+     swallow the failure rather than taking the page down with it. */
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function paint() {
+    var n = 0;
+    items.forEach(function (li) {
+      var on = !!state[li.dataset.k];
+      li.querySelector('input').checked = on;
+      li.classList.toggle('done', on);
+      if (on) n++;
+    });
+    document.getElementById('n').textContent = n;
+  }
+
+  document.getElementById('t').textContent = items.length;
+
+  items.forEach(function (li) {
+    li.querySelector('input').addEventListener('change', function () {
+      state[li.dataset.k] = this.checked;
+      save();
+      paint();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    state = {};
+    save();
+    paint();
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
