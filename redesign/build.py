@@ -276,8 +276,9 @@ def main():
     # production would quietly delist the whole site, so say so every build.
     hpath = os.path.join(ROOT, "_headers")
     if os.path.exists(hpath) and "noindex" in read(hpath):
-        print("\nNOTE  _headers sets noindex on every page. Correct for staging."
-              "\n      Delete redesign/_headers before this folder becomes production.")
+        print("\nNOTE  _headers keeps staging out of search. It only applies while the"
+              "\n      publish dir is redesign/. Delete it when these files move to the"
+              "\n      repo root at switchover. Netlify adds no noindex of its own.")
 
     print("\n%d page(s), %d problem(s)%s"
           % (len(pages), failed, "  [--check: nothing written]" if dry else ""))

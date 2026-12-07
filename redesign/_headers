@@ -1,0 +1,12 @@
+# Keeps the staging deploy out of search results.
+#
+# This file is NOT a production risk the way it first appears. Production
+# (the main branch) publishes from the repo root, so it never sees this file;
+# only the staging branch publishes from redesign/, where this lives. Tested
+# 2026-12-07: Netlify does not add its own noindex to branch deploys, so
+# without this, staging is crawlable and robots.txt here says Allow: /.
+#
+# At switchover, when these files move to the repo root, delete it.
+
+/*
+  X-Robots-Tag: noindex, nofollow
