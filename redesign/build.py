@@ -116,6 +116,16 @@ def check(name, html):
     if "data:image" in html:
         problems.append("a base64 image is inlined - it belongs in /img/")
 
+    # Venue naming. "Jazz Central Studios" is still correct as a partner credit
+    # and in the 2024 history, but not as the venue for a class. Checked across
+    # line breaks, because a single-line grep missed exactly that once.
+    flat = re.sub(r"\s+", " ", html)
+    for phrase in ("meets twice a month at Jazz Central",
+                   "Hosted at Jazz Central",
+                   "hosted at Jazz Central Studios, Minneapolis"):
+        if phrase in flat:
+            problems.append("stale venue wording: %r" % phrase)
+
     for ref in set(re.findall(r'(?:src|href)="(/(?:img|css|js)/[^"]+)"', html)):
         if not os.path.exists(os.path.join(ROOT, ref.lstrip("/"))):
             problems.append("missing asset %s" % ref)
