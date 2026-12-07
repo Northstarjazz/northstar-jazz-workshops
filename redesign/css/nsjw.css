@@ -61,7 +61,7 @@ p{margin:0 0 1.1rem}
 .eyebrow{font-family:var(--body);font-weight:600;font-size:11.5px;letter-spacing:.2em;
   text-transform:uppercase;color:var(--olive-t);margin:0 0 18px}
 .eyebrow.on-dark{color:var(--mustard)}
-.btn{display:inline-block;white-space:nowrap;font-family:var(--body);font-weight:600;font-size:12.5px;
+.btn{display:inline-block;white-space:nowrap;font-family:var(--body);font-weight:600;font-size:12px;
   letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:15px 30px;
   transition:transform .15s ease,background .15s ease}
 .btn-primary{background:var(--red);color:#fff}
@@ -84,14 +84,15 @@ p{margin:0 0 1.1rem}
 .topbar a{color:var(--taupe);text-underline-offset:3px}
 nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
   backdrop-filter:blur(10px);border-bottom:1px solid rgba(63,63,63,.16)}
-.nav-in{max-width:var(--wrap);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:34px}
+.nav-in{max-width:1340px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:26px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
-.brand .lockup{height:46px;width:auto;display:block;flex-shrink:0}
-.navlinks{display:flex;gap:26px;margin-left:auto}
-.navlinks a{font-family:var(--body);font-weight:500;font-size:15px;color:var(--charcoal);
-  text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
+.brand .lockup{height:42px;width:auto;display:block;flex-shrink:0}
+.navlinks{display:flex;gap:22px;margin-left:auto;align-items:center}
+.navlinks a{font-family:var(--body);font-weight:500;font-size:14px;color:var(--charcoal);
+  text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent;
+  white-space:nowrap;letter-spacing:-.005em}
 .navlinks a:hover{border-bottom-color:var(--red)}
-.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta{display:flex;gap:10px;align-items:center;flex-shrink:0}
 .nav-cta .btn{padding:11px 20px;font-size:11.5px}
 
 /* ---------- hero ---------- */
@@ -694,7 +695,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .sechead .meta{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.2em;
   text-transform:uppercase;color:var(--olive-t);white-space:nowrap}
 
-.evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;
+  margin-top:30px}
 .evcard{display:flex;flex-direction:column;text-decoration:none;background:var(--taupe-2);
   border-top:5px solid var(--red);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
 .evgrid .evcard:nth-child(3n+2){border-top-color:var(--mustard)}
@@ -716,6 +718,13 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   text-transform:uppercase;color:var(--red-t)}
 .evcard.archive{cursor:default}
 .evcard.archive:hover{transform:none}
+
+@media (max-width:1180px) and (min-width:901px){
+  .navlinks{gap:16px}
+  .navlinks a{font-size:13px}
+  .nav-in{gap:18px;padding:14px 22px}
+  .brand .lockup{height:38px}
+}
 
 @media (max-width:900px){
   .feature{padding:92px 0 58px}
