@@ -558,6 +558,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .inst .days{margin:7px 0 0;font-family:var(--body);font-weight:600;font-size:11px;
   letter-spacing:.14em;text-transform:uppercase;color:var(--olive-t)}
 .inst .btn{margin-top:14px}
+/* roster used purely as faces, with no booking button under each */
+.instgrid .inst:not(:has(.btn)) .role{margin-bottom:2px}
 .inst[hidden]{display:none}
 
 /* ============ program hub ============ */
