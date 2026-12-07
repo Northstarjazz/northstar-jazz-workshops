@@ -141,6 +141,12 @@ def check(name, html):
     # and in the 2024 history, but not as the venue for a class. Checked across
     # line breaks, because a single-line grep missed exactly that once.
     flat = re.sub(r"\s+", " ", html)
+    # A spelled-out roster count goes stale the moment someone joins or
+    # leaves, and nobody thinks to grep for "Thirteen".
+    for word in ("Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen"):
+        if re.search(word + r"\s+working", flat):
+            problems.append("hard-coded roster count in a headline: %r" % word)
+
     for phrase in ("meets twice a month at Jazz Central",
                    "Hosted at Jazz Central",
                    "hosted at Jazz Central Studios, Minneapolis"):
