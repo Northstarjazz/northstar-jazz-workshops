@@ -1,14 +1,30 @@
-# Redirects for the redesign. Mirrors the live site's rules so staging
-# behaves the same. /member-portal is the one visitors actually hit.
+# Redirects for the redesign. The staging deploy publishes from this folder,
+# so this file has to live here rather than at the repo root.
 
-/member-portal        https://app.mymusicstaff.com/Default.aspx   301
+# --- pages that do not come across, and where they go instead ---
+# get-involved: its approach, quote, partners, testimonials and form are all
+# on the new homepage now, so it lands on the form section.
+/get-involved             /#get-started                               301
+/calendar                 /events                                     301
+/vocal-jazz-ensembles     /ensembles                                  301
+/jazz-voice-lab           /programs                                   301
+/events/michael-ragonese-trio   /events                               301
+/events/otherlands-trio         /events                               301
 
-# Old MyMusicStaff paths
-/welcome              /                                           301
-/classes-workshops    /programs                                   301
-/community-programs   /                                           301
-/community-programs/  /                                           301
+# --- retired duplicates ---
+/foundations              /foundations-of-jazz                        301
+/play                     /                                           301
+/play-v2                  /                                           301
+/play-v3                  /                                           301
+/go                       /                                           301
 
-# Old program paths
-/community-programs/small-group-jazz-ensembles  /ensembles        301
-/community-programs/private-instruction         /private-lessons  301
+# --- external destinations ---
+/member-portal            https://app.mymusicstaff.com/Default.aspx   301
+
+# --- old MyMusicStaff paths, carried over from the live site ---
+/welcome                  /                                           301
+/classes-workshops        /programs                                   301
+/community-programs       /                                           301
+/community-programs/      /                                           301
+/community-programs/small-group-jazz-ensembles  /ensembles            301
+/community-programs/private-instruction         /private-lessons      301

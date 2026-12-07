@@ -14,6 +14,7 @@ missing one. The generated .html files ARE committed - Netlify serves them
 directly and runs no build step.
 """
 
+import datetime
 import json
 import os
 import re
@@ -229,6 +230,27 @@ def main():
     for target, where in sorted(dead.items()):
         failed += 1
         print("FAIL dead internal link %s  (on %s)" % (target, ", ".join(sorted(set(where)))))
+
+    # sitemap.xml and robots.txt, generated from pages.json so they cannot
+    # drift from the real page list the way a hand-kept sitemap does.
+    if not dry:
+        SITE = "https://northstarjazzworkshops.com"
+        skip = {"/404", "/thank-you-form", "/thank-you-mms"}
+        urls = sorted(p["path"] for p in pages.values() if p["path"] not in skip)
+        today = datetime.date.today().isoformat()
+        body = "\n".join(
+            '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>'
+            % (SITE, "" if u == "/" else u, today) for u in urls)
+        with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
+            fh.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                     + body + "\n</urlset>\n")
+        # The thank-you pages and 404 stay out of search results.
+        with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as fh:
+            fh.write("User-agent: *\nAllow: /\n"
+                     "Disallow: /thank-you-form\nDisallow: /thank-you-mms\n\n"
+                     "Sitemap: %s/sitemap.xml\n" % SITE)
+        print("     sitemap.xml  %d urls   robots.txt" % len(urls))
 
     # The staging deploy carries a site-wide noindex. Shipping that to
     # production would quietly delist the whole site, so say so every build.

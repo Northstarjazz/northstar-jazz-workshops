@@ -753,6 +753,17 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .sec-tight.has-dq .dq{top:-50px;right:-50px;width:170px;height:170px;background:none;
   border:14px solid rgba(198,55,62,.15);border-radius:50%}
 
+/* MyMusicStaff sign-up widgets. These are the actual enrolment and payment
+   entry points, so they get real space rather than being tucked away. */
+.mms{margin-top:30px;background:#fff;border:2px solid var(--charcoal);padding:22px}
+.mms-note{margin:14px 0 0;font-size:14px;color:#55566a}
+.booklist{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:34px}
+.bookcard{background:var(--taupe-2);border-top:5px solid var(--red);padding:22px 24px 26px}
+.bookcard:nth-child(2n){border-top-color:var(--mustard)}
+.bookcard h3{font-size:1.2rem;margin:0 0 4px}
+.bookcard .role{margin:0 0 16px;font-size:13.5px;color:#55566a}
+.bookcard .mms{margin-top:0;padding:16px}
+
 @media (max-width:1180px) and (min-width:901px){
   .navlinks{gap:16px}
   .navlinks a{font-size:13px}
@@ -761,6 +772,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 }
 
 @media (max-width:900px){
+  .booklist{grid-template-columns:1fr}
+
   .feature{padding:92px 0 58px}
   .evgrid{grid-template-columns:repeat(2,1fr)}
   .sechead{flex-wrap:wrap;gap:10px}

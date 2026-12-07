@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you-form
+Disallow: /thank-you-mms
+
+Sitemap: https://northstarjazzworkshops.com/sitemap.xml
