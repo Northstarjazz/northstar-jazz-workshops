@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" js"</script>
+<title>Jazz Lessons in Minneapolis — North Star Jazz Workshops</title>
+<meta name="description" content="Private jazz lessons in Minneapolis with working local instructors, matched to your instrument, level and goals. New to jazz or returning after years away.">
+<link rel="canonical" href="https://northstarjazzworkshops.com/jazz-lessons-minneapolis">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="North Star Jazz Workshops">
+<meta property="og:title" content="Jazz Lessons in Minneapolis — North Star Jazz Workshops">
+<meta property="og:description" content="Private jazz lessons in Minneapolis with working local instructors, matched to your instrument, level and goals. New to jazz or returning after years away.">
+<meta property="og:url" content="https://northstarjazzworkshops.com/jazz-lessons-minneapolis">
+<meta property="og:image" content="https://northstarjazzworkshops.com/img/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#dbd2c6">
+<!-- The accent face sets the headline on every page, above the fold.
+     Preloading it keeps the swap from Poppins to one early reflow. -->
+<link rel="preload" href="/fonts/bncringesans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Google Analytics, same property as the live site -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-896FKT56BM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-896FKT56BM');
+</script>
+<link rel="stylesheet" href="/css/nsjw.css">
+<!-- Capture GCLID and UTM params into the form, and persist them in a cookie
+     so they survive if the visitor wanders before converting. Carried over
+     from the live lander unchanged apart from formatting. -->
+<script>
+(function () {
+  var keys = ['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  var params = new URLSearchParams(window.location.search);
+  keys.forEach(function (k) {
+    var v = params.get(k);
+    if (v) {
+      document.cookie = 'nsjw_' + k + '=' + encodeURIComponent(v) +
+        '; max-age=' + (90 * 24 * 60 * 60) + '; path=/; SameSite=Lax';
+    }
+  });
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' +
+      name.replace(/([.*+?^=!:${}()|[\]\/\\])/g, '\\$1') + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function fillForm() {
+    keys.forEach(function (k) {
+      var f = document.querySelector('input[name="' + k + '"]');
+      if (f) f.value = getCookie('nsjw_' + k);
+    });
+    var r = document.querySelector('input[name="referrer"]');
+    if (r) r.value = document.referrer || '';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fillForm);
+  } else {
+    fillForm();
+  }
+})();
+</script>
+</head>
+<body>
+
+<header class="barebar"><a class="brand" href="/"><img class="lockup" src="/img/logo-horizontal.svg" alt="North Star Jazz Workshops" width="232" height="71"></a></header>
+
+<!-- ======================================================================
+     JAZZ LESSONS MINNEAPOLIS - paid search landing page
+
+     This page is NOT part of the site navigation and must not be given the
+     normal nav: it is where paid traffic lands, and every outbound link is a
+     visitor who cost money and then left. pages.json sets chrome: "bare".
+
+     The form is a native Netlify form. Do not rename form-name, the UTM
+     fields or inquiry-source without checking what reads them downstream.
+     It posts to /thank-you-mms.
+
+     Note: never put a comment-close sequence inside a comment.
+     ====================================================================== -->
+
+<section class="chero lander">
+  <div class="chero-bg"><img src="/img/pl-room-piano.jpg" alt="A pianist with sheet music at a North Star lesson"></div>
+  <span class="deco d1"></span>
+  <div class="wrap"><div class="chero-copy">
+    <p class="eyebrow">Private lessons &middot; Minneapolis</p>
+    <h1>Jazz lessons in <span class="red">Minneapolis.</span></h1>
+    <p class="lede">Private lessons with local jazz instructors. Matched to your instrument,
+      level, and goals. Whether you're new to jazz, returning after years away, or already deep
+      in it, there's a teacher for you here.</p>
+    <a class="btn btn-primary" href="#signup">Get in touch &rarr;</a>
+  </div></div>
+  <span class="deco m1"></span><span class="deco m3"></span>
+</section>
+
+<section class="sec has-dq" id="signup"><span class="deco dq"></span><div class="wrap">
+  <div class="rhythm mark"><span class="sq-red" style="height:26px"></span><span class="sq-mus" style="height:15px"></span><span class="sq-oli" style="height:22px"></span><span class="sq-ros" style="height:10px"></span><span class="sq-nav" style="height:18px"></span></div>
+  <p class="eyebrow">Get started</p>
+  <h2>Tell us a little <span class="red">about yourself.</span></h2>
+  <p class="lead-p">Tell us your instrument and where you are musically, and we'll follow up
+    within a few days with a teacher match.</p>
+
+  <form class="leadform" name="play-signup" method="POST" data-netlify="true"
+        netlify-honeypot="bot-field" action="/thank-you-mms">
+    <input type="hidden" name="form-name" value="play-signup">
+    <input type="hidden" name="inquiry-source" value="Jazz Lessons Minneapolis (paid)">
+    <input type="hidden" name="gclid" value="">
+    <input type="hidden" name="utm_source" value="">
+    <input type="hidden" name="utm_medium" value="">
+    <input type="hidden" name="utm_campaign" value="">
+    <input type="hidden" name="utm_term" value="">
+    <input type="hidden" name="utm_content" value="">
+    <input type="hidden" name="referrer" value="">
+    <input type="hidden" name="landing_page" value="/jazz-lessons-minneapolis">
+    <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+    <div class="frow">
+      <div class="ffield">
+        <label for="f-first">First name <span class="req">*</span></label>
+        <input type="text" id="f-first" name="firstName" required autocomplete="given-name">
+      </div>
+      <div class="ffield">
+        <label for="f-last">Last name <span class="req">*</span></label>
+        <input type="text" id="f-last" name="lastName" required autocomplete="family-name">
+      </div>
+    </div>
+    <div class="ffield">
+      <label for="f-email">Email <span class="req">*</span></label>
+      <input type="email" id="f-email" name="email" required autocomplete="email">
+    </div>
+    <div class="ffield">
+      <label for="f-inst">What do you play? <span class="req">*</span></label>
+      <input type="text" id="f-inst" name="instrument" required
+             placeholder="Trumpet, upright bass, voice, piano&hellip;">
+    </div>
+    <div class="ffield">
+      <label for="f-msg">Anything else to share?</label>
+      <textarea id="f-msg" name="message" rows="4"
+                placeholder="Where you are musically, what you'd like to work on&hellip;"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Send it over &rarr;</button>
+    <p class="formnote">We'll follow up within a few days. No mailing list, no pressure.</p>
+  </form>
+</div></section>
+
+<div class="photo-trio">
+  <figure><img src="/img/pl-room-sax.jpg" alt="A saxophonist with their horn" loading="lazy" decoding="async"></figure>
+  <figure><img src="/img/ensemble-rehearsal.jpg" alt="A North Star ensemble rehearsing" loading="lazy" decoding="async"></figure>
+  <figure><img src="/img/pl-room-vocal.jpg" alt="A vocalist at a North Star session" loading="lazy" decoding="async"></figure>
+</div>
+
+<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
+  <div class="wrap">
+  <p class="eyebrow">What members say</p>
+  <h2>In their <span class="red">own words.</span></h2>
+  <div class="rev-grid" style="grid-template-columns:repeat(2,1fr)">
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>I recently got my own bass after 10 years of not playing and wanted to get into
+        jazz. Even though I was very nervous, it was the most welcoming environment.</blockquote>
+      <figcaption>&mdash; Melanie Heckt</figcaption></figure>
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Repertoire and workshops are challenging but doable, the perfect sweet spot.
+        Instructors hear everything and give you practical advice on how to level up.</blockquote>
+      <figcaption>&mdash; Mark Pedigo</figcaption></figure>
+  </div>
+  <div class="morelink"><a class="btn btn-ghost" href="https://www.google.com/search?q=North+Star+Jazz+Workshops+reviews" target="_blank" rel="noopener noreferrer">Read our reviews on Google &rarr;</a></div>
+</div></section>
+
+<section class="band">
+  <span class="deco d3"></span>
+  <div class="wrap">
+    <h2>Where you'll <span class="m">be playing.</span></h2>
+    <p style="margin-top:18px;font-size:17px;color:rgba(219,210,198,.84);max-width:34em">
+      North Star HQ, 407 Central Ave SE, Minneapolis. Lessons also run from a few of our
+      teachers' own studios, which we'll sort out when we match you.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+      <a class="btn btn-primary" href="#signup">Get in touch &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer class="barefoot"><div class="wrap"><p>&copy; 2026 North Star Jazz Workshops &middot; 407 Central Ave SE, Minneapolis, MN 55414</p><p><a href="mailto:hello@northstarjazzworkshops.com">hello@northstarjazzworkshops.com</a> &middot; <a href="tel:651-587-2197">651-587-2197</a></p></div></footer>
+<script src="/js/nsjw.js" defer></script>
+</body>
+</html>

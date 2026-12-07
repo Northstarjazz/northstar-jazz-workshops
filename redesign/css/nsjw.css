@@ -764,6 +764,33 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .bookcard .role{margin:0 0 16px;font-size:13.5px;color:#55566a}
 .bookcard .mms{margin-top:0;padding:16px}
 
+/* ---- paid landing page ---- */
+.barebar{background:var(--taupe);border-bottom:2px solid var(--charcoal);padding:16px 32px}
+.barebar .lockup{height:42px;width:auto;display:block}
+.barefoot{background:var(--charcoal);color:rgba(219,210,198,.82);padding:34px 0;font-size:14px}
+.barefoot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.barefoot p{margin:0}
+.barefoot a{color:var(--mustard)}
+.chero.lander{min-height:clamp(440px,62vh,620px)}
+
+/* lead capture form */
+.leadform{max-width:620px;margin-top:32px;background:var(--taupe-2);
+  border-top:5px solid var(--red);padding:28px 28px 30px}
+.leadform .hp{position:absolute;left:-9999px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ffield{margin-bottom:18px}
+.ffield label{display:block;font-family:var(--body);font-weight:600;font-size:12px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--olive-t);margin-bottom:7px}
+.ffield .req{color:var(--red-t)}
+.ffield input,.ffield textarea{width:100%;box-sizing:border-box;font-family:var(--body);
+  font-size:16px;color:var(--charcoal);background:#fff;border:1.5px solid rgba(63,63,63,.34);
+  padding:11px 13px;border-radius:0}
+.ffield input:focus,.ffield textarea:focus{outline:none;border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(198,55,62,.16)}
+.ffield textarea{resize:vertical;min-height:96px}
+.leadform .btn{border:0;cursor:pointer;font-family:var(--body)}
+.formnote{margin:16px 0 0;font-size:14px;color:#55566a}
+
 @media (max-width:1180px) and (min-width:901px){
   .navlinks{gap:16px}
   .navlinks a{font-size:13px}
@@ -843,6 +870,9 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 
 
 @media (max-width:560px){
+  .frow{grid-template-columns:1fr;gap:0}
+  .leadform{padding:22px 20px 24px}
+
   .evgrid{grid-template-columns:1fr}
 
   .partners-row{grid-template-columns:1fr}

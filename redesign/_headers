@@ -1,7 +1,0 @@
-# ⚠️  DELETE THIS FILE WHEN THE REDESIGN BECOMES PRODUCTION.
-# It tells search engines to ignore every page. That is correct for a staging
-# deploy and catastrophic for the real site. build.py prints a warning while
-# this file exists so it cannot be forgotten.
-
-/*
-  X-Robots-Tag: noindex, nofollow

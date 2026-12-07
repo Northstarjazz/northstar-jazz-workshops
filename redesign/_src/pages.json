@@ -98,5 +98,11 @@
   "title": "Jam Session Skills for Singers \u2014 North Star Jazz Workshops",
   "description": "A two-part workshop helping singers get comfortable calling tunes, communicating with a band and singing at a jazz jam, with a live rhythm section.",
   "path": "/jam-session-skills-for-singers"
+ },
+ "jazz-lessons-minneapolis.html": {
+  "title": "Jazz Lessons in Minneapolis \u2014 North Star Jazz Workshops",
+  "description": "Private jazz lessons in Minneapolis with working local instructors, matched to your instrument, level and goals. New to jazz or returning after years away.",
+  "path": "/jazz-lessons-minneapolis",
+  "chrome": "bare"
  }
 }

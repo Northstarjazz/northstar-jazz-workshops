@@ -76,6 +76,26 @@ def build_one(name, meta, chrome):
     ):
         head = head.replace(key, val)
 
+    # A paid-ads landing page runs without the site nav on purpose: every link
+    # out of it is a visitor who cost money to get there and left. "bare" swaps
+    # the topbar and nav for a brand bar, and the footer for a minimal one.
+    if meta.get("chrome") == "bare":
+        return (
+            head
+            + '\n<header class="barebar"><a class="brand" href="/">'
+            '<img class="lockup" src="/img/logo-horizontal.svg" '
+            'alt="North Star Jazz Workshops" width="232" height="71"></a></header>\n\n'
+            + body.strip("\n")
+            + '\n\n<footer class="barefoot"><div class="wrap">'
+            '<p>&copy; 2026 North Star Jazz Workshops &middot; '
+            '407 Central Ave SE, Minneapolis, MN 55414</p>'
+            '<p><a href="mailto:hello@northstarjazzworkshops.com">'
+            'hello@northstarjazzworkshops.com</a> &middot; '
+            '<a href="tel:651-587-2197">651-587-2197</a></p>'
+            "</div></footer>\n"
+            + chrome["foot"]
+        )
+
     return (
         head
         + "\n" + chrome["topbar"]
