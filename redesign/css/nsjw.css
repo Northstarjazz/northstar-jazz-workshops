@@ -719,6 +719,40 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .evcard.archive{cursor:default}
 .evcard.archive:hover{transform:none}
 
+/* ---- motif parity ----
+   The homepage carried the accent bars, the rhythm marker and the corner
+   squares; the rest of the site had only the deco circles, which made the
+   other pages read as a thinner version of the same design. These give the
+   dark heroes and section headings the same vocabulary. */
+
+/* accent bars on the dark (photo-less) heroes, matching .hero and .chero */
+.uhero .m1,.feature .m1{bottom:0;left:0;width:30%;height:16px;background:var(--mustard);z-index:4}
+.uhero .m3,.feature .m3{bottom:0;left:34%;width:88px;height:16px;background:var(--red);z-index:4}
+.msg .m1{bottom:0;left:0;width:26%;height:14px;background:var(--mustard);z-index:4}
+.msg .m3{bottom:0;left:30%;width:76px;height:14px;background:var(--red);z-index:4}
+.uhero,.feature,.msg{position:relative}
+
+/* the rhythm marker, used above a section heading */
+.rhythm.mark{height:26px;gap:5px;margin:0 0 20px}
+.rhythm.mark span{width:11px}
+.band .rhythm.mark span,.feature .rhythm.mark span{opacity:.95}
+
+/* corner squares on a photo, as the homepage uses on .shot */
+.tshot,.fphoto,.photoband{position:relative}
+.tshot .s1{top:-22px;left:-22px;width:54px;height:54px;background:var(--red);z-index:3}
+.tshot .s2{bottom:-28px;left:32px;width:40px;height:40px;background:var(--mustard);z-index:3}
+.fphoto .s1{top:-24px;left:-24px;width:58px;height:58px;background:var(--mustard);z-index:3}
+
+/* A quiet circle for light content sections, which had none. Scoped to
+   .has-dq rather than every .sec: a blanket overflow:hidden would clip the
+   corner squares that deliberately hang outside .shot on other pages. */
+.has-dq{position:relative;overflow:hidden}
+.has-dq > .wrap{position:relative;z-index:2}
+.has-dq .dq{top:-70px;right:-60px;width:210px;height:210px;background:var(--rose);
+  opacity:.2;border-radius:50%;z-index:0}
+.sec-tight.has-dq .dq{top:-50px;right:-50px;width:170px;height:170px;background:none;
+  border:14px solid rgba(198,55,62,.15);border-radius:50%}
+
 @media (max-width:1180px) and (min-width:901px){
   .navlinks{gap:16px}
   .navlinks a{font-size:13px}
