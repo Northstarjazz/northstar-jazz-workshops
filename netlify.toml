@@ -3,3 +3,9 @@
 
 [build]
   publish = "."
+
+# The "staging" branch publishes the redesign folder at the root of
+# https://staging--northstar-jazz-workshops.netlify.app
+# Production (main) is untouched and still publishes the repo root.
+[context.staging]
+  publish = "redesign"

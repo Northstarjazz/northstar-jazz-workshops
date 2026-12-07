@@ -1,0 +1,14 @@
+# Redirects for the redesign. Mirrors the live site's rules so staging
+# behaves the same. /member-portal is the one visitors actually hit.
+
+/member-portal        https://app.mymusicstaff.com/Default.aspx   301
+
+# Old MyMusicStaff paths
+/welcome              /                                           301
+/classes-workshops    /programs                                   301
+/community-programs   /                                           301
+/community-programs/  /                                           301
+
+# Old program paths
+/community-programs/small-group-jazz-ensembles  /ensembles        301
+/community-programs/private-instruction         /private-lessons  301
