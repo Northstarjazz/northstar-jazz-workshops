@@ -32,6 +32,17 @@
   gtag('js', new Date());
   gtag('config', 'G-896FKT56BM');
 </script>
+<!-- Microsoft Clarity, same property as the live site. Session recordings
+     and heatmaps. If this ever goes missing the loss is silent: Clarity
+     simply stops collecting and nothing on the page breaks, so the build
+     checks that every page carries it. -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "wtvei5x13g");
+</script>
 <link rel="stylesheet" href="/css/nsjw.css">
 </head>
 <body>
@@ -81,28 +92,55 @@
     <a href="/events">All upcoming events &rarr;</a>
   </div>
   <div class="ev-grid">
+    <!-- These four cards go stale faster than anything else on the site. Each
+         one names a real date; when a date passes, replace the card rather
+         than leaving it to rot. Order is chronological, enrolling last. -->
     <article class="ev">
       <div class="bar sq-red"></div>
       <div class="ev-img"><img src="/img/event-jam-metronome.jpg" alt="" loading="lazy" decoding="async"></div>
       <div class="ev-body">
-        <span class="tag tag-red">Jam Session &middot; Tue November 24</span>
+        <span class="tag tag-red">Holiday Party &middot; Sun December 27</span>
         <h3>MetroNOME Brewery</h3>
         <p class="when">6–9pm &middot; Saint Paul</p>
-        <p>Our monthly jam, fourth Tuesdays. Bring your instrument and sit in, or come to listen.
-          Supportive, all levels welcome.</p>
-        <a class="more" href="/community-programs/jam-sessions">Details &rarr;</a>
+        <p>Our holiday party, and two years of North Star. Bring your instrument and sit in,
+          or come to listen.</p>
+        <a class="more" href="/events">Details &rarr;</a>
+      </div>
+    </article>
+    <article class="ev">
+      <div class="bar sq-mus"></div>
+      <div class="ev-img"><img src="/img/prog-clinics.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="ev-body">
+        <span class="tag tag-red">Clinic &middot; Sat January 9</span>
+        <h3>New Jazz Underground</h3>
+        <p class="when">10–11:30am &middot; North Star HQ</p>
+        <p>Ninety minutes with saxophone, bass and drums on how a small group shares time,
+          harmony, and where an idea goes next. $20, $12 for members.</p>
+        <a class="more" href="/clinic-new-jazz-underground">Details &rarr;</a>
       </div>
     </article>
     <article class="ev">
       <div class="bar sq-oli"></div>
-      <div class="ev-img"><img src="/img/event-piano.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="ev-img"><img src="/img/prog-jam-sessions.jpg" alt="" loading="lazy" decoding="async"></div>
       <div class="ev-body">
-        <span class="tag tag-olive">Vocal Workshop &middot; Mon Nov 9 &amp; 23 &middot; Full</span>
-        <h3>Jam Session Skills for Singers</h3>
+        <span class="tag tag-red">Jam Session &middot; Tue January 26</span>
+        <h3>The monthly jam is back</h3>
+        <p class="when">6–9pm &middot; MetroNOME Brewery, Saint Paul</p>
+        <p>Fourth Tuesdays, as usual. Bring your instrument and sit in, or come to listen.
+          All levels welcome.</p>
+        <a class="more" href="/community-programs/jam-sessions">Details &rarr;</a>
+      </div>
+    </article>
+    <article class="ev">
+      <div class="bar sq-ros"></div>
+      <div class="ev-img"><img src="/img/prog-open-spaces.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="ev-body">
+        <span class="tag tag-red">Now enrolling &middot; Starts Wed January 13</span>
+        <h3>Open Spaces Ensemble</h3>
         <p class="when">5:30–7:30pm &middot; North Star HQ</p>
-        <p>A two-part workshop designed to help singers get more comfortable calling tunes,
-          communicating with a band, and singing in a jam setting.</p>
-        <a class="more" href="/jam-session-skills-for-singers">Details &rarr;</a>
+        <p>Sound, games and real-time composition with Chris Bates. Six sessions, 2nd and 4th
+          Wednesdays. Capped at 10.</p>
+        <a class="more" href="/open-spaces-ensemble">Details &rarr;</a>
       </div>
     </article>
 

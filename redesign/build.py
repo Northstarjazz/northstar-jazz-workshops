@@ -176,6 +176,16 @@ def check(name, html):
                             "which usually means it was cut off: %r"
                             % desc[-40:])
 
+    # Both analytics tags, on every page. Clarity went missing from the whole
+    # redesign for months because nothing checked: it fails silently, the page
+    # looks perfect, and the only symptom is recordings that never arrive.
+    if html.count("googletagmanager.com/gtag/js?id=G-896FKT56BM") != 1:
+        problems.append("Google Analytics loader is missing or duplicated")
+    if "gtag('config', 'G-896FKT56BM')" not in html:
+        problems.append("Google Analytics config call is missing")
+    if "wtvei5x13g" not in html:
+        problems.append("Microsoft Clarity tag is missing")
+
     return problems
 
 

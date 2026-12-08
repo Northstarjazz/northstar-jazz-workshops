@@ -994,13 +994,17 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 
   .roster{grid-template-columns:1fr;gap:38px}
 
-  /* Still two across on a phone: the cards are short enough now that a
-     single column would make the page far longer than it needs to be. */
-  .pcards{grid-template-columns:1fr 1fr;gap:14px}
-  .pcard .pc-body{padding:12px 14px 15px}
-  .pcard h4{font-size:.98rem}
-  .pcard p{font-size:12.5px;margin-bottom:10px}
-  .pcard .arrow{font-size:10.5px}
+  /* One across on a phone. Two across was tried first, to keep the page
+     short, but at 390px each card is only about 168px wide: "Jazz Guitar
+     Foundations" broke across two lines and the body copy had to drop to
+     12.5px to fit. A longer page that reads properly beats a short one
+     that doesn't. The 16/10 shot keeps each card shallow enough that the
+     extra scrolling is modest. */
+  .pcards{grid-template-columns:1fr;gap:18px}
+  .pcard .pc-body{padding:16px 18px 18px}
+  .pcard h4{font-size:1.18rem}
+  .pcard p{font-size:14.5px;margin-bottom:12px}
+  .pcard .arrow{font-size:11.5px}
   .tier-head h3{white-space:normal}
 
   .photo-trio{grid-template-columns:1fr}
