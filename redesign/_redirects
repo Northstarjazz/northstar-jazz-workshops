@@ -28,3 +28,8 @@
 /community-programs/      /                                           301
 /community-programs/small-group-jazz-ensembles  /ensembles            301
 /community-programs/private-instruction         /private-lessons      301
+
+# Improv Lab is not running (December 2026). No date for the next round,
+# so the page is off the site rather than advertising a cohort that does
+# not exist. Remove this line when it returns.
+/improv-lab               /programs                                   301
