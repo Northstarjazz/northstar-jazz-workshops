@@ -189,6 +189,14 @@ def check(name, html):
     # Notes-to-self leaking into visible copy. The Berlin cross-promo on the
     # clinic page shipped the words "TO CONFIRM: exact date and set time" to
     # anyone reading it. Comments are fine; body text is not.
+    # Headline emphasis has to be class="red" or class="m". Those switch the
+    # face to the accent font as well as the colour. An inline colour looks
+    # almost right, which is why the clinic page sat in the wrong typeface
+    # without anyone noticing.
+    if re.search(r'<h[1-3][^>]*>[^<]*<span style="color', html):
+        problems.append('headline emphasis uses an inline colour instead of '
+                        'class="red" or class="m", so it keeps the body font')
+
     # An unclosed <div> does not error, it just quietly swallows everything
     # after it into the wrong container. The events page shipped with one and
     # the decorative shapes ended up sitting on top of the buttons.
