@@ -186,6 +186,15 @@ def check(name, html):
     if "wtvei5x13g" not in html:
         problems.append("Microsoft Clarity tag is missing")
 
+    # Notes-to-self leaking into visible copy. The Berlin cross-promo on the
+    # clinic page shipped the words "TO CONFIRM: exact date and set time" to
+    # anyone reading it. Comments are fine; body text is not.
+    visible = re.sub(r'<!--.*?-->', '', html, flags=re.S)
+    for marker in ("TO CONFIRM", "TODO", "FIXME"):
+        if marker in visible:
+            problems.append("%r appears in visible page copy, not just a "
+                            "comment" % marker)
+
     return problems
 
 
