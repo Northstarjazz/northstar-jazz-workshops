@@ -60,13 +60,18 @@
      Edits to wording should come from him.
 
        1  HERO       title, lede, 3 facts, CTA to the form
-       2  REVIEWS    real Google reviews, high on the page on purpose
+       2  QUOTE      the lead Google review, on the olive band
        3  APPROACH   "An approach built around your goals"
        4  IN THE ROOM   three photos, no copy
        5  TEACHERS   faculty grid, names and instruments only
-       6  TUITION    the four real monthly tiers, what's included, scholarship
-       7  FORM       the enquiry form, which is the only call to action
-       8  CLOSE      dark CTA band
+       6  QUOTES     the other two Google reviews
+       7  TUITION    the four real monthly tiers, what's included, scholarship
+       8  FORM       the enquiry form, which is the only call to action
+       9  CLOSE      dark CTA band
+
+     Backgrounds alternate on purpose, following the home page: dark photo,
+     olive, taupe, photos, taupe-2, taupe, taupe-2, taupe, charcoal. If you
+     add a section, keep the alternation going or two stripes merge.
 
      NO BOOKING WIDGETS. The six per-teacher MyMusicStaff instant-booking
      blocks were removed in December 2026 at Ben's request: every enquiry
@@ -76,7 +81,7 @@
      Starter Sessions were removed in December 2026. There is no two-lesson
      trial package, so do not reintroduce one.
 
-     The BLOCK 6 monthly rates are the real published tiers.
+     The BLOCK 7 monthly rates are the real published tiers.
 
      The form is a native Netlify form, separate from the one on the paid
      lander so organic enquiries can be told apart from ad traffic. Do not
@@ -120,32 +125,25 @@
      Steve Modica) are explicitly about the group classes and ensembles and
      would be a stretch here; they run on the lander and elsewhere.
 
-     If a lessons student ever leaves a review, it belongs here. -->
-<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
-  <div class="wrap">
-  <p class="eyebrow">From our members</p>
-  <h2>What people say <span class="red">about North Star.</span></h2>
-  <div class="rev-grid">
-    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote>I've had a great experience working with the talented team at North Star
-        Jazz Workshops. Ear training, rhythm, some music theory and great experiences actually
-        playing in a full jazz band setting including playing solos. If jazz is your thing,
-        this is the place to be in the Twin Cities.</blockquote>
-      <figcaption>&mdash; Tim Donnel</figcaption></figure>
-    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote>North Star Jazz Workshops was exactly the program I was looking for to get
-        back into playing jazz in a friendly and welcoming environment. The instructors are all
-        fantastic.</blockquote>
-      <figcaption>&mdash; Travis Freudenberg</figcaption></figure>
-    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <blockquote>My background is in classical piano, and over the years I've been tiptoeing
-        into the world of jazz. I really appreciate the supportive environment North Star Jazz
-        has created, and I'm excited about exploring some of the other programs North Star Jazz
-        offers.</blockquote>
-      <figcaption>&mdash; Rodger Kelly</figcaption></figure>
+     If a lessons student ever leaves a review, it belongs here.
+
+     The lead quote uses the home page's olive .quote-band, which is the
+     strongest colour change on the site and lands immediately after the
+     dark hero. The other two sit lower in a light block, so the page does
+     not spend all its social proof in one place. -->
+<section class="quote-band">
+  <span class="deco d5"></span>
+  <div class="wrap"><div class="quote-grid">
+  <div class="qshot"><img src="/img/pl-room-piano.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div>
+    <p class="eyebrow on-dark" style="color:rgba(255,255,255,.75)">From our members</p>
+    <blockquote>&ldquo;I've had a great experience working with the talented team at North
+      Star. Ear training, rhythm, some music theory and great experiences actually playing in
+      a full jazz band setting including playing solos. If jazz is your thing, this is the
+      place to be in the Twin Cities.&rdquo;</blockquote>
+    <p class="attrib">Tim Donnel &middot; Google review</p>
   </div>
-  <div class="morelink"><a class="btn btn-ghost" href="https://www.google.com/search?q=North+Star+Jazz+Workshops+reviews" target="_blank" rel="noopener noreferrer">Read the reviews on Google &rarr;</a></div>
-</div></section>
+</div></div></section>
 <!-- BLOCK 3 APPROACH -->
 <section class="sec has-dq"><span class="deco dq"></span><div class="wrap">
   <div class="rhythm mark"><span class="sq-red" style="height:26px"></span><span class="sq-mus" style="height:15px"></span><span class="sq-oli" style="height:22px"></span><span class="sq-ros" style="height:10px"></span><span class="sq-nav" style="height:18px"></span></div>
@@ -184,7 +182,8 @@
      Names, instruments and photos only. The filter chips stay because they
      help a visitor find their own instrument quickly; they do not book
      anything. Every route to starting lessons is the form below. -->
-<section class="sec" id="teachers"><div class="wrap">
+<section class="sec-tight" id="teachers" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
+  <div class="wrap">
   <p class="eyebrow">Meet our instructors</p>
   <h2>Learn from musicians <span class="red">who know this music.</span></h2>
   <p class="lead-p">We're fortunate to work with an exceptional group of Twin Cities jazz
@@ -259,7 +258,32 @@
 </div></section>
 
 
-<!-- BLOCK 6 TUITION -->
+<!-- BLOCK 6 MORE QUOTES
+     The remaining two written Google reviews. On the plain background with
+     the home page's .prog mustard square, so it reads as a different beat
+     from the olive band at the top rather than a repeat of it. -->
+<section class="prog">
+  <span class="deco d4"></span>
+  <div class="wrap">
+  <p class="eyebrow">Also from our members</p>
+  <h2>What people say <span class="red">about North Star.</span></h2>
+  <div class="rev-grid">
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>North Star Jazz Workshops was exactly the program I was looking for to get
+        back into playing jazz in a friendly and welcoming environment. The instructors are all
+        fantastic.</blockquote>
+      <figcaption>&mdash; Travis Freudenberg</figcaption></figure>
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>My background is in classical piano, and over the years I've been tiptoeing
+        into the world of jazz. I really appreciate the supportive environment North Star Jazz
+        has created, and I'm excited about exploring some of the other programs North Star Jazz
+        offers.</blockquote>
+      <figcaption>&mdash; Rodger Kelly</figcaption></figure>
+  </div>
+  <div class="morelink"><a class="btn btn-ghost" href="https://www.google.com/search?q=North+Star+Jazz+Workshops+reviews" target="_blank" rel="noopener noreferrer">Read the reviews on Google &rarr;</a></div>
+</div></section>
+
+<!-- BLOCK 7 TUITION -->
 <section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
   <div class="wrap">
   <p class="eyebrow">Private lesson tuition</p>
@@ -285,7 +309,7 @@
     <a href="/scholarship-fund">Learn more about scholarships</a>.</p>
 </div></section>
 
-<!-- BLOCK 7 FORM -->
+<!-- BLOCK 8 FORM -->
 <section class="sec" id="signup"><div class="wrap">
   <p class="eyebrow">Getting started</p>
   <h2>Let's find the right <span class="red">teacher for you.</span></h2>
@@ -335,7 +359,7 @@
     location, though some instructors also teach from their own studios.</p>
 </div></section>
 
-<!-- BLOCK 8 CLOSE -->
+<!-- BLOCK 9 CLOSE -->
 <section class="band">
   <span class="deco d3"></span>
   <div class="wrap">
