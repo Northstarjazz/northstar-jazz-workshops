@@ -90,8 +90,10 @@ p{margin:0 0 1.1rem}
 .sq-oli{background:var(--olive)} .sq-ros{background:var(--rose)}
 .sq-nav{background:var(--charcoal)}
 .circ{border-radius:50%}
-.rhythm{display:flex;gap:6px;align-items:flex-end;height:30px;margin:0}
-.rhythm span{display:block;width:14px}
+/* The vertical multi-coloured bars that used to live here (.rhythm and the
+   .navdeco variant) were removed in December 2026: they read as a bar chart
+   rather than as anything musical. The flat footer stripe, .foot-rhythm, is
+   a different device and stays. Do not reintroduce them. */
 .deco{position:absolute;pointer-events:none}
 
 /* ---------- nav ---------- */
@@ -534,7 +536,6 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .msg .quick{margin-top:32px;padding-top:22px;font-size:15px;color:#55566a;
   border-top:1px solid rgba(63,63,63,.16)}
 .msg .quick a{color:var(--red-t)}
-.msg .rhythm{margin-bottom:26px}
 .msg .d9{top:-70px;right:-40px;width:230px;height:230px;border:16px solid var(--mustard);
   opacity:.3;border-radius:50%;z-index:1}
 
@@ -749,7 +750,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .evcard.archive:hover{transform:none}
 
 /* ---- motif parity ----
-   The homepage carried the accent bars, the rhythm marker and the corner
+   The homepage carried the accent bars and the corner
    squares; the rest of the site had only the deco circles, which made the
    other pages read as a thinner version of the same design. These give the
    dark heroes and section headings the same vocabulary. */
@@ -761,10 +762,6 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .msg .m3{bottom:0;left:30%;width:76px;height:14px;background:var(--red);z-index:4}
 .uhero,.feature,.msg{position:relative}
 
-/* the rhythm marker, used above a section heading */
-.rhythm.mark{height:26px;gap:5px;margin:0 0 20px}
-.rhythm.mark span{width:11px}
-.band .rhythm.mark span,.feature .rhythm.mark span{opacity:.95}
 
 /* corner squares on a photo, as the homepage uses on .shot */
 .tshot,.fphoto,.photoband{position:relative}
@@ -905,7 +902,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   nav.open .brand{position:relative;z-index:62}
 
   /* Both calls to action move into the menu when it opens, stacked above
-     the rhythm bars. In the closed bar only "Get Started" shows, and under
+     the bottom edge. In the closed bar only "Get Started" shows, and under
      560px "Book a call" is hidden entirely -- but inside the open menu
      there is room for both, so both appear. */
   .nav-cta{transition:opacity .3s ease .18s}
@@ -954,12 +951,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
     background:var(--rose);opacity:.26}
   .navscrim::after{bottom:5%;left:-78px;width:168px;height:168px;border-radius:50%;
     border:16px solid rgba(222,171,34,.34)}
-  .navdeco{position:fixed;left:0;bottom:0;z-index:61;display:flex;align-items:flex-end;
-    gap:7px;height:46px;padding-left:30px;pointer-events:none;
-    opacity:0;transition:opacity .4s ease .24s}
-  nav.open .navdeco{opacity:1}
-  .navdeco span{display:block;width:16px}
-
+  nav.open
   html.navlock,body.navlock{overflow:hidden}
 }
 
