@@ -1,24 +1,31 @@
 <!-- ======================================================================
-     NORTH STAR - PRIVATE LESSONS PAGE TEMPLATE
+     NORTH STAR - PRIVATE LESSONS
 
-     Blocks flagged with a marker line reading "BLOCK n".
+     Copy on this page is Ben's, supplied December 2026. Do not rewrite it.
+     Edits to wording should come from him.
 
-       1  HERO      title, lede, 3 facts, CTA
-
-     TO CONFIRM: every "Book a lesson" button currently points at the
-     enquiry form. Teachers who offer MyMusicStaff instant booking each
-     need their own booking URL dropped in.
-       2  FLOW      "How to start" - three numbered steps
+       1  HERO       title, lede, 3 facts, CTA to the form
+       2  APPROACH   "An approach built around your goals"
        3  IN THE ROOM   three photos, no copy
-       4  RATES     monthly rate cards and what every lesson includes
-       5  TEACHERS  instrument filter chips plus one card per teacher
-       6  CLOSE     dark CTA band
+       4  TEACHERS   faculty grid, names and instruments only
+       5  TUITION    the four real monthly tiers, what's included, scholarship
+       6  FORM       the enquiry form, which is the only call to action
+       7  CLOSE      dark CTA band
 
-     Starter Sessions were removed in December 2026. New students book
-     ongoing lessons directly - there is no two-lesson trial package any
-     more, so do not reintroduce one when editing this page.
+     NO BOOKING WIDGETS. The six per-teacher MyMusicStaff instant-booking
+     blocks were removed in December 2026 at Ben's request: every enquiry
+     now comes through the form on this page and he matches people himself.
+     Do not reintroduce "Book a lesson" buttons or booking widgets here.
 
-     The BLOCK 4 monthly rates are the real published tiers.
+     Starter Sessions were removed in December 2026. There is no two-lesson
+     trial package, so do not reintroduce one.
+
+     The BLOCK 5 monthly rates are the real published tiers.
+
+     The form is a native Netlify form, separate from the one on the paid
+     lander so organic enquiries can be told apart from ad traffic. Do not
+     rename form-name or inquiry-source without checking what reads them.
+     It posts to /thank-you-mms.
 
      Note: never put a comment-close sequence inside a comment.
      ====================================================================== -->
@@ -28,37 +35,47 @@
   <div class="chero-bg"><img src="/img/pl-hero-lesson.jpg" alt="A jazz instructor working one-on-one with a student"></div>
   <span class="deco d1"></span>
   <div class="wrap"><div class="chero-copy">
-    <p class="eyebrow">For players at every level</p>
-    <h1>Private <span class="red">Lessons.</span></h1>
-    <p class="lede">Work one-on-one with a professional Twin Cities jazz musician, at your pace,
-      on exactly what you want to play &mdash; built around your instrument, your voice, and your
-      goals, whatever your level.</p>
+    <p class="eyebrow">Private lessons &middot; Minneapolis</p>
+    <h1>Learn from some of the Twin Cities' <span class="red">finest jazz musicians.</span></h1>
+    <p class="lede">Whether you're new to jazz, returning to your instrument after some time
+      away, or looking to take your playing further, North Star can connect you with a teacher
+      who fits your interests and goals.</p>
     <div class="facts">
       <div class="fact"><p class="k">Format</p><p class="v">One-on-one</p><p class="s">45 or 60 minutes</p></div>
-      <div class="fact"><p class="k">Where</p><p class="v">Minneapolis</p><p class="s">Studio varies by teacher</p></div>
+      <div class="fact"><p class="k">Tuition</p><p class="v">From $159</p><p class="s">per month</p></div>
       <div class="fact"><p class="k">Who</p><p class="v">Every instrument</p><p class="s">and voice</p></div>
     </div>
-    <a class="btn btn-primary" href="#teachers">Find your teacher &rarr;</a>
+    <a class="btn btn-primary" href="#signup">Get started with private lessons &rarr;</a>
+    <p class="chero-note">No audition or previous jazz experience is required.</p>
   </div></div>
   <span class="deco m1"></span><span class="deco m3"></span>
 </section>
 
-<!-- BLOCK 2 FLOW -->
+<!-- BLOCK 2 APPROACH -->
 <section class="sec has-dq"><span class="deco dq"></span><div class="wrap">
   <div class="rhythm mark"><span class="sq-red" style="height:26px"></span><span class="sq-mus" style="height:15px"></span><span class="sq-oli" style="height:22px"></span><span class="sq-ros" style="height:10px"></span><span class="sq-nav" style="height:18px"></span></div>
-  <p class="eyebrow">How to start</p>
-  <h2>From hello to <span class="red">your first lesson.</span></h2>
-  <div class="stepgrid">
-    <div class="step"><p class="n">01</p><h3>Pick your teacher</h3>
-      <p>Browse the teachers below &mdash; filter by instrument, see what days they teach, and
-        read their bios. Have someone in mind already? Even easier.</p></div>
-    <div class="step"><p class="n">02</p><h3>Book your first lesson</h3>
-      <p>Many of our teachers offer instant booking &mdash; pick your time, pay in one step, and
-        your lesson goes straight on the calendar. For the rest, sign up and we'll follow up to
-        get it scheduled. Not sure who fits? Tell us your goals and we'll help you choose.</p></div>
-    <div class="step"><p class="n">03</p><h3>Start playing</h3>
-      <p>Meet for your first lesson and continue from there at whatever pace works for you.</p></div>
-  </div>
+  <p class="eyebrow">An approach built around your goals</p>
+  <h2>Every musician comes to jazz <span class="red">from somewhere different.</span></h2>
+  <p class="lead-p">Some students are just beginning to explore improvisation. Others have years
+    of experience playing music but want to develop their jazz vocabulary, strengthen their
+    understanding of harmony, or become more comfortable playing with others.</p>
+
+  <p class="eyebrow" style="margin-top:44px">Your lessons might focus on</p>
+  <ul class="ticks">
+    <li>Improvisation, phrasing, and developing your musical vocabulary</li>
+    <li>Jazz harmony, ear training, and understanding chord changes</li>
+    <li>Rhythm, time feel, and playing with a rhythm section</li>
+    <li>Learning repertoire and interpreting jazz standards</li>
+    <li>Instrumental technique, transcription, and developing your own sound</li>
+  </ul>
+
+  <p class="body-p" style="margin-top:34px">There isn't a single curriculum that every student
+    follows. You'll work with your instructor to identify what you want to improve, develop a
+    practice approach, and build on that work from lesson to lesson.</p>
+  <p class="body-p">And because North Star is also a community of musicians who play together,
+    there are opportunities to take what you're learning beyond your private lessons through
+    our <a href="/ensembles">ensembles</a>, <a href="/programs">classes</a>, and
+    performances.</p>
 </div></section>
 
 <!-- BLOCK 3 IN THE ROOM -->
@@ -68,45 +85,18 @@
   <figure><img src="/img/pl-room-vocal.jpg" alt="A North Star vocalist at a session" loading="lazy" decoding="async"></figure>
 </div>
 
-<!-- BLOCK 4 RATES -->
-<section class="sec-tight" style="background:var(--taupe-2);border-bottom:2px solid var(--navy)">
-  <div class="wrap">
-  <p class="eyebrow">Pricing</p>
-  <h2>Simple <span class="red">monthly rates.</span></h2>
-  <p class="lead-p">Lessons are billed monthly, up front, on the 1st. Pick the length and
-    frequency that fits your schedule &mdash; you can change it between months.</p>
-
-  <div class="rates">
-    <div class="rate"><p class="k">45 minutes &middot; twice a month</p><p class="v">$159<span style="font-size:1rem">/mo</span></p><p class="s">Two 45-minute lessons</p></div>
-    <div class="rate"><p class="k">60 minutes &middot; twice a month</p><p class="v">$199<span style="font-size:1rem">/mo</span></p><p class="s">Two hour-long lessons</p></div>
-    <div class="rate"><p class="k">45 minutes &middot; weekly</p><p class="v">$299<span style="font-size:1rem">/mo</span></p><p class="s">Four 45-minute lessons</p></div>
-    <div class="rate"><p class="k">60 minutes &middot; weekly</p><p class="v">$379<span style="font-size:1rem">/mo</span></p><p class="s">Four hour-long lessons</p></div>
-  </div>
-  <p class="rate-note">Rates are billed up front on the 1st of each month. Autopay is strongly
-    encouraged &mdash; see the <a href="/enrollment-policies">enrollment policies</a> for billing and withdrawal
-    terms.</p>
-
-  <p class="eyebrow" style="margin-top:46px">Every lesson includes</p>
-  <ul class="ticks">
-    <li>One-on-one instruction tailored to your goals</li>
-    <li>A personalized practice plan from your teacher</li>
-    <li>A private Slack community for sharing recordings, charts, and questions</li>
-    <li>Invitations to perform at North Star events and recitals</li>
-  </ul>
-</div></section>
-
-<!-- BLOCK 5 TEACHERS -->
+<!-- BLOCK 4 TEACHERS
+     Names, instruments and photos only. The filter chips stay because they
+     help a visitor find their own instrument quickly; they do not book
+     anything. Every route to starting lessons is the form below. -->
 <section class="sec" id="teachers"><div class="wrap">
-  <p class="eyebrow">Choose your teacher</p>
-  <h2>Learn from working <span class="red">Twin Cities jazz musicians.</span></h2>
-  <p class="lead-p">Our faculty includes some of the Twin Cities' most respected jazz musicians
-    and educators. Alongside their teaching at North Star, our instructors maintain active
-    performing careers and bring that experience directly into their lessons.</p>
-  <p class="lead-p">Whether you're working on fundamentals, improvisation, repertoire, or
-    developing your own musical voice, we'll help connect you with an instructor who fits
-    your goals. Many teachers offer instant booking &mdash; pick your time and pay in one
-    step, and your lesson goes straight on the calendar. For everyone else, sign up and
-    we'll follow up to get it scheduled.</p>
+  <p class="eyebrow">Meet our instructors</p>
+  <h2>Learn from musicians <span class="red">who know this music.</span></h2>
+  <p class="lead-p">We're fortunate to work with an exceptional group of Twin Cities jazz
+    musicians. Our instructors bring years of performing, recording, and teaching experience to
+    North Star, along with their own perspectives on learning and making music.</p>
+  <p class="lead-p">Finding the right teacher matters. We'll help match you with someone based
+    on your instrument, experience, interests, and availability.</p>
 
   <div class="chips" role="group" aria-label="Filter teachers by instrument">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
@@ -123,119 +113,140 @@
     <article class="inst" data-inst="guitar piano">
       <div class="photo"><img src="/img/teacher-ian-duerr.jpg" alt="Ian Duerr" loading="lazy" decoding="async"></div>
       <h3>Ian Duerr</h3><p class="role">Guitar &middot; Piano</p>
-      <p class="days">Teaches Saturdays</p>
-      <a class="btn btn-ghost" href="#book-ian-duerr">Book a lesson</a>
     </article>
     <article class="inst" data-inst="guitar">
       <div class="photo"><img src="/img/teacher-chris-olson.jpg" alt="Chris Olson" loading="lazy" decoding="async"></div>
       <h3>Chris Olson</h3><p class="role">Guitar</p>
-      <p class="days">Flexible schedule</p>
-      <a class="btn btn-ghost" href="#book-chris-olson">Book a lesson</a>
     </article>
     <article class="inst" data-inst="bass">
       <div class="photo"><img src="/img/teacher-chris-bates.jpg" alt="Chris Bates" loading="lazy" decoding="async"></div>
-      <h3>Chris Bates</h3><p class="role">Bass &middot; Co-Founder &middot; Foundations of Jazz</p>
-      <p class="days">Teaches Tuesdays</p>
-      <a class="btn btn-ghost" href="#book-chris-bates">Book a lesson</a>
+      <h3>Chris Bates</h3><p class="role">Bass</p>
     </article>
     <article class="inst" data-inst="voice piano">
       <div class="photo"><img src="/img/teacher-tommy-boynton.jpg" alt="Tommy Boynton" loading="lazy" decoding="async"></div>
-      <h3>Tommy Boynton</h3><p class="role">Voice &middot; Piano &middot; Jazz Singer's Playground</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="#book-tommy-boynton">Book a lesson</a>
+      <h3>Tommy Boynton</h3><p class="role">Voice &middot; Piano</p>
     </article>
     <article class="inst" data-inst="saxophone">
       <div class="photo"><img src="/img/teacher-joe-hartnett.jpg" alt="Joe Hartnett" loading="lazy" decoding="async"></div>
-      <h3>Joe Hartnett</h3><p class="role">Saxophone &middot; Co-Founder &middot; Foundations of Jazz</p>
-      <p class="days">Tuesdays, Wednesdays &amp; Fridays</p>
-      <a class="btn btn-ghost" href="#book-joe-hartnett">Book a lesson</a>
+      <h3>Joe Hartnett</h3><p class="role">Saxophone</p>
     </article>
     <article class="inst" data-inst="trumpet">
       <div class="photo"><img src="/img/teacher-jake-baldwin.jpg" alt="Jake Baldwin" loading="lazy" decoding="async"></div>
-      <h3>Jake Baldwin</h3><p class="role">Trumpet &middot; Ensemble Instructor</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="#book-jake-baldwin">Book a lesson</a>
+      <h3>Jake Baldwin</h3><p class="role">Trumpet</p>
     </article>
     <article class="inst" data-inst="drums">
       <div class="photo"><img src="/img/teacher-mac-santiago.jpg" alt="Mac Santiago" loading="lazy" decoding="async"></div>
-      <h3>Mac Santiago</h3><p class="role">Drums &middot; Past Residency Artist</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="/#get-started">Book a lesson</a>
+      <h3>Mac Santiago</h3><p class="role">Drums</p>
     </article>
     <article class="inst" data-inst="voice piano">
       <div class="photo"><img src="/img/teacher-anya-menk.jpg" alt="Anya Menk" loading="lazy" decoding="async"></div>
-      <h3>Anya Menk</h3><p class="role">Voice &middot; Piano &middot; Jazz Voice Lab</p>
-      <p class="days">Teaches Fridays</p>
-      <a class="btn btn-ghost" href="/#get-started">Book a lesson</a>
+      <h3>Anya Menk</h3><p class="role">Voice &middot; Piano</p>
     </article>
     <article class="inst" data-inst="bass">
       <div class="photo"><img src="/img/teacher-anthony-cox.jpg" alt="Anthony Cox" loading="lazy" decoding="async"></div>
-      <h3>Anthony Cox</h3><p class="role">Bass &middot; Ensemble Instructor</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="/#get-started">Book a lesson</a>
+      <h3>Anthony Cox</h3><p class="role">Bass</p>
     </article>
     <article class="inst" data-inst="piano">
       <div class="photo"><img src="/img/teacher-kavyesh-kaviraj.jpg" alt="Kavyesh Kaviraj" loading="lazy" decoding="async"></div>
-      <h3>Kavyesh Kaviraj</h3><p class="role">Piano &middot; Past Residency Artist</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="/#get-started">Book a lesson</a>
+      <h3>Kavyesh Kaviraj</h3><p class="role">Piano</p>
     </article>
     <article class="inst" data-inst="piano">
       <div class="photo"><img src="/img/teacher-mary-louise-knutson.jpg" alt="Mary Louise Knutson" loading="lazy" decoding="async"></div>
-      <h3>Mary Louise Knutson</h3><p class="role">Piano &middot; Ensemble Instructor</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="/#get-started">Book a lesson</a>
+      <h3>Mary Louise Knutson</h3><p class="role">Piano</p>
     </article>
     <article class="inst" data-inst="guitar">
       <div class="photo"><img src="/img/teacher-chris-graham-pl.jpg" alt="Chris Graham" loading="lazy" decoding="async"></div>
-      <h3>Chris Graham</h3><p class="role">Guitar &middot; Guitar Foundations</p>
-      <p class="days">Schedule by arrangement</p>
-      <a class="btn btn-ghost" href="/#get-started">Book a lesson</a>
+      <h3>Chris Graham</h3><p class="role">Guitar</p>
     </article>
   </div>
+
+  <div class="morelink"><a class="btn btn-ghost" href="/instructors">Meet our full faculty &rarr;</a></div>
 </div></section>
 
-<!-- BLOCK 5b BOOK A LESSON -->
-<section class="sec-tight" id="book" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
+<!-- BLOCK 5 TUITION -->
+<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
   <div class="wrap">
-  <p class="eyebrow">Instant booking</p>
-  <h2>Book directly with <span class="red">these teachers.</span></h2>
-  <p class="lead-p">Pick a time and pay in one step, and your lesson goes straight on the calendar. Any teacher not listed here takes bookings through the enquiry form.</p>
-  <div class="booklist">
-    <div class="bookcard" id="book-ian-duerr">
-      <h3>Ian Duerr</h3><p class="role">Guitar &middot; Piano</p>
-      <div class="mms"><script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3pzU01DSloifQ=="></script></div>
-    </div>
-    <div class="bookcard" id="book-chris-olson">
-      <h3>Chris Olson</h3><p class="role">Guitar</p>
-      <div class="mms"><script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3p3VEJMSnMifQ=="></script></div>
-    </div>
-    <div class="bookcard" id="book-chris-bates">
-      <h3>Chris Bates</h3><p class="role">Bass</p>
-      <div class="mms"><script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3pzU3JzSk0ifQ=="></script></div>
-    </div>
-    <div class="bookcard" id="book-tommy-boynton">
-      <h3>Tommy Boynton</h3><p class="role">Voice &middot; Piano</p>
-      <div class="mms"><script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3pzU3JISlEifQ=="></script></div>
-    </div>
-    <div class="bookcard" id="book-joe-hartnett">
-      <h3>Joe Hartnett</h3><p class="role">Saxophone</p>
-      <div class="mms"><script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3pzU1dOSnMifQ=="></script></div>
-    </div>
-    <div class="bookcard" id="book-jake-baldwin">
-      <h3>Jake Baldwin</h3><p class="role">Trumpet</p>
-      <div class="mms"><script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3pzU01TSmIifQ=="></script></div>
-    </div>
+  <p class="eyebrow">Private lesson tuition</p>
+  <h2>Weekly or <span class="red">twice monthly.</span></h2>
+  <p class="lead-p">We offer weekly and twice-monthly lesson options, with both 45- and
+    60-minute sessions. Lessons are billed monthly.</p>
+
+  <div class="rates">
+    <div class="rate"><p class="k">45 minutes &middot; twice monthly</p><p class="v">$159<span style="font-size:1rem">/mo</span></p><p class="s">Two 45-minute lessons</p></div>
+    <div class="rate"><p class="k">60 minutes &middot; twice monthly</p><p class="v">$199<span style="font-size:1rem">/mo</span></p><p class="s">Two hour-long lessons</p></div>
+    <div class="rate"><p class="k">45 minutes &middot; weekly</p><p class="v">$299<span style="font-size:1rem">/mo</span></p><p class="s">Four 45-minute lessons</p></div>
+    <div class="rate"><p class="k">60 minutes &middot; weekly</p><p class="v">$379<span style="font-size:1rem">/mo</span></p><p class="s">Four hour-long lessons</p></div>
   </div>
+  <p class="rate-note">Billed up front on the 1st of each month. See the
+    <a href="/enrollment-policies">enrollment policies</a> for billing and withdrawal terms.</p>
+
+  <p class="body-p" style="margin-top:38px">In addition to your one-on-one instruction, North
+    Star students have access to our private Slack community, where members can share
+    recordings, charts, questions, and other musical resources. Students are also invited to
+    participate in North Star community events and recital opportunities.</p>
+  <p class="body-p">Scholarship support is available. We want our programs to be accessible to
+    people from a range of financial circumstances.
+    <a href="/scholarship-fund">Learn more about scholarships</a>.</p>
 </div></section>
 
-<!-- BLOCK 6 CLOSE -->
+<!-- BLOCK 6 FORM -->
+<section class="sec" id="signup"><div class="wrap">
+  <p class="eyebrow">Getting started</p>
+  <h2>Let's find the right <span class="red">teacher for you.</span></h2>
+  <p class="lead-p">Tell us a little about your musical background, what you play, and what
+    you're interested in learning.</p>
+  <p class="lead-p">If there's a particular instructor you'd like to study with, we're happy to
+    explore their availability. Otherwise, we'll help recommend someone who we think would be a
+    good fit.</p>
+
+  <form class="leadform" name="private-lessons-signup" method="POST" data-netlify="true"
+        netlify-honeypot="bot-field" action="/thank-you-mms">
+    <input type="hidden" name="form-name" value="private-lessons-signup">
+    <input type="hidden" name="inquiry-source" value="Private Lessons page">
+    <input type="hidden" name="landing_page" value="/private-lessons">
+    <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+    <div class="frow">
+      <div class="ffield">
+        <label for="p-first">First name <span class="req">*</span></label>
+        <input type="text" id="p-first" name="firstName" required autocomplete="given-name">
+      </div>
+      <div class="ffield">
+        <label for="p-last">Last name <span class="req">*</span></label>
+        <input type="text" id="p-last" name="lastName" required autocomplete="family-name">
+      </div>
+    </div>
+    <div class="ffield">
+      <label for="p-email">Email <span class="req">*</span></label>
+      <input type="email" id="p-email" name="email" required autocomplete="email">
+    </div>
+    <div class="ffield">
+      <label for="p-inst">What do you play? <span class="req">*</span></label>
+      <input type="text" id="p-inst" name="instrument" required
+             placeholder="Trumpet, upright bass, voice, piano&hellip;">
+    </div>
+    <div class="ffield">
+      <label for="p-msg">Your background and what you'd like to work on</label>
+      <textarea id="p-msg" name="message" rows="4"
+                placeholder="Where you are musically, what you're interested in learning, an instructor you have in mind&hellip;"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Get started with private lessons &rarr;</button>
+    <p class="formnote">All instruments and experience levels are welcome. We'll follow up
+      within a few days.</p>
+  </form>
+
+  <p class="body-p" style="margin-top:34px">Most lessons take place at North Star's Minneapolis
+    location, though some instructors also teach from their own studios.</p>
+</div></section>
+
+<!-- BLOCK 7 CLOSE -->
 <section class="band">
   <span class="deco d3"></span>
   <div class="wrap">
-    <h2>Not sure who <span class="m">to pick?</span></h2>
-    <p style="margin-top:18px;font-size:17px;color:rgba(219,210,198,.84);max-width:34em">Tell us
-      your instrument and what you're working on, and we'll point you at the right teacher.</p>
+    <h2>Rather talk <span class="m">it through first?</span></h2>
+    <p style="margin-top:18px;font-size:17px;color:rgba(219,210,198,.84);max-width:34em">Book a
+      quick call and we'll help you work out whether this is the right fit, and who you'd get on
+      with. Fifteen minutes, no prep needed.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
       <a class="btn btn-primary" href="https://calendly.com/hello-northstarjazzworkshops/15min" target="_blank" rel="noopener noreferrer">Book a quick call &rarr;</a>
       <a class="btn btn-ghost" style="border-color:var(--mustard);color:var(--mustard)" href="mailto:hello@northstarjazzworkshops.com">Email us</a>

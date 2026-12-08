@@ -781,12 +781,10 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
    settings. So we give it room and otherwise stay out of its way. */
 .mms{margin-top:30px}
 .mms-note{margin:14px 0 0;font-size:14px;color:#55566a}
-.booklist{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:34px}
-.bookcard{background:var(--taupe-2);border-top:5px solid var(--red);padding:22px 24px 26px}
-.bookcard:nth-child(2n){border-top-color:var(--mustard)}
-.bookcard h3{font-size:1.2rem;margin:0 0 4px}
-.bookcard .role{margin:0 0 16px;font-size:13.5px;color:#55566a}
-.bookcard .mms{margin-top:0}
+/* The .booklist / .bookcard rules that lived here styled the per-teacher
+   instant-booking cards on /private-lessons. Those were removed in December
+   2026 -- every enquiry now goes through the form on that page -- so the
+   rules went with them rather than sitting unused. */
 
 /* ---- paid landing page ---- */
 .barebar{background:var(--taupe);border-bottom:2px solid var(--charcoal);padding:16px 32px}
@@ -823,7 +821,6 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 }
 
 @media (max-width:900px){
-  .booklist{grid-template-columns:1fr}
 
   .feature{padding:92px 0 58px}
   .evgrid{grid-template-columns:repeat(2,1fr)}
