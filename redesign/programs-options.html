@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Programs page — layout options</title>
+<link rel="stylesheet" href="/css/nsjw.css">
+
+<!--
+     THROWAWAY. Three layout options for /programs, with the real content,
+     the real stylesheet and the real photos, so they can be judged on a
+     phone rather than described in a chat message.
+
+     Not in pages.json, not in the sitemap, not linked from anywhere.
+     DELETE THIS FILE once a direction is picked.
+
+     Everything below is scoped under .opt so none of it can leak into the
+     real stylesheet or the real pages.
+-->
+
+<style>
+  .optbar{background:var(--charcoal);color:var(--taupe);padding:26px 0 24px}
+  .optbar h1{color:var(--taupe);font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 8px}
+  .optbar p{margin:0;max-width:52ch;font-size:15px;color:rgba(219,210,198,.82)}
+  .optlabel{background:var(--red);color:#fff;padding:16px 0}
+  .optlabel .wrap{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .optlabel h2{color:#fff;font-size:1.5rem;margin:0}
+  .optlabel span{font-size:14px;color:rgba(255,255,255,.88)}
+  .opt{padding:44px 0 58px}
+
+  /* ---------- OPTION 1: rows ---------- */
+  .oprow{display:flex;gap:22px;align-items:center;padding:18px 0;
+    border-bottom:1px solid rgba(63,63,63,.18);text-decoration:none;color:inherit}
+  .oprow:first-of-type{border-top:1px solid rgba(63,63,63,.18)}
+  .oprow .th{flex:0 0 112px;height:112px;overflow:hidden;position:relative}
+  .oprow .th img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+  .oprow .th::after{content:'';position:absolute;inset:0;background:var(--charcoal);
+    mix-blend-mode:color;opacity:var(--tint-dark)}
+  .oprow .meta{flex:1;min-width:0}
+  .oprow h4{margin:0 0 5px;font-size:1.3rem;letter-spacing:-.01em}
+  .oprow p{margin:0;font-size:15px;color:#55566a;max-width:60ch}
+  .oprow .go{flex:0 0 auto;font-family:var(--body);font-weight:600;font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--red-t)}
+  .oprow:hover h4{color:var(--red-t)}
+
+  /* ---------- OPTION 2: compact grid ---------- */
+  .opgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .opcard{text-decoration:none;color:inherit;background:var(--taupe-2);
+    border-top:4px solid var(--red);display:flex;flex-direction:column}
+  .opcard:nth-child(3n+2){border-top-color:var(--mustard)}
+  .opcard:nth-child(3n+3){border-top-color:var(--olive)}
+  .opcard .shot{aspect-ratio:16/10;overflow:hidden;position:relative}
+  .opcard .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+  .opcard .shot::after{content:'';position:absolute;inset:0;background:var(--charcoal);
+    mix-blend-mode:color;opacity:var(--tint-dark)}
+  .opcard .bd{padding:16px 18px 20px}
+  .opcard h4{margin:8px 0 6px;font-size:1.2rem}
+  .opcard p{margin:0;font-size:14.5px;color:#55566a}
+
+  /* ---------- OPTION 3: index ---------- */
+  .opindex{border-top:2px solid var(--charcoal)}
+  .opidx{display:grid;grid-template-columns:1fr auto;gap:10px 22px;align-items:baseline;
+    padding:20px 0;border-bottom:1px solid rgba(63,63,63,.18);
+    text-decoration:none;color:inherit}
+  .opidx h4{margin:0;font-size:1.5rem;letter-spacing:-.012em}
+  .opidx .sub{grid-column:1/-1;margin:0;font-size:15px;color:#55566a;max-width:62ch}
+  .opidx:hover h4{color:var(--red-t)}
+
+  .opnote{background:var(--taupe-2);border-top:2px solid var(--charcoal);
+    border-bottom:2px solid var(--charcoal);padding:22px 0}
+  .opnote ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+  .opnote li{margin:6px 0}
+
+  @media (max-width:700px){
+    .opgrid{grid-template-columns:1fr 1fr;gap:16px}
+    .oprow{gap:15px;padding:15px 0}
+    .oprow .th{flex:0 0 78px;height:78px}
+    .oprow h4{font-size:1.1rem}
+    .oprow p{font-size:14px}
+    .oprow .go{display:none}
+    .opcard h4{font-size:1rem}
+    .opcard p{display:none}
+    .opidx h4{font-size:1.25rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="optbar"><div class="wrap">
+  <h1>Programs page &mdash; three layouts</h1>
+  <p>The same eight programs, three ways. Scroll the whole thing on your phone,
+    then tell me a number. This page is throwaway and gets deleted either way.</p>
+</div></div>
+
+<div class="opnote"><div class="wrap">
+  <p style="margin:0"><b>What is wrong with the current one</b></p>
+  <ul>
+    <li>The Vocal tier holds one card in a three-column grid, so two thirds of the row is empty.</li>
+    <li>Four cards across squeezes each to 261px, so the copy stacks into a tall narrow column.</li>
+    <li>Three different card widths appear on the same page (261px and 356px), and three different card heights (566, 484, 509).</li>
+    <li>On a phone all eight become full-width blocks around 500px tall, so the page is a very long scroll for eight links.</li>
+  </ul>
+</div></div>
+
+<!-- ============ OPTION 1 ============ -->
+<div class="optlabel"><div class="wrap">
+  <h2>Option 1 &mdash; Rows</h2>
+  <span>One line per program. Same height every time, no grid to fill, short on a phone.</span>
+</div></div>
+<section class="opt"><div class="wrap">
+  <p class="eyebrow">Group classes &mdash; instrumental</p>
+  <a class="oprow" href="/open-spaces-ensemble">
+    <div class="th"><img src="/img/prog-open-spaces.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-olive">Waitlist</span></p>
+      <h4>Open Spaces Ensemble</h4>
+      <p>Six sessions with Chris Bates, exploring sound through games and real-time composition. Capped at 10.</p></div>
+    <span class="go">Learn more &rarr;</span></a>
+  <a class="oprow" href="/foundations-of-jazz">
+    <div class="th"><img src="/img/prog-foundations.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-red">Now enrolling</span></p>
+      <h4>Foundations of Jazz</h4>
+      <p>A group class in jazz improvisation for players newer to jazz, with Joe Hartnett and Chris Bates.</p></div>
+    <span class="go">Learn more &rarr;</span></a>
+  <a class="oprow" href="/jazz-guitar-foundations">
+    <div class="th"><img src="/img/prog-guitar.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-red">Now enrolling</span></p>
+      <h4>Jazz Guitar Foundations</h4>
+      <p>Comping, harmony, time feel and improvisation for intermediate guitarists, with Chris Graham.</p></div>
+    <span class="go">Enroll &rarr;</span></a>
+  <a class="oprow" href="/improv-lab">
+    <div class="th"><img src="/img/prog-improv-lab.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-olive">Cohort full</span></p>
+      <h4>Improv Lab</h4>
+      <p>A focused class on improvisation, for players building vocabulary and ear.</p></div>
+    <span class="go">Learn more &rarr;</span></a>
+
+  <p class="eyebrow" style="margin-top:40px">Group classes &mdash; vocal</p>
+  <a class="oprow" href="/jazz-singers-playground">
+    <div class="th"><img src="/img/prog-singers-playground.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-red">Now enrolling</span></p>
+      <h4>The Jazz Singer's Playground</h4>
+      <p>Repertoire, phrasing and ensemble singing for vocalists, with Tommy Boynton.</p></div>
+    <span class="go">Enroll &rarr;</span></a>
+
+  <p class="eyebrow" style="margin-top:40px">Other ways to play</p>
+  <a class="oprow" href="/private-lessons">
+    <div class="th"><img src="/img/prog-private-lessons.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-mustard">One-on-one</span></p>
+      <h4>Private Lessons</h4>
+      <p>One-on-one work with some of the best jazz musicians in the Twin Cities. Year-round.</p></div>
+    <span class="go">Learn more &rarr;</span></a>
+  <a class="oprow" href="/community-programs/jam-sessions">
+    <div class="th"><img src="/img/prog-jam-sessions.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-mustard">Free &middot; drop-in</span></p>
+      <h4>Jam Sessions</h4>
+      <p>Fourth Tuesdays at MetroNOME Brewery. Free, all levels, charts provided.</p></div>
+    <span class="go">Learn more &rarr;</span></a>
+  <a class="oprow" href="/events">
+    <div class="th"><img src="/img/prog-clinics.jpg" alt=""></div>
+    <div class="meta"><p><span class="tag tag-mustard">As announced</span></p>
+      <h4>Clinics &amp; Masterclasses</h4>
+      <p>Visiting artists and Twin Cities players, for an afternoon or an evening.</p></div>
+    <span class="go">See what's coming up &rarr;</span></a>
+</div></section>
+
+<!-- ============ OPTION 2 ============ -->
+<div class="optlabel"><div class="wrap">
+  <h2>Option 2 &mdash; Compact grid</h2>
+  <span>Still cards, but one line of copy and a wide photo, so they stay short. Two across on a phone.</span>
+</div></div>
+<section class="opt" style="background:var(--taupe-2)"><div class="wrap">
+  <p class="eyebrow">Group classes</p>
+  <div class="opgrid">
+    <a class="opcard" href="/open-spaces-ensemble"><div class="shot"><img src="/img/prog-open-spaces.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-olive">Waitlist</span><h4>Open Spaces Ensemble</h4><p>Sound, games and real-time composition.</p></div></a>
+    <a class="opcard" href="/foundations-of-jazz"><div class="shot"><img src="/img/prog-foundations.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-red">Now enrolling</span><h4>Foundations of Jazz</h4><p>The way into jazz improvisation.</p></div></a>
+    <a class="opcard" href="/jazz-guitar-foundations"><div class="shot"><img src="/img/prog-guitar.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-red">Now enrolling</span><h4>Jazz Guitar Foundations</h4><p>For intermediate guitarists.</p></div></a>
+    <a class="opcard" href="/improv-lab"><div class="shot"><img src="/img/prog-improv-lab.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-olive">Cohort full</span><h4>Improv Lab</h4><p>Vocabulary and ear.</p></div></a>
+    <a class="opcard" href="/jazz-singers-playground"><div class="shot"><img src="/img/prog-singers-playground.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-red">Now enrolling</span><h4>The Jazz Singer's Playground</h4><p>The way into jazz singing.</p></div></a>
+    <a class="opcard" href="/private-lessons"><div class="shot"><img src="/img/prog-private-lessons.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-mustard">One-on-one</span><h4>Private Lessons</h4><p>Every instrument and voice.</p></div></a>
+    <a class="opcard" href="/community-programs/jam-sessions"><div class="shot"><img src="/img/prog-jam-sessions.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-mustard">Free &middot; drop-in</span><h4>Jam Sessions</h4><p>Fourth Tuesdays at MetroNOME.</p></div></a>
+    <a class="opcard" href="/events"><div class="shot"><img src="/img/prog-clinics.jpg" alt=""></div>
+      <div class="bd"><span class="tag tag-mustard">As announced</span><h4>Clinics &amp; Masterclasses</h4><p>Visiting artists, in the room.</p></div></a>
+  </div>
+</div></section>
+
+<!-- ============ OPTION 3 ============ -->
+<div class="optlabel"><div class="wrap">
+  <h2>Option 3 &mdash; Index</h2>
+  <span>No photos at all. Fastest to scan, shortest page, leans on the type.</span>
+</div></div>
+<section class="opt"><div class="wrap">
+  <p class="eyebrow">Group classes &mdash; instrumental</p>
+  <div class="opindex">
+    <a class="opidx" href="/open-spaces-ensemble"><h4>Open Spaces Ensemble</h4><span class="tag tag-olive">Waitlist</span>
+      <p class="sub">Six sessions with Chris Bates, exploring sound through games and real-time composition.</p></a>
+    <a class="opidx" href="/foundations-of-jazz"><h4>Foundations of Jazz</h4><span class="tag tag-red">Now enrolling</span>
+      <p class="sub">A group class in jazz improvisation for players newer to jazz.</p></a>
+    <a class="opidx" href="/jazz-guitar-foundations"><h4>Jazz Guitar Foundations</h4><span class="tag tag-red">Now enrolling</span>
+      <p class="sub">Comping, harmony, time feel and improvisation, with Chris Graham.</p></a>
+    <a class="opidx" href="/improv-lab"><h4>Improv Lab</h4><span class="tag tag-olive">Cohort full</span>
+      <p class="sub">A focused class on improvisation.</p></a>
+  </div>
+
+  <p class="eyebrow" style="margin-top:40px">Group classes &mdash; vocal</p>
+  <div class="opindex">
+    <a class="opidx" href="/jazz-singers-playground"><h4>The Jazz Singer's Playground</h4><span class="tag tag-red">Now enrolling</span>
+      <p class="sub">Repertoire, phrasing and ensemble singing, with Tommy Boynton.</p></a>
+  </div>
+
+  <p class="eyebrow" style="margin-top:40px">Other ways to play</p>
+  <div class="opindex">
+    <a class="opidx" href="/private-lessons"><h4>Private Lessons</h4><span class="tag tag-mustard">One-on-one</span>
+      <p class="sub">One-on-one work with some of the best jazz musicians in the Twin Cities.</p></a>
+    <a class="opidx" href="/community-programs/jam-sessions"><h4>Jam Sessions</h4><span class="tag tag-mustard">Free &middot; drop-in</span>
+      <p class="sub">Fourth Tuesdays at MetroNOME Brewery. Free, all levels, charts provided.</p></a>
+    <a class="opidx" href="/events"><h4>Clinics &amp; Masterclasses</h4><span class="tag tag-mustard">As announced</span>
+      <p class="sub">Visiting artists and Twin Cities players, for an afternoon or an evening.</p></a>
+  </div>
+</div></section>
+
+<div class="opnote"><div class="wrap">
+  <p style="margin:0"><b>Worth knowing</b></p>
+  <ul>
+    <li>All three keep the flagship ensembles block and the closing band exactly as they are. Only the program list changes.</li>
+    <li>Option 1 and 3 have no grid to fill, so the single vocal class stops looking like a mistake and new programs can be added one at a time.</li>
+    <li>Option 2 still has a grid, but eight items divide evenly by two and four, so there is no orphan today. Adding a ninth brings the problem back.</li>
+    <li>They can be mixed: rows for the classes, a compact grid for "other ways to play".</li>
+  </ul>
+</div></div>
+
+</body>
+</html>
