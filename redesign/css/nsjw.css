@@ -623,7 +623,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
    are the same size wherever they appear. Keep the copy to one line. */
 .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .pcard{display:flex;flex-direction:column;text-decoration:none;background:var(--taupe-2);
-  border-top:4px solid var(--red);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+  border:2px solid var(--charcoal);border-top-width:5px;border-top-color:var(--red);
+  transition:transform .3s cubic-bezier(.2,.7,.3,1)}
 .pcards .pcard:nth-child(3n+2){border-top-color:var(--mustard)}
 .pcards .pcard:nth-child(3n+3){border-top-color:var(--olive)}
 .pcard:hover{transform:translateY(-4px)}
