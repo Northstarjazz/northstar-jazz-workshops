@@ -43,6 +43,11 @@
     <img class="lockup" src="/img/logo-horizontal.svg" alt="North Star Jazz Workshops" width="232" height="71">
   </a>
   <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+  <!-- The backdrop and the rhythm bars for the full-screen mobile menu.
+       Both are inert decoration; under 900px the stylesheet brings them in.
+       Above 900px they are never painted. -->
+  <div class="navscrim" aria-hidden="true"></div>
+  <div class="navdeco" aria-hidden="true"><span class="sq-red" style="height:30px"></span><span class="sq-mus" style="height:17px"></span><span class="sq-oli" style="height:25px"></span><span class="sq-ros" style="height:11px"></span><span class="sq-nav" style="height:21px;background:var(--taupe)"></span></div>
   <div class="navlinks" id="navlinks">
     <a href="/programs">Programs</a><a href="/ensembles">Ensembles</a><a href="/community-programs/jam-sessions">Jam Sessions</a>
     <a href="/events">Events</a><a href="/instructors">Instructors</a><a href="/member-portal">Member Portal</a>
@@ -78,9 +83,15 @@
 
 <!-- BLOCK 2 INTRO -->
 <section class="sec has-dq"><span class="deco dq"></span><div class="wrap">
-  <h2>A clearer way<br><span class="red">into the music.</span></h2>
-  <p class="lead-p">Foundations of Jazz is a playing-based course. You learn tunes, work through form and changes, and improvise with other people in the room, rather than working through theory on paper and hoping it transfers to the bandstand.</p>
-  <p class="body-p">It works as a complete experience on its own. For players who want to keep going, it is also the natural step into one of North Star's small-group ensembles.</p>
+  <h2>A playing-based<br><span class="red">way into jazz.</span></h2>
+  <p class="lead-p">Foundations of Jazz is for musicians who want a clearer, more supportive way
+    into the music. You'll work on the core skills that come up in real playing situations:
+    learning tunes, understanding form, building confidence with improvisation, strengthening
+    time feel, and listening closely to the people around you.</p>
+  <p class="body-p">The course is designed for musicians who are newer to jazz, returning to
+    playing, or looking for a stronger foundation before joining an ensemble. Many people take
+    Foundations as a complete experience in itself. For those who want to keep going, it's also
+    a natural first step into North Star's ongoing small-group jazz ensembles.</p>
 </div></section>
 
 <!-- BLOCK 3 OUTCOMES -->
@@ -91,7 +102,10 @@
     <h2>What you'll walk<br><span class="red">away with.</span></h2>
   </div>
   <div>
-    <p style="margin:0">Six sessions is enough to change how you hear a tune and how you sit in a group.</p>
+    <p style="margin:0">Most musicians who want to play jazz run into the same gap:
+      knowing some theory isn't the same as being able to play it with other people.
+      Foundations is built to close that gap.</p>
+    <p style="margin:14px 0 0">Over six sessions, you'll:</p>
     <ul class="ticks">
       <li>Learn and play through real jazz repertoire</li>
       <li>Develop a working feel for form and how chord changes move</li>
@@ -131,27 +145,58 @@
 
 <!-- BLOCK 5 TEACHERS -->
 <section class="teacher"><div class="wrap">
-  <p class="eyebrow">Your teacher</p>
-  <div class="tgrid" style="margin-top:28px">
+  <p class="eyebrow">Your teachers</p>
+  <h2 style="margin-top:6px">Joe Hartnett &amp; <span class="m">Chris Bates.</span></h2>
+  <div class="tgrid" style="margin-top:34px">
     <div class="tshot"><span class="deco s1"></span><span class="deco s2"></span><img src="/img/teacher-joe-hartnett.jpg" alt="Joe Hartnett" loading="lazy" decoding="async"></div>
     <div>
-      <h2>Joe Hartnett</h2>
-      <p class="role" style="margin-top:14px">Saxophone &middot; Co-Founder</p>
-      <p>Read Joe's full bio on the instructors page.</p>
-      <a class="btn btn-ghost" href="/instructors" style="border-color:var(--mustard);color:var(--mustard);margin-top:10px">Meet the faculty</a>
+      <h3>Joe Hartnett</h3>
+      <p class="role" style="margin-top:12px">Saxophone &middot; Co-Founder</p>
+      <p>Joe is a saxophonist, educator, and Co-Founder of North Star Jazz Workshops. He holds
+        a B.F.A. in Jazz Performance from The New School in NYC, taught combos and classes at
+        the California Jazz Conservatory for nearly a decade, and ran the Berkeley Jazz
+        Workshops &mdash; small-group jazz instruction for adult musicians. His own playing has
+        taken him to SFJAZZ, the Telluride Jazz Festival, and Irving Plaza.</p>
+    </div>
+  </div>
+  <div class="tgrid" style="margin-top:44px">
+    <div class="tshot"><span class="deco s1"></span><span class="deco s2"></span><img src="/img/teacher-chris-bates.jpg" alt="Chris Bates" loading="lazy" decoding="async"></div>
+    <div>
+      <h3>Chris Bates</h3>
+      <p class="role" style="margin-top:12px">Bass &middot; Co-Founder</p>
+      <p>Chris is a bassist, composer, and Co-Founder of North Star Jazz Workshops. A vital
+        figure in the Twin Cities jazz scene, he holds a McKnight Composer's Fellowship and has
+        released several critically acclaimed albums, including ongoing projects with The Good
+        Vibes Trio and Atlantis Quartet. His compositions have been performed by big bands and
+        contemporary ensembles, and he's taught at the University of Minnesota Morris.</p>
+      <a class="btn btn-ghost" href="/instructors" style="border-color:var(--mustard);color:var(--mustard);margin-top:14px">Meet the faculty</a>
     </div>
   </div>
 </div></section>
-<section class="teacher"><div class="wrap">
-  <p class="eyebrow">Your teacher</p>
-  <div class="tgrid" style="margin-top:28px">
-    <div class="tshot"><span class="deco s1"></span><span class="deco s2"></span><img src="/img/teacher-chris-bates.jpg" alt="Chris Bates" loading="lazy" decoding="async"></div>
-    <div>
-      <h2>Chris Bates</h2>
-      <p class="role" style="margin-top:14px">Bass &middot; Co-Founder</p>
-      <p>Read Chris's full bio on the instructors page.</p>
-      <a class="btn btn-ghost" href="/instructors" style="border-color:var(--mustard);color:var(--mustard);margin-top:10px">Meet the faculty</a>
-    </div>
+
+<!-- BLOCK 5b WHAT MEMBERS SAY
+     The three quotes running on the live page, attributed as they are there.
+     Melanie's is specific to this course and keeps its full attribution. -->
+<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
+  <div class="wrap">
+  <p class="eyebrow">From the room</p>
+  <h2>What members <span class="red">say.</span></h2>
+  <div class="rev-grid">
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>I recently got my own bass after 10 years of not playing and wanted to get
+        into jazz. Even though I was very nervous, it was the most welcoming
+        environment.</blockquote>
+      <figcaption>&mdash; Melanie H. &middot; Bass &middot; Foundations of Jazz</figcaption></figure>
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>North Star was exactly the program I was looking for to get back into playing
+        jazz in a friendly and welcoming environment. The instructors are all
+        fantastic.</blockquote>
+      <figcaption>&mdash; North Star member</figcaption></figure>
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>Repertoire and workshops are challenging but doable, which is the perfect
+        sweet spot. Instructors hear everything and give you great, practical advice on how to
+        level up.</blockquote>
+      <figcaption>&mdash; North Star member</figcaption></figure>
   </div>
 </div></section>
 
@@ -161,14 +206,17 @@
   <p class="eyebrow">Enrollment</p>
   <h2>Reserve <span class="red">your spot.</span></h2>
   <p class="price">$450<small>Paid as three monthly installments of $150. Your first payment confirms your enrollment in the next cohort.</small></p>
-  <p class="body-p" style="margin-top:26px"><b>Now enrolling for November.</b><br>1st and 3rd Wednesdays, 7:45 &ndash; 9:45pm: November 4 and 18, December 2 and 16, January 6 and 20.</p>
+  <p class="body-p" style="margin-top:26px">The next round runs November through January, 1st
+    and 3rd Wednesdays from 7:45 to 9:45pm: November 4 and 18, December 2 and 16, January 6 and
+    20. Tuition is $450, paid as three monthly installments of $150. Your first payment confirms
+    your spot.</p>
   <div class="mms">
     <script src="https://app.mymusicstaff.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9mRmZKYyIsIldlYnNpdGVJRCI6Indic181eVlKMCIsIldlYnNpdGVCbG9ja0lEIjoid2JiX3pwNTZkSnoifQ=="></script>
   </div>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
-    <a class="btn btn-primary" href="mailto:hello@northstarjazzworkshops.com?subject=Foundations%20of%20Jazz">Reserve your spot &rarr;</a>
-    <a class="btn btn-ghost" href="https://calendly.com/hello-northstarjazzworkshops/15min" target="_blank" rel="noopener noreferrer">Book a quick call</a>
-  </div>
+  <p class="body-p" style="margin-top:26px">Still thinking it through?
+    <a href="https://calendly.com/hello-northstarjazzworkshops/15min" target="_blank" rel="noopener noreferrer">Book a call</a>
+    and we'll help you figure out if it's the right fit. Questions? Email us anytime at
+    <a href="mailto:hello@northstarjazzworkshops.com">hello@northstarjazzworkshops.com</a>.</p>
 </div></div></section>
 
 <footer>

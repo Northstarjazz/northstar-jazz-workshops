@@ -408,6 +408,17 @@ nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 nav.open .nav-toggle span:nth-child(2){opacity:0}
 nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
+/* ---------- full-screen mobile menu ----------
+   Only ever active under 900px, where .nav-toggle is visible. The whole
+   .nav-in becomes the overlay rather than introducing a second copy of the
+   links, so there is still one set of nav markup to maintain.
+
+   Everything here is inside the 900px query below; these rules are the
+   shared pieces the query switches on. */
+.navscrim{position:fixed;inset:0;z-index:59;background:var(--charcoal);
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+nav.open .navscrim{opacity:1;pointer-events:auto}
+
 
 /* ============ ensembles page ============ */
 .chero h1 .red{color:var(--red)}
@@ -876,17 +887,66 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .artists{grid-template-columns:1fr;gap:40px}
   .plan,.sgrid{grid-template-columns:1fr;gap:34px}
   .artist .ashot{max-width:330px}
-  /* mobile nav panel */
-  .nav-toggle{display:block;margin-left:auto;order:2}
+  /* ---- full-screen mobile menu ----
+     The links sit in a fixed layer above the scrim, so the page behind is
+     fully covered rather than showing through a dropdown. The brand and the
+     toggle stay put at the top, which keeps the close control exactly where
+     the open control was. */
+  .nav-toggle{display:block;margin-left:auto;order:2;position:relative;z-index:62}
+  nav.open .nav-toggle{color:var(--taupe)}
   .nav-cta{order:3}
-  .navlinks{display:none;position:absolute;top:100%;left:0;right:0;z-index:50;
-    background:var(--taupe);border-bottom:2px solid var(--charcoal);
-    flex-direction:column;gap:0;margin:0;padding:6px 22px 16px;
-    box-shadow:0 14px 24px rgba(31,31,31,.14)}
-  nav.open .navlinks{display:flex}
-  .navlinks a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(63,63,63,.14)}
-  .navlinks a:last-child{border-bottom:0}
+
+  /* backdrop-filter makes <nav> a containing block for position:fixed
+     descendants, which pinned the whole overlay inside the 60px bar. Drop
+     the filter while the menu is open and the overlay refers to the
+     viewport again. This cost an hour; do not put it back. */
+  nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:transparent;border-bottom-color:transparent}
+  nav.open .brand,nav.open .nav-cta{position:relative;z-index:62}
+  /* The dark lockup disappears on the charcoal overlay, so swap to the
+     reversed one. Done as a background on the link, with the <img> merely
+     hidden, so the link keeps the image's dimensions. */
+  nav.open .brand{background:url('/img/logo-horizontal-rev.svg') left center/contain no-repeat}
+  nav.open .brand .lockup{visibility:hidden}
+
+  .navlinks{position:fixed;left:0;right:0;top:0;bottom:0;z-index:61;
+    flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:0;margin:0;padding:0 30px;
+    opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+  nav.open .navlinks{opacity:1;visibility:visible}
+
+  .navlinks a{font-family:var(--display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(2.1rem,10vw,3.1rem);line-height:1.04;letter-spacing:-.01em;
+    color:var(--taupe);padding:9px 0;border-bottom:0;
+    transform:translateY(14px);opacity:0;
+    transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s ease,color .15s ease}
+  .navlinks a:hover,.navlinks a:active{color:var(--red);border-bottom-color:transparent}
   .navlinks a::after{display:none}
+  /* Staggered entrance. Six links, so six steps; a seventh would simply
+     arrive with the sixth rather than breaking anything. */
+  nav.open .navlinks a{transform:none;opacity:1}
+  nav.open .navlinks a:nth-child(1){transition-delay:.06s}
+  nav.open .navlinks a:nth-child(2){transition-delay:.10s}
+  nav.open .navlinks a:nth-child(3){transition-delay:.14s}
+  nav.open .navlinks a:nth-child(4){transition-delay:.18s}
+  nav.open .navlinks a:nth-child(5){transition-delay:.22s}
+  nav.open .navlinks a:nth-child(6){transition-delay:.26s}
+
+  /* The brand marks from the rest of the site, so the menu belongs to the
+     same world as the pages. Pointer events off: they are decoration and
+     must never swallow a tap meant for a link. */
+  .navscrim::before,.navscrim::after{content:'';position:absolute;pointer-events:none}
+  .navscrim::before{top:-70px;right:-60px;width:230px;height:230px;border-radius:50%;
+    background:var(--rose);opacity:.26}
+  .navscrim::after{bottom:5%;left:-78px;width:168px;height:168px;border-radius:50%;
+    border:16px solid rgba(222,171,34,.34)}
+  .navdeco{position:fixed;left:0;bottom:0;z-index:61;display:flex;align-items:flex-end;
+    gap:7px;height:46px;padding-left:30px;pointer-events:none;
+    opacity:0;transition:opacity .4s ease .24s}
+  nav.open .navdeco{opacity:1}
+  .navdeco span{display:block;width:16px}
+
+  html.navlock,body.navlock{overflow:hidden}
 }
 
 
@@ -917,8 +977,14 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
     .nav-cta .btn-ghost{display:none}
   .nav-cta .btn{padding:10px 16px;font-size:11px}
   .topbar{font-size:12.5px;padding:8px 14px;line-height:1.45}
-  .hero{min-height:auto;padding:34px 0 0}
-  .hero-copy{padding:54px 0 48px}
+  /* The hero fills the phone screen before any scrolling.
+     svh is the small viewport height -- the height with the browser's own
+     chrome showing -- so the hero does not jump as Safari's address bar
+     collapses. --chrome is the topbar plus the nav, measured in nsjw.js;
+     the 126px fallback is close enough that a no-JS page still looks right. */
+  .hero{min-height:calc(100svh - var(--chrome,126px));padding:0;
+    justify-content:flex-end}
+  .hero-copy{padding:40px 0 46px}
   h1{font-size:clamp(2.35rem,9.6vw,3.3rem)}
   h2{font-size:clamp(2rem,8.4vw,2.8rem)}
   .hero .lede{font-size:17px;margin-top:20px}

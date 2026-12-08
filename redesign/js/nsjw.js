@@ -12,6 +12,11 @@
     var setOpen = function (open) {
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      /* The menu covers the viewport, so the page behind it must not scroll
+         under the finger. Set on both elements because iOS Safari honours
+         one and desktop browsers the other. */
+      document.documentElement.classList.toggle('navlock', open);
+      document.body.classList.toggle('navlock', open);
     };
     toggle.addEventListener('click', function () {
       setOpen(!nav.classList.contains('open'));
@@ -28,13 +33,30 @@
       }
     });
     document.addEventListener('click', function (e) {
-      if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false);
+      if (!nav.classList.contains('open')) return;
+      /* The scrim lives inside <nav>, so "outside the nav" is no longer
+         enough to mean "close me" -- tapping the backdrop has to count too. */
+      if (e.target.classList.contains('navscrim') || !nav.contains(e.target)) setOpen(false);
     });
     // a resize back to desktop should not leave the panel stuck open
     addEventListener('resize', function () {
       if (innerWidth > 900 && nav.classList.contains('open')) setOpen(false);
     }, { passive: true });
   }
+
+  /* ---------- how tall the fixed chrome is ----------
+     The mobile hero wants to fill exactly what is left of the screen under
+     the announcement bar and the nav. Those two vary with text wrapping, so
+     measure rather than guess, and publish it as --chrome for the CSS.
+     Re-measured on resize because rotating a phone rewraps the topbar. */
+  var setChrome = function () {
+    var bar = document.querySelector('.topbar');
+    var h = (nav ? nav.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
+    if (h > 0) document.documentElement.style.setProperty('--chrome', h + 'px');
+  };
+  setChrome();
+  addEventListener('resize', setChrome, { passive: true });
+  addEventListener('load', setChrome);
 
   /* ---------- instrument filter (private lessons) ----------
      Progressive: without JS every card is simply visible and the chips
