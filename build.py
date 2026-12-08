@@ -337,6 +337,50 @@ def main():
         failed += 1
         print("FAIL dead internal link %s  (on %s)" % (target, ", ".join(sorted(set(where)))))
 
+    # Structured data is invisible: a JSON-LD block with a trailing comma is
+    # silently discarded by Google and nothing on the page looks wrong. Parse
+    # every block every build, and insist each page carries the Organization
+    # record that ties the site to one entity.
+    for dest, html in sorted(built.items()):
+        blocks = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        if not blocks:
+            failed += 1
+            print("FAIL %s has no JSON-LD at all" % dest)
+            continue
+        types = []
+        for i, raw in enumerate(blocks):
+            try:
+                types.append(json.loads(raw).get("@type", "?"))
+            except ValueError as e:
+                failed += 1
+                print("FAIL %s JSON-LD block %d does not parse: %s"
+                      % (dest, i + 1, e))
+        if "EducationalOrganization" not in types:
+            failed += 1
+            print("FAIL %s is missing the sitewide Organization record" % dest)
+
+    # Every .html file that ships has to be one the build produced. Two old
+    # event pages (michael-ragonese-trio, otherlands-trio) sat at /events/ for
+    # months after their dates passed: they had been dropped from pages.json so
+    # the build stopped touching them, but the files were still deployed, and a
+    # static file beats a 301 in _redirects, so the redirect pointing at /events
+    # never fired. Stale pages serving themselves is the failure mode here.
+    if not dry:
+        owned = set(built)
+        for dirpath, dirnames, filenames in os.walk(ROOT):
+            dirnames[:] = [d for d in dirnames
+                           if d not in (".git", "_src", "img", "css", "fonts")]
+            for fn in filenames:
+                if not fn.endswith(".html"):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, fn), ROOT)
+                if rel not in owned:
+                    failed += 1
+                    print("FAIL %s ships but no source builds it -- delete it "
+                          "or add it to pages.json (a stray file overrides any "
+                          "_redirects rule for its path)" % rel)
+
     # sitemap.xml and robots.txt, generated from pages.json so they cannot
     # drift from the real page list the way a hand-kept sitemap does.
     if not dry:
