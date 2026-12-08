@@ -69,6 +69,22 @@ p{margin:0 0 1.1rem}
 .btn-ghost{border:1.5px solid var(--charcoal);color:var(--charcoal)}
 .btn-ghost:hover{background:var(--charcoal);color:var(--taupe)}
 
+/* Plain links inside body copy. There was no rule for these, so any <a>
+   written without a class fell back to the browser default -- the
+   scholarship "say so" link on the Minneapolis lander was rendering in
+   #0000EE underline on taupe. Scoped with :not([class]) so buttons, nav,
+   footer and the other link treatments keep their own styling. */
+.sec a:not([class]), .sec-tight a:not([class]), .enroll a:not([class]),
+.chero a:not([class]){
+  color:var(--red-t);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:1px}
+.sec a:not([class]):hover, .sec-tight a:not([class]):hover,
+.enroll a:not([class]):hover, .chero a:not([class]):hover{color:var(--red)}
+/* Dark sections need the light accent instead. */
+.band a:not([class]), .teacher a:not([class]){
+  color:var(--mustard);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:1px}
+
 /* ============ geometric vocabulary ============ */
 .sq-red{background:var(--red)} .sq-mus{background:var(--mustard)}
 .sq-oli{background:var(--olive)} .sq-ros{background:var(--rose)}
