@@ -113,6 +113,21 @@ nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
 .nav-cta{display:flex;gap:10px;align-items:center;flex-shrink:0}
 .nav-cta .btn{padding:11px 20px;font-size:11.5px}
 
+/* The nav carries eight links plus two buttons. At 1440px that leaves about
+   26px of slack, so anything narrower than ~1250px would push the links into
+   the buttons -- and the hamburger does not take over until 900px, leaving a
+   350px band of common laptop widths where the bar would break. Tightening
+   the gap and the type through that band buys back roughly 150px, which
+   clears it. Measured, not guessed: if a link is ever added, re-measure
+   rather than assuming this still holds. */
+@media (min-width:901px) and (max-width:1250px){
+  .nav-in{gap:16px;padding:14px 22px}
+  .navlinks{gap:13px}
+  .navlinks a{font-size:13px}
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding:11px 15px;font-size:11px}
+}
+
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;background:var(--charcoal);
   min-height:clamp(580px,88vh,960px);display:flex;align-items:flex-end;padding:0}
