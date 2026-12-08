@@ -65,9 +65,9 @@
        2  FLAGSHIP  one full-width feature for whatever is being pushed
        3  TIERS     repeating: a tier heading plus a grid of program cards
 
-     A tier grid takes four cards across by default; add class "three" for
-     three. Card accent colours cycle red, mustard, olive, rose by position,
-     so order changes the colours - that is intentional.
+     Every tier grid is three across, with no variant. Card accent colours
+     cycle red, mustard, olive every three, so order changes the colours;
+     that is intentional. Card copy is one line each; see nsjw.css.
 
      Note: never put a comment-close sequence inside a comment.
      ====================================================================== -->
@@ -98,71 +98,63 @@
     <div class="fl-art"><img src="/img/prog-flagship.jpg" alt="North Star musicians playing together" loading="lazy" decoding="async"></div>
   </div>
 
-  <!-- BLOCK 3 TIERS -->
+  <!-- BLOCK 3 TIERS
+       Two tiers, not three. "Instrumental" and "Vocal" were separate
+       headings, which left the single vocal class alone in its own grid
+       with two thirds of the row empty. Merged into one "Group classes"
+       tier of five; say the word if the split should come back.
+
+       Card copy is one line each on purpose; see the .pcard note in
+       nsjw.css. A longer paragraph here reintroduces the tall thin column
+       problem this layout was built to fix. -->
   <div class="tier">
-    <div class="tier-head"><h3>Group Classes &mdash; <span class="red">Instrumental</span></h3><div class="rule"></div></div>
+    <div class="tier-head"><h3>Group <span class="red">classes</span></h3><div class="rule"></div></div>
     <div class="pcards">
-      <a class="pcard" href="/open-spaces-ensemble">
-        <div class="shot"><img src="/img/prog-open-spaces.jpg" alt="Open Spaces Ensemble" loading="lazy" decoding="async"></div>
-        <div class="pc-body"><p><span class="tag tag-olive">Waitlist</span></p><h4>Open Spaces Ensemble</h4>
-          <p>A six-session ensemble course with Chris Bates exploring sound through games,
-            concepts, and real-time composition &mdash; for players ready to break out of
-            chord-scale thinking. Capped at 10.</p>
-          <span class="arrow">Learn more &rarr;</span></div></a>
       <a class="pcard" href="/foundations-of-jazz">
         <div class="shot"><img src="/img/prog-foundations.jpg" alt="Foundations of Jazz" loading="lazy" decoding="async"></div>
         <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>Foundations of Jazz</h4>
-          <p>A group class in jazz improvisation &mdash; chord changes, phrasing, and ensemble
-            feel, for instrumentalists newer to jazz or returning to it. Taught by Joe Hartnett
-            and Chris Bates.</p>
+          <p>The way into jazz improvisation, with Joe Hartnett and Chris Bates.</p>
           <span class="arrow">Learn more &rarr;</span></div></a>
       <a class="pcard" href="/jazz-guitar-foundations">
         <div class="shot"><img src="/img/prog-guitar.jpg" alt="Jazz Guitar Foundations" loading="lazy" decoding="async"></div>
         <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>Jazz Guitar Foundations</h4>
-          <p>An intensive group class for intermediate guitarists ready to deepen their craft
-            &mdash; comping, harmony, time feel, and improvisation, with Chris Graham.</p>
+          <p>Comping, harmony and time feel for intermediate guitarists.</p>
           <span class="arrow">Enroll &rarr;</span></div></a>
-      <a class="pcard" href="/improv-lab">
-        <div class="shot"><img src="/img/prog-improv-lab.jpg" alt="Improv Lab" loading="lazy" decoding="async"></div>
-        <div class="pc-body"><p><span class="tag tag-olive">Cohort full</span></p><h4>Improv Lab</h4>
-          <p>A focused group class on improvisation, for players ready to build their
-            improvisational vocabulary and ear.</p>
-          <span class="arrow">Learn more &rarr;</span></div></a>
-    </div>
-  </div>
-
-  <div class="tier">
-    <div class="tier-head"><h3>Group Classes &mdash; <span class="red">Vocal</span></h3><div class="rule"></div></div>
-    <div class="pcards three">
       <a class="pcard" href="/jazz-singers-playground">
         <div class="shot"><img src="/img/prog-singers-playground.jpg" alt="The Jazz Singer's Playground" loading="lazy" decoding="async"></div>
         <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>The Jazz Singer's Playground</h4>
-          <p>A welcoming class for singers exploring jazz repertoire, phrasing, and ensemble
-            singing, with Tommy Boynton.</p>
+          <p>The way into jazz singing, with Tommy Boynton.</p>
           <span class="arrow">Enroll &rarr;</span></div></a>
+      <a class="pcard" href="/open-spaces-ensemble">
+        <div class="shot"><img src="/img/prog-open-spaces.jpg" alt="Open Spaces Ensemble" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-olive">Waitlist</span></p><h4>Open Spaces Ensemble</h4>
+          <p>Sound, games and real-time composition with Chris Bates. Capped at 10.</p>
+          <span class="arrow">Learn more &rarr;</span></div></a>
+      <a class="pcard" href="/improv-lab">
+        <div class="shot"><img src="/img/prog-improv-lab.jpg" alt="Improv Lab" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-olive">Cohort full</span></p><h4>Improv Lab</h4>
+          <p>Building improvisational vocabulary and ear.</p>
+          <span class="arrow">Learn more &rarr;</span></div></a>
     </div>
   </div>
 
   <div class="tier">
     <div class="tier-head"><h3>Other <span class="red">ways to play</span></h3><div class="rule"></div></div>
-    <div class="pcards three">
+    <div class="pcards">
       <a class="pcard" href="/private-lessons">
         <div class="shot"><img src="/img/prog-private-lessons.jpg" alt="Private Lessons" loading="lazy" decoding="async"></div>
         <div class="pc-body"><p><span class="tag tag-mustard">One-on-one</span></p><h4>Private Lessons</h4>
-          <p>One-on-one work with some of the best jazz musicians in the Twin Cities &mdash;
-            alongside ensemble work or on their own, at your own pace. Available year-round.</p>
+          <p>Every instrument and voice, year-round, from $159 a month.</p>
           <span class="arrow">Learn more &rarr;</span></div></a>
       <a class="pcard" href="/community-programs/jam-sessions">
         <div class="shot"><img src="/img/prog-jam-sessions.jpg" alt="Jam Sessions" loading="lazy" decoding="async"></div>
         <div class="pc-body"><p><span class="tag tag-mustard">Free &middot; drop-in</span></p><h4>Jam Sessions</h4>
-          <p>Fourth Tuesdays at MetroNOME Brewery in Saint Paul. Free, all levels, charts
-            provided. Come sit in, come for part of the evening, or just come listen.</p>
+          <p>Fourth Tuesdays at MetroNOME Brewery. All levels, charts provided.</p>
           <span class="arrow">Learn more &rarr;</span></div></a>
       <a class="pcard" href="/events">
         <div class="shot"><img src="/img/prog-clinics.jpg" alt="Clinics and masterclasses" loading="lazy" decoding="async"></div>
         <div class="pc-body"><p><span class="tag tag-mustard">As announced</span></p><h4>Clinics &amp; Masterclasses</h4>
-          <p>Visiting artists and Twin Cities players, in the room for an afternoon or an
-            evening. Open to members and the wider community.</p>
+          <p>Visiting artists and Twin Cities players, in the room for a night.</p>
           <span class="arrow">See what's coming up &rarr;</span></div></a>
     </div>
   </div>

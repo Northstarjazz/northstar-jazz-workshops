@@ -611,26 +611,34 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .tier-head h3 .red{color:var(--red)}
 .tier-head .rule{flex:1;height:2px;background:var(--charcoal);opacity:.26}
 
-.pcards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.pcards.three{grid-template-columns:repeat(3,1fr)}
+/* Program cards. Compact on purpose, December 2026.
+
+   They used to run four across with a 3:2 photo and a full paragraph, which
+   squeezed each card to 261px and turned the copy into a tall narrow column.
+   Three different widths and three different heights appeared on one page,
+   and a tier holding a single card left two thirds of its row empty.
+
+   Now: three across, a wide photo, one line of copy, and no ".three"
+   variant -- every grid on the page uses the same track count, so the cards
+   are the same size wherever they appear. Keep the copy to one line. */
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .pcard{display:flex;flex-direction:column;text-decoration:none;background:var(--taupe-2);
-  border-top:5px solid var(--red);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
-.pcards .pcard:nth-child(2){border-top-color:var(--mustard)}
-.pcards .pcard:nth-child(3){border-top-color:var(--olive)}
-.pcards .pcard:nth-child(4){border-top-color:var(--rose)}
+  border-top:4px solid var(--red);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.pcards .pcard:nth-child(3n+2){border-top-color:var(--mustard)}
+.pcards .pcard:nth-child(3n+3){border-top-color:var(--olive)}
 .pcard:hover{transform:translateY(-4px)}
-.pcard .shot{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--charcoal)}
+.pcard .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--charcoal)}
 .pcard .shot img{width:100%;height:100%;object-fit:cover;display:block;
   filter:grayscale(1) contrast(1.06)}
 .pcard .shot::after{content:'';position:absolute;inset:0;background:var(--charcoal);
   mix-blend-mode:color;opacity:var(--tint-dark)}
 .pcard:nth-child(2n) .shot::after{background:var(--red);opacity:var(--tint-red)}
-.pcard .pc-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-.pcard .pc-body > p:first-child{margin:0 0 12px;flex:0}
-.pcard h4{font-family:var(--display);font-weight:800;font-size:1.26rem;line-height:1.04;
-  margin:0 0 10px;color:var(--charcoal)}
-.pcard p{margin:0 0 18px;font-size:15px;color:#4a4b5e;flex:1}
-.pcard .arrow{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.11em;
+.pcard .pc-body{padding:15px 18px 19px;display:flex;flex-direction:column;flex:1}
+.pcard .pc-body > p:first-child{margin:0 0 9px;flex:0}
+.pcard h4{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.06;
+  margin:0 0 7px;color:var(--charcoal)}
+.pcard p{margin:0 0 13px;font-size:14px;color:#4a4b5e;flex:1}
+.pcard .arrow{font-family:var(--body);font-weight:600;font-size:11.5px;letter-spacing:.11em;
   text-transform:uppercase;color:var(--red-t)}
 .pcard:hover .arrow{text-decoration:underline;text-underline-offset:4px}
 
@@ -934,7 +942,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .flagship{grid-template-columns:1fr}
   .flagship .fl-body{padding:34px 28px 36px;order:2}
   .flagship .fl-art{order:1;min-height:240px}
-  .pcards,.pcards.three{grid-template-columns:repeat(2,1fr)}
+  .pcards{grid-template-columns:repeat(2,1fr);gap:18px}
   .tier{margin-top:46px}
 
   .photo-trio{grid-template-columns:1fr 1fr}
@@ -985,7 +993,13 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 
   .roster{grid-template-columns:1fr;gap:38px}
 
-  .pcards,.pcards.three{grid-template-columns:1fr}
+  /* Still two across on a phone: the cards are short enough now that a
+     single column would make the page far longer than it needs to be. */
+  .pcards{grid-template-columns:1fr 1fr;gap:14px}
+  .pcard .pc-body{padding:12px 14px 15px}
+  .pcard h4{font-size:.98rem}
+  .pcard p{font-size:12.5px;margin-bottom:10px}
+  .pcard .arrow{font-size:10.5px}
   .tier-head h3{white-space:normal}
 
   .photo-trio{grid-template-columns:1fr}
