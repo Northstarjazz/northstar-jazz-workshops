@@ -1,106 +1,106 @@
 {
  "index.html": {
-  "title": "North Star Jazz Workshops \u2014 a jazz community in the Twin Cities",
+  "title": "North Star Jazz Workshops — a jazz community in the Twin Cities",
   "description": "Ensembles, classes, private lessons, jam sessions and workshops for jazz musicians at every level. Based in Minneapolis.",
   "path": "/"
  },
  "clinic-new-jazz-underground.html": {
-  "title": "New Jazz Underground: Advanced Group Dynamics & Improvisation \u2014 North Star Jazz Workshops",
+  "title": "New Jazz Underground: Advanced Group Dynamics & Improvisation — North Star Jazz Workshops",
   "description": "A 90-minute clinic with New Jazz Underground on how a small ensemble shares responsibility for time, harmony and the development of musical ideas.",
   "path": "/clinic-new-jazz-underground"
  },
  "ensembles.html": {
-  "title": "Ensembles \u2014 North Star Jazz Workshops",
-  "description": "Small-group jazz ensembles that meet twice a month at North Star HQ in Minneapolis, coached by Twin Cities jazz musicians and matched by level, instrument and musical goals.",
+  "title": "Ensembles — North Star Jazz Workshops",
+  "description": "Small-group jazz ensembles that meet twice a month at North Star HQ in Minneapolis, matched by level, instrument and musical goals.",
   "path": "/ensembles"
  },
  "enrollment-policies.html": {
-  "title": "Enrollment Policies \u2014 North Star Jazz Workshops",
+  "title": "Enrollment Policies — North Star Jazz Workshops",
   "description": "Billing, cancellations, withdrawals, attendance and community expectations for North Star Jazz Workshops students.",
   "path": "/enrollment-policies"
  },
  "scholarship-fund.html": {
-  "title": "Scholarship Fund \u2014 North Star Jazz Workshops",
+  "title": "Scholarship Fund — North Star Jazz Workshops",
   "description": "Need-based scholarship support for ensembles, private lessons and courses, so financial barriers don't keep musicians out.",
   "path": "/scholarship-fund"
  },
  "404.html": {
-  "title": "Page not found \u2014 North Star Jazz Workshops",
+  "title": "Page not found — North Star Jazz Workshops",
   "description": "That page isn't here. Head back to the home page or browse the programs.",
   "path": "/404"
  },
  "thank-you-form.html": {
-  "title": "Thanks \u2014 we'll be in touch \u2014 North Star Jazz Workshops",
+  "title": "Thanks — we'll be in touch — North Star Jazz Workshops",
   "description": "Your note is on its way to us. We typically respond within a few days.",
   "path": "/thank-you-form"
  },
  "thank-you-mms.html": {
-  "title": "Sign-up received \u2014 North Star Jazz Workshops",
+  "title": "Sign-up received — North Star Jazz Workshops",
   "description": "We got your sign-up and will follow up within a few days.",
   "path": "/thank-you-mms"
  },
  "private-lessons.html": {
-  "title": "Private Lessons \u2014 North Star Jazz Workshops",
+  "title": "Private Lessons — North Star Jazz Workshops",
   "description": "One-on-one jazz lessons with professional Twin Cities musicians, for every instrument and voice, in Minneapolis.",
   "path": "/private-lessons"
  },
  "programs.html": {
-  "title": "Programs \u2014 North Star Jazz Workshops",
+  "title": "Programs — North Star Jazz Workshops",
   "description": "Ensembles, group classes, private lessons, clinics and jam sessions for jazz musicians at every level in the Twin Cities.",
   "path": "/programs"
  },
  "jam-sessions.html": {
-  "title": "Jam Sessions \u2014 North Star Jazz Workshops",
+  "title": "Jam Sessions — North Star Jazz Workshops",
   "description": "Free drop-in jazz jam sessions on the fourth Tuesday of the month at MetroNOME Brewery in Saint Paul. All levels welcome, charts provided.",
   "path": "/community-programs/jam-sessions"
  },
  "instructors.html": {
-  "title": "Instructors \u2014 North Star Jazz Workshops",
-  "description": "The North Star faculty \u2014 Twin Cities performers, composers and educators teaching ensembles, group classes and private lessons.",
+  "title": "Instructors — North Star Jazz Workshops",
+  "description": "The North Star faculty — Twin Cities performers, composers and educators teaching ensembles, group classes and private lessons.",
   "path": "/instructors"
  },
  "who-we-are.html": {
-  "title": "Who We Are \u2014 North Star Jazz Workshops",
+  "title": "Who We Are — North Star Jazz Workshops",
   "description": "How North Star Jazz Workshops started at Jazz Central Studios in 2024, and the three founders behind it.",
   "path": "/who-we-are"
  },
  "events-index.html": {
-  "title": "Events \u2014 North Star Jazz Workshops",
+  "title": "Events — North Star Jazz Workshops",
   "description": "Clinics, masterclasses and faculty shows from North Star Jazz Workshops, plus the archive of visiting artists we've hosted.",
   "path": "/events"
  },
  "foundations-of-jazz.html": {
-  "title": "Foundations of Jazz \u2014 North Star Jazz Workshops",
+  "title": "Foundations of Jazz — North Star Jazz Workshops",
   "description": "A six-session course in jazz improvisation, in a small group. Built for instrumentalists newer to jazz, or coming back to it after time away.",
   "path": "/foundations-of-jazz"
  },
  "improv-lab.html": {
-  "title": "Improv Lab \u2014 North Star Jazz Workshops",
-  "description": "A small-group, playing-centered course to help you feel more fluent, confident and expressive improvising over jazz standards. Open to all instrumentalists, structured like a ",
+  "title": "Improv Lab — North Star Jazz Workshops",
+  "description": "A small-group, playing-centered course to help you feel more fluent and expressive improvising over jazz standards. Open to all instrumentalists.",
   "path": "/improv-lab"
  },
  "jazz-singers-playground.html": {
-  "title": "The Jazz Singer's Playground \u2014 North Star Jazz Workshops",
-  "description": "A six-session workshop and the welcoming way into jazz singing at North Star. Deepen your connection with jazz standards, build practical vocal jazz skills, and find your foot",
+  "title": "The Jazz Singer's Playground — North Star Jazz Workshops",
+  "description": "A six-session workshop and the welcoming way into jazz singing at North Star. Standards, charts, keys, and working with a live rhythm section.",
   "path": "/jazz-singers-playground"
  },
  "open-spaces-ensemble.html": {
-  "title": "Open Spaces Ensemble \u2014 North Star Jazz Workshops",
-  "description": "Do you want to connect more directly with your instrument, and find new ways of expressing yourself? A six-session ensemble exploring improvisation through sound, led by bassi",
+  "title": "Open Spaces Ensemble — North Star Jazz Workshops",
+  "description": "A six-session ensemble exploring improvisation through sound, led by bassist Chris Bates. For musicians who want to connect more directly with their instrument.",
   "path": "/open-spaces-ensemble"
  },
  "jazz-guitar-foundations.html": {
-  "title": "Jazz Guitar Foundations \u2014 North Star Jazz Workshops",
+  "title": "Jazz Guitar Foundations — North Star Jazz Workshops",
   "description": "A six-session small-group course for intermediate guitarists ready to deepen their jazz craft, from time feel and comping to harmony and improvisation.",
   "path": "/jazz-guitar-foundations"
  },
  "jam-session-skills-for-singers.html": {
-  "title": "Jam Session Skills for Singers \u2014 North Star Jazz Workshops",
+  "title": "Jam Session Skills for Singers — North Star Jazz Workshops",
   "description": "A two-part workshop helping singers get comfortable calling tunes, communicating with a band and singing at a jazz jam, with a live rhythm section.",
   "path": "/jam-session-skills-for-singers"
  },
  "jazz-lessons-minneapolis.html": {
-  "title": "Jazz Lessons in Minneapolis \u2014 North Star Jazz Workshops",
+  "title": "Jazz Lessons in Minneapolis — North Star Jazz Workshops",
   "description": "Private jazz lessons in Minneapolis with working Twin Cities musicians. Matched by instrument, level and goals. From $159 a month, no audition required.",
   "path": "/jazz-lessons-minneapolis"
  }

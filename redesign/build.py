@@ -162,6 +162,20 @@ def check(name, html):
     if not re.search(r'<meta name="description" content=".+"', html):
         problems.append("empty or missing meta description")
 
+    # Three descriptions had been cut to exactly 175 characters, which left
+    # one of them ending "...and find your foot". Google shows these verbatim,
+    # so a description that stops mid-sentence is a defect, not a detail.
+    m = re.search(r'<meta name="description" content="([^"]+)"', html)
+    if m:
+        desc = m.group(1).strip()
+        if len(desc) > 165:
+            problems.append("meta description is %d chars, over the 165 "
+                            "that search results show" % len(desc))
+        if desc and desc[-1] not in ".!?":
+            problems.append("meta description does not end in a full stop, "
+                            "which usually means it was cut off: %r"
+                            % desc[-40:])
+
     return problems
 
 
@@ -182,7 +196,7 @@ def main():
     # publish, but they are still checked so they cannot rot.
     for f in sorted(os.listdir(PAGES)):
         if f.endswith("-template.html") and f not in pages:
-            problems = check(f, build_one(f, {"title": f, "description": "reference template",
+            problems = check(f, build_one(f, {"title": f, "description": "Reference template.",
                                               "path": "/" + f[:-5]}, chrome))
             print("ref  %-40s %s" % (f, "ok" if not problems else "FAIL"))
             for pr in problems:
