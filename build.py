@@ -206,12 +206,20 @@ def check(name, html):
         problems.append("<div> tags do not balance: %d open, %d closed (%+d)"
                         % (opens, closes, opens - closes))
 
-    # Only one Calendly booking link exists on the account. A /15min link was
-    # invented during the rebuild and shipped on twelve pages, every one a 404.
+    # The Calendly account is on the Free plan, which permits exactly one
+    # ACTIVE event type. Three exist; two are switched off and their links
+    # return "this event type is not active" to the public while still looking
+    # like valid URLs to anyone signed in. /15min was a hard 404 and /30min was
+    # one of the deactivated ones, so for a while every booking link on the
+    # site was dead. The one live type is now /chat-with-ben. If the plan or
+    # the active type ever changes, this list is the thing to update -- and
+    # check the link in a signed-out browser, because signed in it lies.
+    LIVE_CALENDLY = {"chat-with-ben"}
     for m in re.findall(r'calendly\.com/hello-northstarjazzworkshops/([^"?]+)', html):
-        if m.strip('/') != "30min":
-            problems.append("unknown Calendly path /%s -- only /30min exists"
-                            % m.strip('/'))
+        if m.strip('/') not in LIVE_CALENDLY:
+            problems.append("Calendly path /%s is not the active event type "
+                            "(only /%s is live on the Free plan)"
+                            % (m.strip('/'), "/".join(sorted(LIVE_CALENDLY))))
 
     visible = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     for marker in ("TO CONFIRM", "TODO", "FIXME"):
