@@ -189,6 +189,15 @@ def check(name, html):
     # Notes-to-self leaking into visible copy. The Berlin cross-promo on the
     # clinic page shipped the words "TO CONFIRM: exact date and set time" to
     # anyone reading it. Comments are fine; body text is not.
+    # An unclosed <div> does not error, it just quietly swallows everything
+    # after it into the wrong container. The events page shipped with one and
+    # the decorative shapes ended up sitting on top of the buttons.
+    opens = len(re.findall(r'<div\b', html))
+    closes = len(re.findall(r'</div>', html))
+    if opens != closes:
+        problems.append("<div> tags do not balance: %d open, %d closed (%+d)"
+                        % (opens, closes, opens - closes))
+
     # Only one Calendly booking link exists on the account. A /15min link was
     # invented during the rebuild and shipped on twelve pages, every one a 404.
     for m in re.findall(r'calendly\.com/hello-northstarjazzworkshops/([^"?]+)', html):
