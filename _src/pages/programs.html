@@ -1,0 +1,116 @@
+<!-- ======================================================================
+     NORTH STAR - PROGRAM HUB TEMPLATE
+
+     Blocks flagged with a marker line reading "BLOCK n".
+
+       1  HERO      label, title, lede. No photo - the cards carry the images
+       2  FLAGSHIP  one full-width feature for whatever is being pushed
+       3  TIERS     repeating: a tier heading plus a grid of program cards
+
+     Every tier grid is three across, with no variant. Card accent colours
+     cycle red, mustard, olive every three, so order changes the colours;
+     that is intentional. Card copy is one line each; see nsjw.css.
+
+     Note: never put a comment-close sequence inside a comment.
+     ====================================================================== -->
+
+<!-- BLOCK 1 HERO -->
+<section class="uhero">
+  <span class="deco d7"></span>
+  <div class="wrap">
+    <p class="eyebrow">Programs</p>
+    <h1>All the <span class="red">ways to play.</span></h1>
+    <p class="lede">Ensembles, group classes, private lessons, clinics, and jam sessions.
+      Wherever you are in your playing, there's a place for you.</p>
+  </div>
+  <span class="deco m1"></span><span class="deco m3"></span>
+</section>
+
+<section class="sec has-dq" style="padding-top:56px"><span class="deco dq"></span><div class="wrap">
+
+  <!-- BLOCK 2 FLAGSHIP -->
+  <div class="flagship">
+    <div class="fl-body">
+      <p class="eyebrow on-dark">Now enrolling</p>
+      <h2>Play in a <span class="m">real band.</span></h2>
+      <p>Our ensembles are regular bands that meet twice a month, coached by a Twin Cities jazz
+        musician and matched by level, instrument, and goals.</p>
+      <a class="btn btn-primary" href="/ensembles">Find your band &rarr;</a>
+    </div>
+    <div class="fl-art"><img src="/img/prog-flagship.jpg" alt="North Star musicians playing together" loading="lazy" decoding="async"></div>
+  </div>
+
+  <!-- BLOCK 3 TIERS
+       Two tiers, not three. "Instrumental" and "Vocal" were separate
+       headings, which left the single vocal class alone in its own grid
+       with two thirds of the row empty. Merged into one "Group classes"
+       tier of five; say the word if the split should come back.
+
+       Card copy is one line each on purpose; see the .pcard note in
+       nsjw.css. A longer paragraph here reintroduces the tall thin column
+       problem this layout was built to fix. -->
+  <div class="tier">
+    <div class="tier-head"><h3>Group <span class="red">classes</span></h3><div class="rule"></div></div>
+    <div class="pcards">
+      <a class="pcard" href="/foundations-of-jazz">
+        <div class="shot"><img src="/img/prog-foundations.jpg" alt="Foundations of Jazz" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>Foundations of Jazz</h4>
+          <p>The way into jazz improvisation, with Joe Hartnett.</p>
+          <span class="arrow">Learn more &rarr;</span></div></a>
+      <a class="pcard" href="/jazz-guitar-foundations">
+        <div class="shot"><img src="/img/prog-guitar.jpg" alt="Jazz Guitar Foundations" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>Jazz Guitar Foundations</h4>
+          <p>Comping, harmony and time feel for intermediate guitarists.</p>
+          <span class="arrow">Enroll &rarr;</span></div></a>
+      <a class="pcard" href="/jazz-singers-playground">
+        <div class="shot"><img src="/img/prog-singers-playground.jpg" alt="The Jazz Singer's Playground" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>The Jazz Singer's Playground</h4>
+          <p>The way into jazz singing, with Tommy Boynton.</p>
+          <span class="arrow">Enroll &rarr;</span></div></a>
+      <a class="pcard" href="/open-spaces-ensemble">
+        <div class="shot"><img src="/img/prog-open-spaces.jpg" alt="Open Spaces Ensemble" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-red">Now enrolling</span></p><h4>Open Spaces Ensemble</h4>
+          <p>Sound, games and real-time composition with Chris Bates. Capped at 10.</p>
+          <span class="arrow">Enroll &rarr;</span></div></a>
+      <!-- Improv Lab came off the site in December 2026: the course is not
+           running and there is no date for the next round. The page is gone
+           from pages.json and /improv-lab redirects here. When it comes back,
+           restore the card and the page together. -->
+    </div>
+  </div>
+
+  <div class="tier">
+    <div class="tier-head"><h3>Other <span class="red">ways to play</span></h3><div class="rule"></div></div>
+    <div class="pcards">
+      <a class="pcard" href="/private-lessons">
+        <div class="shot"><img src="/img/prog-private-lessons.jpg" alt="Private Lessons" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-mustard">One-on-one</span></p><h4>Private Lessons</h4>
+          <p>Every instrument and voice, year-round, from $159 a month.</p>
+          <span class="arrow">Learn more &rarr;</span></div></a>
+      <a class="pcard" href="/community-programs/jam-sessions">
+        <div class="shot"><img src="/img/prog-jam-sessions.jpg" alt="Jam Sessions" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-mustard">Free &middot; drop-in</span></p><h4>Jam Sessions</h4>
+          <p>Fourth Tuesdays at MetroNOME Brewery. All levels, charts provided.</p>
+          <span class="arrow">Learn more &rarr;</span></div></a>
+      <a class="pcard" href="/events">
+        <div class="shot"><img src="/img/prog-clinics.jpg" alt="Clinics and masterclasses" loading="lazy" decoding="async"></div>
+        <div class="pc-body"><p><span class="tag tag-mustard">As announced</span></p><h4>Clinics &amp; Masterclasses</h4>
+          <p>Visiting artists and Twin Cities players, in the room for a night.</p>
+          <span class="arrow">See what's coming up &rarr;</span></div></a>
+    </div>
+  </div>
+
+</div></section>
+
+<section class="band">
+  <span class="deco d3"></span>
+  <div class="wrap">
+    <h2>Not sure where <span class="m">you fit?</span></h2>
+    <p style="margin-top:18px;font-size:17px;color:rgba(219,210,198,.84);max-width:34em">Tell us
+      a bit about your playing and what you're after, and we'll point you at the right thing.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+      <a class="btn btn-primary" href="/#get-started">Fill out the form &rarr;</a>
+      <a class="btn btn-ghost" style="border-color:var(--mustard);color:var(--mustard)" href="https://calendly.com/hello-northstarjazzworkshops/30min" target="_blank" rel="noopener noreferrer">Book a quick call</a>
+    </div>
+  </div>
+</section>

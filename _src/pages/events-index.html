@@ -1,0 +1,168 @@
+<!-- ======================================================================
+     NORTH STAR - EVENTS INDEX TEMPLATE
+     Lives at /events/ on the live site.
+
+     Blocks flagged with a marker line reading "BLOCK n".
+
+       1  FEATURED  the next event, full dark band. One at a time
+       2  UPCOMING  everything else on the calendar, soonest first
+       3  PAST      the archive - credibility assets, never deleted
+
+     When the featured event passes, move it into PAST and promote the next
+     one up. If nothing is on the books, drop BLOCK 1 and let UPCOMING lead.
+
+     Card accent colours cycle red, mustard, olive by position within each
+     grid, so reordering changes the colours. That is intentional.
+
+     Note: never put a comment-close sequence inside a comment.
+     ====================================================================== -->
+
+<!-- BLOCK 1 FEATURED -->
+<section class="feature">
+  <span class="deco d7"></span>
+  <div class="wrap">
+    <p class="eyebrow">Events</p>
+    <h1 class="pagetitle">Clinics, workshops <span class="m">&amp; faculty nights.</span></h1>
+    <p class="flag" style="margin-top:34px"><span class="dot"></span>Next up</p>
+    <p class="when">Saturday, January 9, 2027</p>
+    <h2>New Jazz Underground <span class="m">clinic</span></h2>
+    <p>A 90-minute clinic with New Jazz Underground, saxophone, bass and drums, on how a small
+      ensemble shares responsibility for time, harmony and the development of musical ideas.</p>
+    <div class="facts">
+      <div class="fact"><p class="k">When</p><p class="v">10:00 &ndash; 11:30 AM</p><p class="s">Doors 9:30</p></div>
+      <div class="fact"><p class="k">Where</p><p class="v">Jazz Central Studios</p><p class="s">Minneapolis</p></div>
+      <div class="fact"><p class="k">Admission</p><p class="v">$20 / $12</p><p class="s">General / Members &amp; students</p></div>
+    </div>
+    <!-- Members no longer need to ask about the discount: Eventbrite carries a
+         $12 member-or-student ticket alongside the $20 general one, so the
+         second button was telling people to email about something they can
+         just click. One CTA until the Eventbrite link goes in. -->
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn-primary" href="/clinic-new-jazz-underground">Full details &rarr;</a>
+    </div>
+  </div>
+  <span class="deco m1"></span><span class="deco m3"></span>
+</section>
+
+<!-- BLOCK 2 UPCOMING -->
+<section class="sec has-dq"><span class="deco dq"></span><div class="wrap">
+  <div class="sechead">
+    <h3>More on <span class="red">the calendar</span></h3>
+    <div class="rule"></div>
+    <span class="meta">Upcoming</span>
+  </div>
+  <div class="evgrid">
+    <a class="evcard" href="/jam-session-skills-for-singers">
+      <div class="shot"><img src="/img/jam-hero.jpg" alt="A jam session at North Star HQ" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Mon, Nov 9 &amp; Mon, Nov 23, 2026 &middot; Full</p>
+        <h4>Jam Session Skills for Singers</h4>
+        <p>A two-part workshop designed to help singers get more comfortable calling tunes,
+          communicating with a band, and singing in a jam setting. Both sessions include a live
+          rhythm section and plenty of time to sing.</p>
+        <span class="arrow">View details &rarr;</span>
+      </div></a>
+  </div>
+</div></section>
+
+<!-- BLOCK 3 PAST -->
+<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--navy)">
+  <div class="wrap">
+  <div class="sechead">
+    <h3>Past <span class="red">workshops</span></h3>
+    <div class="rule"></div>
+    <span class="meta">The artists we've hosted</span>
+  </div>
+  <div class="evgrid">
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/hero-trumpet-sax.jpg" alt="North Star faculty playing at Berlin" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Faculty Night &middot; September 2026</p>
+        <h4>Faculty Night at Berlin</h4>
+        <p>An evening of small groups at Berlin in Minneapolis, with North Star faculty rotating
+          through different lineups across the night.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-ragonese.jpg" alt="Pianist Michael Ragonese" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Trio Clinic &middot; October 2026</p>
+        <h4>Michael Ragonese Trio</h4>
+        <p>Los Angeles pianist Michael Ragonese with Logan Kane on bass and Anthony Fung on
+          drums &mdash; on composition, improvisation, and trio interaction. Co-presented with
+          Blue Fox Arts.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-otherlands.jpg" alt="Otherlands Trio — Stephan Crump, Darius Jones, Eric McPherson" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Trio Clinic &middot; June 2026</p>
+        <h4>Otherlands Trio</h4>
+        <p>Stephan Crump, Darius Jones and Eric McPherson, in the room for an afternoon on
+          collective improvisation and the shape of a trio.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-hitchcock.jpg" alt="Saxophonist Alex Hitchcock" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Quartet Clinic &middot; April 2026</p>
+        <h4>Alex Hitchcock Quartet</h4>
+        <p>The London saxophonist and his quartet on writing for a small group and keeping a
+          band's language moving.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-kaviraj.jpg" alt="Pianist Kavyesh Kaviraj" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Artist Residency &middot; December 2025</p>
+        <h4>Kavyesh Kaviraj</h4>
+        <p>A residency with the pianist and composer, working with ensembles across several
+          weeks rather than a single afternoon.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-petrich.jpg" alt="Mary Petrich" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Improvisation Workshop &middot; October 2025</p>
+        <h4>Mary Petrich</h4>
+        <p>A workshop on improvisation and getting out of your own way, open to players at every
+          level.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-santiago.jpg" alt="Pianist Javier Santiago" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Ensemble Clinic</p>
+        <h4>Javier Santiago</h4>
+        <p>An ensemble clinic with the Twin Cities pianist and composer.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-pjj.jpg" alt="Drummer Pete James Johnson" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Drum Clinic</p>
+        <h4>Pete James Johnson</h4>
+        <p>A drum clinic on time, feel and playing for the band.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-olson.jpg" alt="Guitarist Chris Olson" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Guitar Clinic</p>
+        <h4>Chris Olson</h4>
+        <p>A guitar clinic on comping, voicings and finding your sound in an ensemble.</p>
+      </div></div>
+    <div class="evcard archive">
+      <div class="shot"><img src="/img/ev-past-holder.jpg" alt="Vocalist Rachel Holder" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="when">Vocal Workshop</p>
+        <h4>Rachel Holder</h4>
+        <p>A vocal workshop on phrasing, repertoire and working with a rhythm section.</p>
+      </div></div>
+  </div>
+</div></section>
+
+<section class="band">
+  <span class="deco d3"></span>
+  <div class="wrap">
+    <h2>Want to know when <span class="m">the next one lands?</span></h2>
+    <p style="margin-top:18px;font-size:17px;color:rgba(219,210,198,.84);max-width:34em">We
+      announce clinics and workshops to the mailing list first. They tend to fill quickly.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+      <a class="btn btn-primary" href="/#get-started">Join the list &rarr;</a>
+      <a class="btn btn-ghost" style="border-color:var(--mustard);color:var(--mustard)" href="/programs">Browse programs</a>
+    </div>
+  </div>
+</section>

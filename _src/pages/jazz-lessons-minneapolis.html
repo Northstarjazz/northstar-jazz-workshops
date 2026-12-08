@@ -1,0 +1,256 @@
+<!--HEAD
+<!-- Capture GCLID and UTM params into the form, and persist them in a cookie
+     so they survive if the visitor wanders before converting. -->
+<script>
+(function () {
+  var keys = ['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  var params = new URLSearchParams(window.location.search);
+  keys.forEach(function (k) {
+    var v = params.get(k);
+    if (v) {
+      document.cookie = 'nsjw_' + k + '=' + encodeURIComponent(v) +
+        '; max-age=' + (90 * 24 * 60 * 60) + '; path=/; SameSite=Lax';
+    }
+  });
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' +
+      name.replace(/([.*+?^=!:${}()|[\]\/\\])/g, '\\$1') + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function fillForm() {
+    keys.forEach(function (k) {
+      var f = document.querySelector('input[name="' + k + '"]');
+      if (f) f.value = getCookie('nsjw_' + k);
+    });
+    var r = document.querySelector('input[name="referrer"]');
+    if (r) r.value = document.referrer || '';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fillForm);
+  } else {
+    fillForm();
+  }
+})();
+</script>
+HEAD-->
+<!-- ======================================================================
+     JAZZ LESSONS MINNEAPOLIS - paid search landing page
+
+     Someone searching "jazz lessons minneapolis" is a stranger. The order
+     here answers their questions before asking anything: who would teach
+     me, what does it cost, what happens when I hit send. The form sits
+     after all three rather than before them.
+
+     It carries the full site nav deliberately. An earlier version ran bare
+     to stop paid traffic leaking; it read as a landing page rather than a
+     real organisation, which costs more than the leak.
+
+     The form is a native Netlify form. Do not rename form-name, the UTM
+     fields or inquiry-source without checking what reads them downstream.
+     It posts to /thank-you-mms.
+
+     Note: never put a comment-close sequence inside a comment.
+     ====================================================================== -->
+
+<!-- BLOCK 1 HERO -->
+<section class="chero">
+  <div class="chero-bg"><img src="/img/pl-room-piano.jpg" alt="A pianist mid-lesson at North Star"></div>
+  <span class="deco d1"></span>
+  <div class="wrap"><div class="chero-copy">
+    <p class="eyebrow">Private lessons &middot; Minneapolis</p>
+    <h1>Learn jazz with people <span class="red">who play it.</span></h1>
+    <p class="lede">Every teacher here is a working Twin Cities jazz musician. You'll be matched
+      to one by instrument, level and what you actually want to get better at, whether that's
+      your first ii&ndash;V or getting back on the horn after fifteen years off.</p>
+    <div class="facts">
+      <div class="fact"><p class="k">Format</p><p class="v">One-on-one</p><p class="s">45 or 60 minutes</p></div>
+      <div class="fact"><p class="k">Tuition</p><p class="v">From $159</p><p class="s">per month</p></div>
+      <div class="fact"><p class="k">Who</p><p class="v">Every instrument</p><p class="s">and voice</p></div>
+    </div>
+    <a class="btn btn-primary" href="#signup">Find me a teacher &rarr;</a>
+    <p class="chero-note">No audition, no prior jazz experience needed.</p>
+  </div></div>
+  <span class="deco m1"></span><span class="deco m3"></span>
+</section>
+
+<!-- BLOCK 2 WHAT IT IS -->
+<section class="sec has-dq"><span class="deco dq"></span><div class="wrap">
+  <p class="eyebrow">What a lesson looks like</p>
+  <h2>Your hour, <span class="red">your material.</span></h2>
+  <p class="lead-p">There's no set curriculum to work through. You bring the tune you're stuck on,
+    the solo you want to transcribe, or the thing you can't quite make swing, and your teacher
+    builds the hour around it.</p>
+  <div class="stepgrid">
+    <div class="step"><p class="n">01</p><h3>Pick a teacher</h3>
+      <p>Browse the faculty below. Tell us who you'd like, or tell us your instrument and your
+        goals and we'll suggest someone.</p></div>
+    <div class="step"><p class="n">02</p><h3>Set a time</h3>
+      <p>Weekly or twice a month, 45 or 60 minutes. Most lessons run at North Star HQ; a few
+        teachers work from their own studios.</p></div>
+    <div class="step"><p class="n">03</p><h3>Start playing</h3>
+      <p>You'll leave the first lesson with something specific to practise, and a plan for the
+        month rather than a vague sense of homework.</p></div>
+  </div>
+</div></section>
+
+<!-- BLOCK 3 TEACHERS -->
+<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
+  <div class="wrap">
+  <p class="eyebrow">Who you'd be working with</p>
+  <h2>Learn from working <span class="red">Twin Cities jazz musicians.</span></h2>
+  <p class="lead-p">Our faculty includes some of the Twin Cities' most respected jazz musicians
+    and educators. Alongside their teaching at North Star, our instructors maintain active
+    performing careers and bring that experience directly into their lessons.</p>
+  <p class="lead-p">Whether you're working on fundamentals, improvisation, repertoire, or
+    developing your own musical voice, we'll help connect you with an instructor who fits
+    your goals.</p>
+  <div class="instgrid">
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-chris-bates.jpg" alt="Chris Bates" loading="lazy" decoding="async"></div>
+      <h3>Chris Bates</h3><p class="role">Bass</p></article>
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-joe-hartnett.jpg" alt="Joe Hartnett" loading="lazy" decoding="async"></div>
+      <h3>Joe Hartnett</h3><p class="role">Saxophone</p></article>
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-mary-louise-knutson.jpg" alt="Mary Louise Knutson" loading="lazy" decoding="async"></div>
+      <h3>Mary Louise Knutson</h3><p class="role">Piano</p></article>
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-jake-baldwin.jpg" alt="Jake Baldwin" loading="lazy" decoding="async"></div>
+      <h3>Jake Baldwin</h3><p class="role">Trumpet</p></article>
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-anya-menk.jpg" alt="Anya Menk" loading="lazy" decoding="async"></div>
+      <h3>Anya Menk</h3><p class="role">Voice &middot; Piano</p></article>
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-chris-graham-pl.jpg" alt="Chris Graham" loading="lazy" decoding="async"></div>
+      <h3>Chris Graham</h3><p class="role">Guitar</p></article>
+    <article class="inst">
+      <div class="photo"><img src="/img/teacher-anthony-cox.jpg" alt="Anthony Cox" loading="lazy" decoding="async"></div>
+      <h3>Anthony Cox</h3><p class="role">Bass</p></article>
+  </div>
+  <div class="morelink"><a class="btn btn-ghost" href="/instructors">Meet the whole faculty &rarr;</a></div>
+</div></section>
+
+<!-- BLOCK 4 PRICING -->
+<section class="sec has-dq"><span class="deco dq"></span><div class="wrap">
+  <p class="eyebrow">Tuition</p>
+  <h2>What it <span class="red">costs.</span></h2>
+  <p class="lead-p">Billed monthly, up front, on the 1st. Pick the length and frequency that fit
+    your week. You can change it between months.</p>
+  <div class="rates">
+    <div class="rate"><p class="k">45 minutes &middot; twice a month</p><p class="v">$159<span style="font-size:1rem">/mo</span></p><p class="s">Two 45-minute lessons</p></div>
+    <div class="rate"><p class="k">60 minutes &middot; twice a month</p><p class="v">$199<span style="font-size:1rem">/mo</span></p><p class="s">Two hour-long lessons</p></div>
+    <div class="rate"><p class="k">45 minutes &middot; weekly</p><p class="v">$299<span style="font-size:1rem">/mo</span></p><p class="s">Four 45-minute lessons</p></div>
+    <div class="rate"><p class="k">60 minutes &middot; weekly</p><p class="v">$379<span style="font-size:1rem">/mo</span></p><p class="s">Four hour-long lessons</p></div>
+  </div>
+  <p class="eyebrow" style="margin-top:46px">Every lesson includes</p>
+  <ul class="ticks">
+    <li>One-on-one instruction built around your goals</li>
+    <li>A practice plan from your teacher, not a generic worksheet</li>
+    <li>A private Slack community for sharing recordings, charts and questions</li>
+    <li>Invitations to play at North Star events and recitals</li>
+  </ul>
+  <p class="rate-note">Scholarship support is available and need-based. If cost is the thing
+    standing in the way, <a href="/scholarship-fund">say so</a> and we'll talk.</p>
+</div></section>
+
+<!-- BLOCK 5 PHOTOS -->
+<div class="photo-trio">
+  <figure><img src="/img/pl-room-sax.jpg" alt="A saxophonist with their horn" loading="lazy" decoding="async"></figure>
+  <figure><img src="/img/ensemble-rehearsal.jpg" alt="A North Star ensemble rehearsing" loading="lazy" decoding="async"></figure>
+  <figure><img src="/img/pl-room-vocal.jpg" alt="A vocalist at a North Star session" loading="lazy" decoding="async"></figure>
+</div>
+
+<!-- BLOCK 6 REVIEWS -->
+<section class="sec-tight" style="background:var(--taupe-2);border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)">
+  <div class="wrap">
+  <p class="eyebrow">From our members</p>
+  <h2>What people <span class="red">actually say.</span></h2>
+  <div class="rev-grid">
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>I've had a great experience working with the talented team at North Star. Ear
+        training, rhythm, some music theory, and real experience playing in a full jazz band
+        setting including solos. If jazz is your thing, this is the place to be in the Twin
+        Cities.</blockquote>
+      <figcaption>&mdash; Tim Donnel</figcaption></figure>
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>My background is in classical piano, and over the years I've been tiptoeing
+        into the world of jazz. I really appreciate the supportive environment North Star has
+        created.</blockquote>
+      <figcaption>&mdash; Rodger Kelly</figcaption></figure>
+    <figure class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>I recently got my own bass after 10 years of not playing and wanted to get into
+        jazz. Even though I was very nervous, it was the most welcoming environment.</blockquote>
+      <figcaption>&mdash; Melanie Heckt</figcaption></figure>
+  </div>
+  <div class="morelink"><a class="btn btn-ghost" href="https://www.google.com/search?q=North+Star+Jazz+Workshops+reviews" target="_blank" rel="noopener noreferrer">Read the reviews on Google &rarr;</a></div>
+</div></section>
+
+<!-- BLOCK 7 FORM -->
+<section class="sec" id="signup"><div class="wrap">
+  <p class="eyebrow">Get started</p>
+  <h2>Get started with <span class="red">private lessons.</span></h2>
+  <p class="lead-p">Interested in private lessons? Tell us a little about yourself, what you
+    play, and what you're hoping to work on.</p>
+  <p class="lead-p">We'll help match you with an instructor based on your instrument,
+    experience, goals, and availability. If you already have a teacher in mind, just let
+    us know.</p>
+
+  <form class="leadform" name="play-signup" method="POST" data-netlify="true"
+        netlify-honeypot="bot-field" action="/thank-you-mms">
+    <input type="hidden" name="form-name" value="play-signup">
+    <input type="hidden" name="inquiry-source" value="Jazz Lessons Minneapolis (paid)">
+    <input type="hidden" name="gclid" value="">
+    <input type="hidden" name="utm_source" value="">
+    <input type="hidden" name="utm_medium" value="">
+    <input type="hidden" name="utm_campaign" value="">
+    <input type="hidden" name="utm_term" value="">
+    <input type="hidden" name="utm_content" value="">
+    <input type="hidden" name="referrer" value="">
+    <input type="hidden" name="landing_page" value="/jazz-lessons-minneapolis">
+    <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+    <div class="frow">
+      <div class="ffield">
+        <label for="f-first">First name <span class="req">*</span></label>
+        <input type="text" id="f-first" name="firstName" required autocomplete="given-name">
+      </div>
+      <div class="ffield">
+        <label for="f-last">Last name <span class="req">*</span></label>
+        <input type="text" id="f-last" name="lastName" required autocomplete="family-name">
+      </div>
+    </div>
+    <div class="ffield">
+      <label for="f-email">Email <span class="req">*</span></label>
+      <input type="email" id="f-email" name="email" required autocomplete="email">
+    </div>
+    <div class="ffield">
+      <label for="f-inst">What do you play? <span class="req">*</span></label>
+      <input type="text" id="f-inst" name="instrument" required
+             placeholder="Trumpet, upright bass, voice, piano&hellip;">
+    </div>
+    <div class="ffield">
+      <label for="f-msg">Anything else worth knowing?</label>
+      <textarea id="f-msg" name="message" rows="4"
+                placeholder="Where you are musically, what you'd like to work on, a teacher you have in mind&hellip;"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Send it over &rarr;</button>
+    <p class="formnote">We'll follow up within a few days. No mailing list, no pressure.</p>
+  </form>
+</div></section>
+
+<!-- BLOCK 8 CLOSE -->
+<section class="band">
+  <span class="deco d3"></span>
+  <div class="wrap">
+    <h2>Rather talk <span class="m">it through first?</span></h2>
+    <p style="margin-top:18px;font-size:17px;color:rgba(219,210,198,.84);max-width:34em">Book a
+      quick call and we'll help you work out whether this is the right fit, and who you'd get on
+      with. Fifteen minutes, no prep needed.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+      <a class="btn btn-primary" href="https://calendly.com/hello-northstarjazzworkshops/30min" target="_blank" rel="noopener noreferrer">Book a quick call &rarr;</a>
+      <a class="btn btn-ghost" style="border-color:var(--mustard);color:var(--mustard)" href="mailto:hello@northstarjazzworkshops.com">Email us</a>
+    </div>
+    <p class="callline" style="margin-top:26px">North Star HQ, 407 Central Ave SE, Minneapolis.
+      A few teachers work from their own studios, which we'll sort out when we match you.</p>
+  </div>
+</section>
