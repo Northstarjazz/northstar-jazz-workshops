@@ -18,6 +18,18 @@
      on small text. */
   --olive-t:#4e5643; --red-t:#992a30; --mustard-t:#674f0f;
 
+  /* Secondary body text. These used to be blue-greys (#3c3d4e, #4a4b5e,
+     #55566a, #5c5d6e) left over from the pre-Sheraton navy palette -- 26
+     declarations of a cool grey sitting on a warm taupe page, which is what
+     made the small copy look slightly dingy. These are the same lightness,
+     rebuilt on charcoal's warm hue. #5c5d6e was also failing AA on the
+     darker taupe at 3.88:1; every tier below clears 4.5:1 on both tones.
+     Measured on #dbd2c6 / #d2c7b8: 6.69/6.00, 5.61/5.04, 5.09/4.57. */
+  --ink-2:#45423d; --ink-3:#514d47; --ink-4:#595349;
+
+  /* Button hover. A darkened red; the guide specifies no second red. */
+  --red-d:#ad2f35;
+
   /* Duotone tint strengths. Red reads far hotter than charcoal at the same
      opacity, so these are not interchangeable. */
   --tint-dark:.26; --tint-red:.15; --tint-olive:.18;
@@ -65,7 +77,7 @@ p{margin:0 0 1.1rem}
   letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:15px 30px;
   transition:transform .15s ease,background .15s ease}
 .btn-primary{background:var(--red);color:#fff}
-.btn-primary:hover{background:#ad2f35;transform:translateY(-2px)}
+.btn-primary:hover{background:var(--red-d);transform:translateY(-2px)}
 .btn-ghost{border:1.5px solid var(--charcoal);color:var(--charcoal)}
 .btn-ghost:hover{background:var(--charcoal);color:var(--taupe)}
 
@@ -183,7 +195,7 @@ nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
 .tag-red{background:var(--red);color:#fff}
 .tag-olive{background:var(--olive);color:#fff}
 .tag-mustard{background:var(--mustard);color:var(--charcoal)}
-.ev .when{font-family:var(--body);font-weight:500;font-size:13.5px;color:#5c5d6e;margin:7px 0 12px}
+.ev .when{font-family:var(--body);font-weight:500;font-size:13.5px;color:var(--ink-4);margin:7px 0 12px}
 .ev p{font-size:15.5px;margin:0 0 18px}
 .ev .more{margin-top:auto;font-family:var(--body);font-weight:600;font-size:12px;
   letter-spacing:.11em;text-transform:uppercase;color:var(--red-t);text-decoration:none}
@@ -228,7 +240,7 @@ blockquote{margin:0;font-family:var(--body);font-weight:500;
 .cta .d8{bottom:60px;right:8%;width:120px;height:120px;background:var(--rose);opacity:.45;border-radius:50%}
 .cta h2{max-width:16em;margin:0 auto}
 .cta h2 .red{color:var(--red)}
-.cta p{max-width:34em;margin:22px auto 30px;font-size:18px;color:#4a4b5e}
+.cta p{max-width:34em;margin:22px auto 30px;font-size:18px;color:var(--ink-3)}
 .cta .inner{position:relative;z-index:2}
 
 /* ---------- partners ---------- */
@@ -238,7 +250,7 @@ blockquote{margin:0;font-family:var(--body);font-weight:500;
 .pt .mk{display:block;width:13px;height:13px;margin-bottom:13px}
 .pt h4{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.005em;
   line-height:1.05;margin:0 0 6px;color:var(--charcoal)}
-.pt p{font-size:13.5px;color:#55566a;margin:0}
+.pt p{font-size:13.5px;color:var(--ink-4);margin:0}
 
 /* ---------- footer ---------- */
 footer{background:var(--charcoal);color:var(--taupe);padding:0 0 34px;font-size:15px}
@@ -327,13 +339,13 @@ html{scroll-behavior:smooth}
 .dcard h4{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--olive-t);margin:0 0 10px}
 .dcard p{margin:0;font-size:16.5px}
-.dcard .sub{font-size:14px;color:#55566a;margin-top:5px}
+.dcard .sub{font-size:14px;color:var(--ink-4);margin-top:5px}
 
 .sessions{margin-top:34px;border-top:2px solid var(--charcoal)}
 .srow{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
   padding:14px 2px;border-bottom:1px solid rgba(63,63,63,.22)}
 .srow .n{font-family:var(--body);font-weight:600;font-size:11.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:#55566a}
+  text-transform:uppercase;color:var(--ink-4)}
 .srow .d{font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--charcoal)}
 
 .teacher{background:var(--charcoal);color:var(--taupe);padding:84px 0}
@@ -352,7 +364,7 @@ html{scroll-behavior:smooth}
 .enroll .box{max-width:42em}
 .enroll .price{font-family:var(--accent);font-weight:var(--accent-weight);font-size:2.5rem;line-height:1;
   color:var(--charcoal);margin:30px 0 6px}
-.enroll .price small{font-family:var(--body);font-weight:400;font-size:16.5px;color:#55566a;
+.enroll .price small{font-family:var(--body);font-weight:400;font-size:16.5px;color:var(--ink-4);
   display:block;margin-top:16px;line-height:1.6;max-width:30em;letter-spacing:0;text-transform:none}
 
 
@@ -399,7 +411,7 @@ html{scroll-behavior:smooth}
 .plan .big{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.04;
   color:var(--charcoal);margin:0 0 10px}
 .plan p{margin:0 0 6px;font-size:16.5px}
-.plan .sub{font-size:14px;color:#55566a}
+.plan .sub{font-size:14px;color:var(--ink-4)}
 
 .support{background:var(--taupe-2);border-top:2px solid var(--charcoal);
   border-bottom:2px solid var(--charcoal);padding:46px 0}
@@ -414,7 +426,7 @@ html{scroll-behavior:smooth}
   opacity:.4;border-radius:50%}
 .cta-clinic .inner{position:relative;z-index:2}
 .cta-clinic h2{max-width:14em;margin:0 auto}
-.cta-clinic p{max-width:32em;margin:20px auto 30px;font-size:18px;color:#4a4b5e}
+.cta-clinic p{max-width:32em;margin:20px auto 30px;font-size:18px;color:var(--ink-3)}
 
 /* ---------- mobile nav ---------- */
 .nav-toggle{display:none;background:none;border:0;padding:10px 4px;cursor:pointer;
@@ -459,7 +471,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .step:nth-child(4) .n{color:var(--rose)}
 .step:nth-child(5) .n{color:var(--charcoal)}
 .step h3{font-size:1.24rem;margin:0 0 10px}
-.step p{margin:0;font-size:15.5px;color:#4a4b5e}
+.step p{margin:0;font-size:15.5px;color:var(--ink-3)}
 
 /* member reviews */
 .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
@@ -468,9 +480,9 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .rev:nth-child(3n+2){border-top-color:var(--red)}
 .rev:nth-child(3n+3){border-top-color:var(--olive)}
 .rev .stars{color:var(--mustard-t);letter-spacing:.12em;font-size:14px;margin-bottom:12px}
-.rev blockquote{margin:0;font-size:15.5px;line-height:1.56;color:#3c3d4e;flex:1}
+.rev blockquote{margin:0;font-size:15.5px;line-height:1.56;color:var(--ink-2);flex:1}
 .rev figcaption{margin-top:16px;font-family:var(--body);font-weight:600;font-size:12px;
-  letter-spacing:.14em;text-transform:uppercase;color:#4a4b5e}
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 
 /* coach cards */
 .coach-row{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:38px}
@@ -484,7 +496,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .coach:hover .cphoto img{transform:scale(1.05)}
 .coach h4{font-family:var(--display);font-weight:800;font-size:1.26rem;line-height:1.02;
   margin:14px 0 3px;color:var(--charcoal)}
-.coach p{margin:0;font-size:13.5px;color:#55566a}
+.coach p{margin:0;font-size:13.5px;color:var(--ink-4)}
 
 /* two ways in */
 .pathgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:38px}
@@ -531,7 +543,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .pblock li{position:relative;padding-left:26px;margin-bottom:11px;font-size:17px}
 .pblock li::before{content:'';position:absolute;left:0;top:.5em;width:10px;height:10px;
   background:var(--red)}
-.pblock .note{font-size:15px;color:#55566a}
+.pblock .note{font-size:15px;color:var(--ink-4)}
 .pblock a{color:var(--red-t)}
 
 .ucallout{background:var(--taupe-2);border-left:5px solid var(--mustard);
@@ -548,7 +560,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .msg h1 .red{color:var(--red)}
 .msg .lede{font-size:18.5px;max-width:32em;margin-top:22px}
 .msg .btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.msg .quick{margin-top:32px;padding-top:22px;font-size:15px;color:#55566a;
+.msg .quick{margin-top:32px;padding-top:22px;font-size:15px;color:var(--ink-4);
   border-top:1px solid rgba(63,63,63,.16)}
 .msg .quick a{color:var(--red-t)}
 .msg .d9{top:-70px;right:-40px;width:230px;height:230px;border:16px solid var(--mustard);
@@ -575,8 +587,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   text-transform:uppercase;color:var(--olive-t);margin:0 0 12px}
 .rate .v{font-family:var(--accent);font-weight:var(--accent-weight);font-size:2rem;line-height:1;
   color:var(--charcoal);margin:0 0 6px}
-.rate .s{margin:0;font-size:15px;color:#4a4b5e}
-.rate-note{margin-top:26px;font-size:15px;color:#55566a;max-width:40em}
+.rate .s{margin:0;font-size:15px;color:var(--ink-3)}
+.rate-note{margin-top:26px;font-size:15px;color:var(--ink-4);max-width:40em}
 
 /* teacher directory */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 6px}
@@ -597,7 +609,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .inst:nth-child(2n) .photo::after{background:var(--red);opacity:var(--tint-red)}
 .inst:hover .photo img{transform:scale(1.05)}
 .inst h3{font-size:1.3rem;margin:15px 0 4px}
-.inst .role{margin:0;font-size:13.5px;color:#55566a}
+.inst .role{margin:0;font-size:13.5px;color:var(--ink-4)}
 .inst .days{margin:7px 0 0;font-family:var(--body);font-weight:600;font-size:11px;
   letter-spacing:.14em;text-transform:uppercase;color:var(--olive-t)}
 .inst .btn{margin-top:14px}
@@ -653,7 +665,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .pcard .pc-body > p:first-child{margin:0 0 9px;flex:0}
 .pcard h4{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.06;
   margin:0 0 7px;color:var(--charcoal)}
-.pcard p{margin:0 0 13px;font-size:14px;color:#4a4b5e;flex:1}
+.pcard p{margin:0 0 13px;font-size:14px;color:var(--ink-3);flex:1}
 .pcard .arrow{font-family:var(--body);font-weight:600;font-size:11.5px;letter-spacing:.11em;
   text-transform:uppercase;color:var(--red-t)}
 .pcard:hover .arrow{text-decoration:underline;text-underline-offset:4px}
@@ -681,7 +693,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   line-height:1}
 .person details[open] summary::after{content:'\2013'}
 .person summary:hover{text-decoration:underline;text-underline-offset:4px}
-.person details p{margin:14px 0 0;font-size:15px;line-height:1.6;color:#3c3d4e}
+.person details p{margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}
 
 /* ============ story / about ============ */
 .story{padding:120px 0 78px}
@@ -708,7 +720,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .founder h3{font-size:1.5rem;margin:0 0 6px}
 .founder .role{margin:0 0 16px;font-family:var(--body);font-weight:600;font-size:11px;
   letter-spacing:.15em;text-transform:uppercase;color:var(--olive-t)}
-.founder p{margin:0;font-size:15px;line-height:1.6;color:#3c3d4e}
+.founder p{margin:0;font-size:15px;line-height:1.6;color:var(--ink-2)}
 
 .partners-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;
   border-top:2px solid rgba(219,210,198,.25);border-left:2px solid rgba(219,210,198,.25)}
@@ -767,7 +779,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   letter-spacing:.14em;text-transform:uppercase;color:var(--olive-t)}
 .evcard h4{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.04;
   margin:0 0 10px;color:var(--charcoal)}
-.evcard p{margin:0 0 18px;font-size:15px;color:#4a4b5e;flex:1}
+.evcard p{margin:0 0 18px;font-size:15px;color:var(--ink-3);flex:1}
 .evcard .arrow{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.11em;
   text-transform:uppercase;color:var(--red-t)}
 .evcard.archive{cursor:default}
@@ -812,7 +824,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
    from here (different origin); the only lever is MyMusicStaff's own widget
    settings. So we give it room and otherwise stay out of its way. */
 .mms{margin-top:30px}
-.mms-note{margin:14px 0 0;font-size:14px;color:#55566a}
+.mms-note{margin:14px 0 0;font-size:14px;color:var(--ink-4)}
 /* The .booklist / .bookcard rules that lived here styled the per-teacher
    instant-booking cards on /private-lessons. Those were removed in December
    2026 -- every enquiry now goes through the form on that page -- so the
@@ -843,7 +855,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   box-shadow:0 0 0 3px rgba(198,55,62,.16)}
 .ffield textarea{resize:vertical;min-height:96px}
 .leadform .btn{border:0;cursor:pointer;font-family:var(--body)}
-.formnote{margin:16px 0 0;font-size:14px;color:#55566a}
+.formnote{margin:16px 0 0;font-size:14px;color:var(--ink-4)}
 
 @media (max-width:1180px) and (min-width:1025px){
   .navlinks{gap:16px}

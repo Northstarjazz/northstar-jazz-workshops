@@ -312,6 +312,32 @@ def main():
             print("FAIL olive/red used as small text (%.0fpx) - use --olive-t "
                   "or --red-t:\n       %s" % (px, rule.strip()[:110]))
 
+    # Colour has to come from the palette. Every hex in the stylesheet or in
+    # page markup must be a brand value, one of the declared derived tokens,
+    # or plain black/white. The blue-greys of the old navy system survived the
+    # rebrand in 26 declarations because nothing was checking, and a cool grey
+    # on a warm taupe page is the kind of wrong that reads as "cheap" without
+    # anyone being able to say why. The labelled swatches in the brand PDF are
+    # the authority (the artwork in that PDF is drawn a shade off its own
+    # labels; the labels win).
+    PALETTE = {
+        "#3f3f3f", "#c6373e", "#dbd2c6", "#deab22", "#677259", "#d08188",
+        "#2f2f2f", "#d2c7b8", "#4e5643", "#992a30", "#674f0f",
+        "#45423d", "#514d47", "#595349", "#ad2f35",
+        "#000", "#000000", "#fff", "#ffffff",
+    }
+    colour_files = [("css/nsjw.css", read(os.path.join(ROOT, "css/nsjw.css")))]
+    colour_files += [(d, h) for d, h in sorted(built.items())]
+    for name, text in colour_files:
+        body = re.sub(r'/\*.*?\*/', '', text, flags=re.S)       # css comments
+        body = re.sub(r'<!--.*?-->', '', body, flags=re.S)      # html comments
+        body = re.sub(r'&#\d+;', '', body)                      # html entities
+        for h in sorted(set(re.findall(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b', body))):
+            if h.lower() not in PALETTE:
+                failed += 1
+                print("FAIL %s uses %s, which is not in the brand palette"
+                      % (name, h))
+
     # Every internal link must land somewhere. A dead nav link is the kind of
     # thing nobody notices until a visitor does.
     # Read the _redirects that actually ships, which is the one beside the
