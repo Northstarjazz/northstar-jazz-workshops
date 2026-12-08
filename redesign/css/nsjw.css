@@ -902,16 +902,30 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
      viewport again. This cost an hour; do not put it back. */
   nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;
     background:transparent;border-bottom-color:transparent}
-  nav.open .brand,nav.open .nav-cta{position:relative;z-index:62}
+  nav.open .brand{position:relative;z-index:62}
+
+  /* Both calls to action move into the menu when it opens, stacked above
+     the rhythm bars. In the closed bar only "Get Started" shows, and under
+     560px "Book a call" is hidden entirely -- but inside the open menu
+     there is room for both, so both appear. */
+  .nav-cta{transition:opacity .3s ease .18s}
+  nav.open .nav-cta{position:fixed;left:30px;right:30px;bottom:74px;z-index:62;
+    flex-direction:column;align-items:stretch;gap:11px}
+  nav.open .nav-cta .btn{width:100%;text-align:center;padding:16px 20px;font-size:12px}
+  nav.open .nav-cta .btn-ghost{display:block;border-color:var(--taupe);color:var(--taupe)}
+  nav.open .nav-cta .btn-ghost:hover{background:var(--taupe);color:var(--charcoal)}
   /* The dark lockup disappears on the charcoal overlay, so swap to the
      reversed one. Done as a background on the link, with the <img> merely
      hidden, so the link keeps the image's dimensions. */
   nav.open .brand{background:url('/img/logo-horizontal-rev.svg') left center/contain no-repeat}
   nav.open .brand .lockup{visibility:hidden}
 
+  /* The bottom padding reserves the strip the two buttons sit in, so the
+     links stay optically centred in what is left rather than running into
+     them on a short screen. */
   .navlinks{position:fixed;left:0;right:0;top:0;bottom:0;z-index:61;
     flex-direction:column;align-items:flex-start;justify-content:center;
-    gap:0;margin:0;padding:0 30px;
+    gap:0;margin:0;padding:0 30px 196px;
     opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
   nav.open .navlinks{opacity:1;visibility:visible}
 
