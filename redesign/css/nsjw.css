@@ -821,69 +821,15 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 .leadform .btn{border:0;cursor:pointer;font-family:var(--body)}
 .formnote{margin:16px 0 0;font-size:14px;color:#55566a}
 
-@media (max-width:1180px) and (min-width:901px){
+@media (max-width:1180px) and (min-width:1025px){
   .navlinks{gap:16px}
   .navlinks a{font-size:13px}
   .nav-in{gap:18px;padding:14px 22px}
   .brand .lockup{height:38px}
 }
 
-@media (max-width:900px){
 
-  .feature{padding:92px 0 58px}
-  .evgrid{grid-template-columns:repeat(2,1fr)}
-  .sechead{flex-wrap:wrap;gap:10px}
-  .sechead h3{white-space:normal}
-
-  .story{padding:78px 0 56px}
-  .story .grid{grid-template-columns:1fr;gap:26px}
-  .fgrid{grid-template-columns:1fr;gap:30px}
-  .partners-row{grid-template-columns:1fr 1fr}
-  .fphoto{aspect-ratio:16/9}
-
-  .roster{grid-template-columns:repeat(2,1fr);gap:32px 24px}
-
-  .flagship{grid-template-columns:1fr}
-  .flagship .fl-body{padding:34px 28px 36px;order:2}
-  .flagship .fl-art{order:1;min-height:240px}
-  .pcards,.pcards.three{grid-template-columns:repeat(2,1fr)}
-  .tier{margin-top:46px}
-
-  .photo-trio{grid-template-columns:1fr 1fr}
-  .photo-trio figure:nth-child(3){display:none}
-  .rates{grid-template-columns:1fr}
-  .instgrid{grid-template-columns:repeat(2,1fr)}
-
-  .uhero{padding:104px 0 56px}
-  .ubody{padding:56px 0 62px}
-
-  .stepgrid{grid-template-columns:repeat(2,1fr)}
-  .rev-grid{grid-template-columns:repeat(2,1fr)}
-  .coach-row{grid-template-columns:repeat(3,1fr)}
-  .pathgrid{grid-template-columns:1fr}
-
-  .prog-grid,.quote-grid{grid-template-columns:1fr;gap:42px}
-  .ev-grid{grid-template-columns:1fr}
-  .p-grid{grid-template-columns:1fr 1fr;gap:26px}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
-  .hero{padding:48px 0 58px}
-  .qshot{max-width:230px}
-  .shot-olive .s1{width:40px;height:40px;top:-16px;right:-14px}
-  .shot-olive .s2{width:28px;height:28px;bottom:-20px;right:36px}
-  .hero{min-height:clamp(480px,76vh,640px)}
-  .hero-copy{padding-bottom:54px}
-  .hero .d1{width:190px;height:190px;top:-70px;right:-70px}
-  .hero .d9{width:76px;height:76px;border-width:10px;bottom:22%;right:7%}
-  .prog .d4{display:none}
-  .wrap,.nav-in{padding-left:22px;padding-right:22px}
-  .split,.tgrid,.detail-grid{grid-template-columns:1fr;gap:38px}
-  .facts{gap:28px}
-  .sec{padding:60px 0}
-  .teacher,.enroll{padding:60px 0}
-  .tshot{max-width:300px}
-  .artists{grid-template-columns:1fr;gap:40px}
-  .plan,.sgrid{grid-template-columns:1fr;gap:34px}
-  .artist .ashot{max-width:330px}
+@media (max-width:1024px){
   /* ---- full-screen mobile menu ----
      The links sit in a fixed layer above the scrim, so the page behind is
      fully covered rather than showing through a dropdown. The brand and the
@@ -953,6 +899,64 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
     border:16px solid rgba(222,171,34,.34)}
   nav.open
   html.navlock,body.navlock{overflow:hidden}
+}
+
+@media (max-width:900px){
+
+  .feature{padding:92px 0 58px}
+  .evgrid{grid-template-columns:repeat(2,1fr)}
+  .sechead{flex-wrap:wrap;gap:10px}
+  .sechead h3{white-space:normal}
+
+  .story{padding:78px 0 56px}
+  .story .grid{grid-template-columns:1fr;gap:26px}
+  .fgrid{grid-template-columns:1fr;gap:30px}
+  .partners-row{grid-template-columns:1fr 1fr}
+  .fphoto{aspect-ratio:16/9}
+
+  .roster{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+
+  .flagship{grid-template-columns:1fr}
+  .flagship .fl-body{padding:34px 28px 36px;order:2}
+  .flagship .fl-art{order:1;min-height:240px}
+  .pcards,.pcards.three{grid-template-columns:repeat(2,1fr)}
+  .tier{margin-top:46px}
+
+  .photo-trio{grid-template-columns:1fr 1fr}
+  .photo-trio figure:nth-child(3){display:none}
+  .rates{grid-template-columns:1fr}
+  .instgrid{grid-template-columns:repeat(2,1fr)}
+
+  .uhero{padding:104px 0 56px}
+  .ubody{padding:56px 0 62px}
+
+  .stepgrid{grid-template-columns:repeat(2,1fr)}
+  .rev-grid{grid-template-columns:repeat(2,1fr)}
+  .coach-row{grid-template-columns:repeat(3,1fr)}
+  .pathgrid{grid-template-columns:1fr}
+
+  .prog-grid,.quote-grid{grid-template-columns:1fr;gap:42px}
+  .ev-grid{grid-template-columns:1fr}
+  .p-grid{grid-template-columns:1fr 1fr;gap:26px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .hero{padding:48px 0 58px}
+  .qshot{max-width:230px}
+  .shot-olive .s1{width:40px;height:40px;top:-16px;right:-14px}
+  .shot-olive .s2{width:28px;height:28px;bottom:-20px;right:36px}
+  .hero{min-height:clamp(480px,76vh,640px)}
+  .hero-copy{padding-bottom:54px}
+  .hero .d1{width:190px;height:190px;top:-70px;right:-70px}
+  .hero .d9{width:76px;height:76px;border-width:10px;bottom:22%;right:7%}
+  .prog .d4{display:none}
+  .wrap,.nav-in{padding-left:22px;padding-right:22px}
+  .split,.tgrid,.detail-grid{grid-template-columns:1fr;gap:38px}
+  .facts{gap:28px}
+  .sec{padding:60px 0}
+  .teacher,.enroll{padding:60px 0}
+  .tshot{max-width:300px}
+  .artists{grid-template-columns:1fr;gap:40px}
+  .plan,.sgrid{grid-template-columns:1fr;gap:34px}
+  .artist .ashot{max-width:330px}
 }
 
 

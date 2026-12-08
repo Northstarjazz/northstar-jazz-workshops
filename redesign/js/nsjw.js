@@ -38,9 +38,11 @@
          enough to mean "close me" -- tapping the backdrop has to count too. */
       if (e.target.classList.contains('navscrim') || !nav.contains(e.target)) setOpen(false);
     });
-    // a resize back to desktop should not leave the panel stuck open
+    /* A resize back to desktop should not leave the panel stuck open.
+       1024 because that is where the stylesheet hands the bar back to the
+       inline links; keep the two numbers in step. */
     addEventListener('resize', function () {
-      if (innerWidth > 900 && nav.classList.contains('open')) setOpen(false);
+      if (innerWidth > 1024 && nav.classList.contains('open')) setOpen(false);
     }, { passive: true });
   }
 
