@@ -189,6 +189,13 @@ def check(name, html):
     # Notes-to-self leaking into visible copy. The Berlin cross-promo on the
     # clinic page shipped the words "TO CONFIRM: exact date and set time" to
     # anyone reading it. Comments are fine; body text is not.
+    # Only one Calendly booking link exists on the account. A /15min link was
+    # invented during the rebuild and shipped on twelve pages, every one a 404.
+    for m in re.findall(r'calendly\.com/hello-northstarjazzworkshops/([^"?]+)', html):
+        if m.strip('/') != "30min":
+            problems.append("unknown Calendly path /%s -- only /30min exists"
+                            % m.strip('/'))
+
     visible = re.sub(r'<!--.*?-->', '', html, flags=re.S)
     for marker in ("TO CONFIRM", "TODO", "FIXME"):
         if marker in visible:
@@ -226,7 +233,7 @@ def main():
         html = build_one(name, pages[name], chrome)
         problems = check(name, html)
         dest = out_path(pages[name]["path"])
-        built[dest] = True
+        built[dest] = html
         if not dry:
             full = os.path.join(ROOT, dest)
             os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -237,6 +244,23 @@ def main():
         for p in problems:
             failed += 1
             print("       - %s" % p)
+
+    # Anchors have to land somewhere. Twenty-eight links across the site
+    # pointed at /#get-started while the homepage carried no such id, so every
+    # "Get Started" button dropped the reader at the top of the homepage and
+    # the sign-up form was never reached. Nothing visibly broke, which is why
+    # it survived so long.
+    home_ids = set(re.findall(r'id="([^"]+)"', built.get("index.html", "")))
+    for dest, html in sorted(built.items()):
+        own_ids = set(re.findall(r'id="([^"]+)"', html))
+        for href in re.findall(r'href="(/?#[^"]+)"', html):
+            frag = href.lstrip("/").lstrip("#")
+            target, where = (home_ids, "the homepage") if href.startswith("/#") \
+                else (own_ids, dest)
+            if frag and frag not in target:
+                failed += 1
+                print("FAIL %s links to #%s, which does not exist on %s"
+                      % (dest, frag, where))
 
     # a stylesheet that does not balance takes the whole site down silently
     css = read(ROOT, "css", "nsjw.css")
