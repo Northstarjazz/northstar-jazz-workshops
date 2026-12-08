@@ -863,12 +863,16 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   nav.open .brand{background:url('/img/logo-horizontal-rev.svg') left center/contain no-repeat}
   nav.open .brand .lockup{visibility:hidden}
 
-  /* The bottom padding reserves the strip the two buttons sit in, so the
-     links stay optically centred in what is left rather than running into
-     them on a short screen. */
+  /* The padding reserves the two strips the links must not run into: the
+     bar with the lockup and the close control at the top, and the buttons
+     at the bottom. Centring alone is not enough -- on a 667px-tall phone
+     the first link ended up underneath the logo.
+     overflow-y:auto is the safety net for a very short screen (a landscape
+     phone), where even the reduced type will not fit. */
   .navlinks{position:fixed;left:0;right:0;top:0;bottom:0;z-index:61;
     flex-direction:column;align-items:flex-start;justify-content:center;
-    gap:0;margin:0;padding:0 30px 196px;
+    gap:0;margin:0;padding:calc(var(--chrome,126px) + 26px) 30px 196px;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
     opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
   nav.open .navlinks{opacity:1;visibility:visible}
 
@@ -899,6 +903,17 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
     border:16px solid rgba(222,171,34,.34)}
   nav.open
   html.navlock,body.navlock{overflow:hidden}
+
+  /* Short screens: a 667px phone, or any handset in landscape. Shrink the
+     type and tighten the strips rather than letting the list collide with
+     the bar above it. */
+  @media (max-height:720px){
+    .navlinks a{font-size:clamp(1.55rem,7vw,2.1rem);padding:6px 0}
+    .navlinks{padding-bottom:172px}
+    nav.open .nav-cta{bottom:60px}
+    .navscrim::before{width:170px;height:170px;top:-56px;right:-46px}
+    .navscrim::after{width:124px;height:124px;border-width:12px;bottom:4%;left:-60px}
+  }
 }
 
 @media (max-width:900px){
