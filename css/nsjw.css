@@ -358,7 +358,11 @@ html{scroll-behavior:smooth}
 .teacher{background:var(--charcoal);color:var(--taupe);padding:84px 0}
 .teacher h2{color:var(--taupe)}
 .teacher .eyebrow{color:var(--mustard)}
-.tgrid{display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:start}
+/* 330px made the teacher portrait the loudest thing in the section -- taller
+   than the heading and the first two paragraphs combined. These are 4:5
+   portraits, so every 10px of width costs 12.5px of height. 250px reads as
+   a portrait beside the bio rather than competing with it. */
+.tgrid{display:grid;grid-template-columns:250px 1fr;gap:52px;align-items:start}
 .tshot{position:relative}
 .tshot img{width:100%;display:block;position:relative;z-index:2;filter:grayscale(1) contrast(1.04)}
 .tshot::after{content:'';position:absolute;inset:auto -18px -18px auto;width:70%;height:70%;
@@ -576,8 +580,16 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 /* ============ private lessons ============ */
 .photo-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;
   border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)}
-.photo-trio figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;
-  background:var(--charcoal)}
+/* aspect-ratio alone sizes these off the column width, and the columns are
+   auto-fit -- so the band's height depends entirely on how many photos are in
+   it. Three is fine (480px wide, 600 tall). Two made Foundations 900px tall.
+   One made the Singer's Playground 1440 wide and 1800 tall, a 600x750 portrait
+   upscaled 2.4x into a full-screen blur. A fixed height instead of a ratio
+   makes the band behave at any count; object-fit:cover takes care of the crop.
+   (max-height alone does not work here: with aspect-ratio still set the figure
+   shrinks its width to keep the ratio rather than cropping.) */
+.photo-trio figure{margin:0;position:relative;height:clamp(300px,30vw,440px);
+  overflow:hidden;background:var(--charcoal)}
 .photo-trio figure + figure{border-left:2px solid var(--charcoal)}
 .photo-trio img{width:100%;height:100%;object-fit:cover;display:block;
   filter:grayscale(1) contrast(1.06)}
@@ -1038,7 +1050,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .facts{gap:28px}
   .sec{padding:60px 0}
   .teacher,.enroll{padding:60px 0}
-  .tshot{max-width:300px}
+  .tshot{max-width:240px}
   .artists{grid-template-columns:1fr;gap:40px}
   .plan,.sgrid{grid-template-columns:1fr;gap:34px}
   .artist .ashot{max-width:330px}
