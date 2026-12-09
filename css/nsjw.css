@@ -707,10 +707,16 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
 
 .founders{padding:78px 0 84px;background:var(--taupe-2);
   border-top:2px solid var(--charcoal);border-bottom:2px solid var(--charcoal)}
-.fphoto{position:relative;aspect-ratio:21/9;overflow:hidden;background:var(--charcoal);
+/* The founders photo is 1024x689, so 1.49:1. At the 21/9 this used to be,
+   object-fit:cover kept only 64% of the height and, centred, took 18% off
+   the top -- which ran straight through the tallest of the three and cut his
+   head off. 16/9 crops 16% instead, and anchoring to the top spends all of
+   it on the floor rather than on anyone's head. Any replacement photo wants
+   headroom at the top for the same reason. */
+.fphoto{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--charcoal);
   margin:28px 0 46px;border:2px solid var(--charcoal)}
-.fphoto img{width:100%;height:100%;object-fit:cover;display:block;
-  filter:grayscale(1) contrast(1.06)}
+.fphoto img{width:100%;height:100%;object-fit:cover;object-position:center top;
+  display:block;filter:grayscale(1) contrast(1.06)}
 .fphoto::after{content:'';position:absolute;inset:0;background:var(--charcoal);
   mix-blend-mode:color;opacity:var(--tint-dark)}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
@@ -963,7 +969,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .story .grid{grid-template-columns:1fr;gap:26px}
   .fgrid{grid-template-columns:1fr;gap:30px}
   .partners-row{grid-template-columns:1fr 1fr}
-  .fphoto{aspect-ratio:16/9}
+  .fphoto{aspect-ratio:3/2}
 
   .roster{grid-template-columns:repeat(2,1fr);gap:32px 24px}
 
