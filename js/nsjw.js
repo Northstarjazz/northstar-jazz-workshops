@@ -55,6 +55,9 @@
     var bar = document.querySelector('.topbar');
     var h = (nav ? nav.offsetHeight : 0) + (bar ? bar.offsetHeight : 0);
     if (h > 0) document.documentElement.style.setProperty('--chrome', h + 'px');
+    /* The floating nav overlaps the hero by exactly its own height. */
+    if (nav && nav.offsetHeight > 0)
+      document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
   };
   setChrome();
   addEventListener('resize', setChrome, { passive: true });

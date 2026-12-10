@@ -120,9 +120,16 @@ p{margin:0 0 1.1rem}
 .topbar{background:var(--charcoal);color:var(--taupe);font-size:14px;text-align:center;padding:9px 16px}
 .topbar b{color:var(--mustard);font-weight:600}
 .topbar a{color:var(--taupe);text-underline-offset:3px}
-nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid rgba(63,63,63,.16)}
-.nav-in{max-width:1340px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:26px}
+/* The nav floats: the bar itself is transparent and the inner row is a card
+   inset from every edge, so it reads as a thing sitting on the page rather
+   than a strip welded to the top of it. */
+nav{position:sticky;top:0;z-index:40;background:transparent;border-bottom:0;
+  padding:14px 0 10px}
+.nav-in{max-width:1340px;width:calc(100% - 40px);margin:0 auto;
+  padding:11px 16px 11px 22px;display:flex;align-items:center;gap:26px;
+  background:rgba(230,223,212,.90);backdrop-filter:blur(14px) saturate(1.15);
+  border:1px solid rgba(63,63,63,.13);
+  box-shadow:0 14px 34px -18px rgba(63,63,63,.55), 0 2px 6px -3px rgba(63,63,63,.18)}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
 .brand .lockup{height:42px;width:auto;display:block;flex-shrink:0}
 .navlinks{display:flex;gap:22px;margin-left:auto;align-items:center}
@@ -148,6 +155,12 @@ nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
   .nav-cta .btn{padding:11px 15px;font-size:11px}
 }
 
+/* The hero starts behind the floating nav so the gradient and the photo
+   carry on under it. Only the homepage hero does this; every other page
+   keeps its normal top spacing. */
+body:has(.hero) nav{margin-bottom:calc(-1 * var(--navh, 86px))}
+body:has(.hero) .hero .wrap{padding-top:var(--navh, 86px)}
+
 /* ---------- hero ----------
    Two columns: copy left on a gradient field, photo right in its own framed
    card. The headline used to sit on top of the photo, and that photo's
@@ -163,40 +176,46 @@ nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
    The nav is untouched: still the full-width taupe bar, not a floating card. */
 .hero{position:relative;overflow:hidden;padding:0;
   background:
-    radial-gradient(70% 75% at 100% 0%, rgba(222,171,34,.62) 0, rgba(222,171,34,0) 100%),
-    radial-gradient(85% 100% at -8% 70%, rgba(103,114,89,.60) 0, rgba(103,114,89,0) 100%),
+    radial-gradient(66% 72% at 99% 2%, rgba(222,171,34,.85) 0, rgba(222,171,34,0) 100%),
+    radial-gradient(80% 95% at -6% 62%, rgba(103,114,89,.78) 0, rgba(103,114,89,0) 100%),
     linear-gradient(160deg,var(--taupe-lt) 0%, var(--taupe) 55%, var(--taupe-2) 100%)}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.14fr .86fr;
-  gap:44px;align-items:center;
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;
+  /* max-width and the right padding are dropped so the photo runs to the edge
+     of the screen the way the reference does. The left padding keeps the copy
+     aligned to the same 1180px column as every other section. */
+  max-width:none;padding-right:0;
+  padding-left:max(32px, calc((100vw - 1180px) / 2 + 32px));
+  gap:46px;align-items:center;
   /* Fills the screen below the chrome, then spills about 90px past the
      fold so there is a visible hint that the page keeps going. --chrome
      is the topbar plus the nav, measured in nsjw.js; the 120px fallback
      keeps a no-JS page close. svh is the small viewport height, so the
      hero does not jump as Safari's address bar collapses. */
   min-height:clamp(560px, calc(100svh - var(--chrome,120px) + 90px), 860px)}
-.hero-copy{padding:62px 0 72px}
+.hero-copy{padding:54px 0 64px}
 
 /* The block behind the second line runs wider than the words and off to the
    left past the gutter, so it reads as a design element rather than as a
    highlighter pen. */
 .hero h1{font-family:var(--accent);font-weight:var(--accent-weight);color:var(--charcoal);
-  font-size:clamp(32px,3.75vw,54px);line-height:.99;letter-spacing:-.01em;text-transform:uppercase}
+  font-size:clamp(32px,4.3vw,64px);line-height:.98;letter-spacing:-.015em;text-transform:uppercase}
 .hero-block{display:block;position:relative;width:max-content;max-width:100%;
-  margin-left:-32px;padding:5px 24px 9px 32px;background:var(--red);color:#fff}
-.hero .lede{margin:28px 0 0;font-size:17px;max-width:29em;color:var(--ink-3)}
+  margin-left:calc(-1 * max(32px, calc((100vw - 1180px) / 2 + 32px)));
+  padding:4px 120px 14px max(32px, calc((100vw - 1180px) / 2 + 32px));
+  background:var(--red);color:#fff;white-space:nowrap}
+.hero .lede{margin:30px 0 0;font-size:18px;max-width:26em;color:var(--ink-3)}
 .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
 .hero .btn-ghost{border-color:var(--charcoal);color:var(--charcoal)}
 .hero .btn-ghost:hover{background:var(--charcoal);color:var(--taupe)}
 
 /* Photo card. Bleeds off the right edge and sits taller than the copy column,
    which is what stops the split reading as two flat rectangles side by side. */
-.hero-shot{position:relative;align-self:stretch;margin:34px -32px 34px 0}
-.hero-frame{position:relative;height:100%;border:2px solid var(--charcoal);
+.hero-shot{position:relative;align-self:stretch;margin:0}
+.hero-frame{position:relative;height:100%;border:0;
   overflow:hidden;background:var(--charcoal)}
 .hero-frame img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;
   display:block;filter:grayscale(1) contrast(1.06)}
-.hero-shot::after{content:'';position:absolute;right:-16px;bottom:-16px;width:60%;height:46%;
-  background:var(--mustard);z-index:-1}
+
 
 /* ---------- events (navy band) ---------- */
 .band{background:var(--charcoal);color:var(--taupe);padding:84px 0 90px;position:relative;overflow:hidden}
@@ -1073,7 +1092,7 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .hero-copy{order:2;padding:34px 0 44px}
   .hero-shot{order:1;margin:0;height:320px;align-self:auto}
   .hero-shot::after{display:none}
-  .hero-block{margin-left:0;padding-left:16px}
+  .hero-block{margin-left:0;padding-left:16px;padding-right:22px;white-space:normal}
   .split,.tgrid,.detail-grid{grid-template-columns:1fr;gap:38px}
   .facts{gap:28px}
   .sec{padding:60px 0}
@@ -1117,7 +1136,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .coach-row{grid-template-columns:repeat(2,1fr);gap:14px}
   .step{padding:22px 22px 26px}
 
-  .nav-in{gap:14px;padding:12px 18px}
+  nav{padding:10px 0 8px}
+  .nav-in{gap:14px;padding:10px 12px 10px 16px;width:calc(100% - 24px)}
   .brand .lockup{height:37px}
     .nav-cta .btn-ghost{display:none}
   .nav-cta .btn{padding:10px 16px;font-size:11px}
