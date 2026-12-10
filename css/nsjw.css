@@ -155,10 +155,14 @@ nav{position:sticky;top:0;z-index:40;background:transparent;border-bottom:0;
   .nav-cta .btn{padding:11px 15px;font-size:11px}
 }
 
-/* The hero starts behind the floating nav so the gradient and the photo
-   carry on under it. Only the homepage hero does this; every other page
-   keeps its normal top spacing. */
-body:has(.hero) nav{margin-bottom:calc(-1 * var(--navh, 86px))}
+/* The bar floats, so whatever is under it has to carry on behind it --
+   otherwise its own strip shows the page background and reads as a
+   leftover tan header with a card sitting in it. Every page's first
+   section is pulled up by the bar's height; their top padding was
+   already generous enough to clear it. */
+nav{margin-bottom:calc(-1 * var(--navh, 86px))}
+/* The homepage hero centres its content in a fixed height, so it needs the
+   space given back as padding rather than taken out of its own. */
 body:has(.hero) .hero .wrap{padding-top:var(--navh, 86px)}
 
 /* ---------- hero ----------
@@ -1096,6 +1100,10 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
      rather than left to fight the single-column layout. */
   .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0;
     padding-left:22px;padding-right:22px}
+
+  /* Clearance under the floating bar, since the sections now run behind it. */
+  nav + section:not(.hero){padding-top:calc(var(--navh, 78px) + 34px)}
+  nav + section.chero .chero-copy{padding-top:12px}
   .hero-copy{order:2;padding:34px 0 44px}
   .hero-shot{order:1;margin:0 -22px;height:320px;align-self:auto}
   .hero-shot::after{display:none}
