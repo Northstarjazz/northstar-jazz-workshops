@@ -199,10 +199,10 @@ body:has(.hero) .hero .wrap{padding-top:var(--navh, 86px)}
    highlighter pen. */
 .hero h1{font-family:var(--accent);font-weight:var(--accent-weight);color:var(--charcoal);
   font-size:clamp(32px,4.3vw,64px);line-height:.98;letter-spacing:-.015em;text-transform:uppercase}
-.hero-block{display:block;position:relative;width:max-content;max-width:100%;
+.hero-block{display:block;position:relative;width:max-content;max-width:none;
   margin-left:calc(-1 * max(32px, calc((100vw - 1180px) / 2 + 32px)));
   padding:4px 120px 14px max(32px, calc((100vw - 1180px) / 2 + 32px));
-  background:var(--red);color:#fff;white-space:nowrap}
+  background:var(--charcoal-d);color:var(--taupe-lt);white-space:nowrap}
 .hero .lede{margin:30px 0 0;font-size:18px;max-width:26em;color:var(--ink-3)}
 .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
 .hero .btn-ghost{border-color:var(--charcoal);color:var(--charcoal)}
@@ -965,12 +965,17 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   nav.open .nav-toggle{color:var(--taupe)}
   .nav-cta{order:3}
 
-  /* backdrop-filter makes <nav> a containing block for position:fixed
-     descendants, which pinned the whole overlay inside the 60px bar. Drop
-     the filter while the menu is open and the overlay refers to the
-     viewport again. This cost an hour; do not put it back. */
+  /* backdrop-filter makes its element a containing block for position:fixed
+     descendants, which pins the whole overlay inside the bar. Drop the
+     filter while the menu is open and the overlay refers to the viewport
+     again. This cost an hour; do not put it back.
+     The blur now lives on .nav-in, because the bar floats as a card -- so
+     the card has to be cleared too, not just <nav>. Moving the filter back
+     onto <nav> alone would re-break this. */
   nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;
     background:transparent;border-bottom-color:transparent}
+  nav.open .nav-in{backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:transparent;border-color:transparent;box-shadow:none}
   nav.open .brand{position:relative;z-index:62}
 
   /* Both calls to action move into the menu when it opens, stacked above
@@ -996,15 +1001,15 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
      overflow-y:auto is the safety net for a very short screen (a landscape
      phone), where even the reduced type will not fit. */
   .navlinks{position:fixed;left:0;right:0;top:0;bottom:0;z-index:61;
-    flex-direction:column;align-items:flex-start;justify-content:center;
+    flex-direction:column;align-items:flex-start;justify-content:safe center;
     gap:0;margin:0;padding:calc(var(--chrome,126px) + 26px) 30px 196px;
     overflow-y:auto;-webkit-overflow-scrolling:touch;
     opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
   nav.open .navlinks{opacity:1;visibility:visible}
 
   .navlinks a{font-family:var(--display);font-weight:700;text-transform:uppercase;
-    font-size:clamp(2.1rem,10vw,3.1rem);line-height:1.04;letter-spacing:-.01em;
-    color:var(--taupe);padding:9px 0;border-bottom:0;
+    font-size:clamp(1.7rem,7.6vw,2.8rem);line-height:1.06;letter-spacing:-.01em;
+    color:var(--taupe);padding:7px 0;border-bottom:0;
     transform:translateY(14px);opacity:0;
     transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .38s ease,color .15s ease}
   .navlinks a:hover,.navlinks a:active{color:var(--red);border-bottom-color:transparent}
@@ -1018,6 +1023,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   nav.open .navlinks a:nth-child(4){transition-delay:.18s}
   nav.open .navlinks a:nth-child(5){transition-delay:.22s}
   nav.open .navlinks a:nth-child(6){transition-delay:.26s}
+  nav.open .navlinks a:nth-child(7){transition-delay:.30s}
+  nav.open .navlinks a:nth-child(8){transition-delay:.34s}
 
   /* The brand marks from the rest of the site, so the menu belongs to the
      same world as the pages. Pointer events off: they are decoration and
@@ -1027,13 +1034,12 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
     background:var(--rose);opacity:.26}
   .navscrim::after{bottom:5%;left:-78px;width:168px;height:168px;border-radius:50%;
     border:16px solid rgba(222,171,34,.34)}
-  nav.open
   html.navlock,body.navlock{overflow:hidden}
 
   /* Short screens: a 667px phone, or any handset in landscape. Shrink the
      type and tighten the strips rather than letting the list collide with
      the bar above it. */
-  @media (max-height:720px){
+  @media (max-height:860px){
     .navlinks a{font-size:clamp(1.55rem,7vw,2.1rem);padding:6px 0}
     .navlinks{padding-bottom:172px}
     nav.open .nav-cta{bottom:60px}
@@ -1088,11 +1094,16 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   /* Hero stacks: photo band on top, copy beneath. The grid, the offset slab
      and the negative margins all assume two columns, so they are undone here
      rather than left to fight the single-column layout. */
-  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0;
+    padding-left:22px;padding-right:22px}
   .hero-copy{order:2;padding:34px 0 44px}
-  .hero-shot{order:1;margin:0;height:320px;align-self:auto}
+  .hero-shot{order:1;margin:0 -22px;height:320px;align-self:auto}
   .hero-shot::after{display:none}
-  .hero-block{margin-left:0;padding-left:16px;padding-right:22px;white-space:normal}
+  .hero-block{margin-left:0;padding-left:16px;padding-right:22px;
+    max-width:100%;white-space:normal}
+  .hero{background:
+    radial-gradient(90% 46% at -14% 80%, rgba(103,114,89,.55) 0, rgba(103,114,89,0) 100%),
+    linear-gradient(165deg,var(--taupe-lt) 0%, var(--taupe) 60%, var(--taupe-2) 100%)}
   .split,.tgrid,.detail-grid{grid-template-columns:1fr;gap:38px}
   .facts{gap:28px}
   .sec{padding:60px 0}
@@ -1146,7 +1157,8 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   h2{font-size:clamp(2rem,8.4vw,2.8rem)}
   .hero-cta{gap:10px;margin-top:26px}
   .hero-cta .btn{flex:1 1 100%;text-align:center}
-  .hero-shot{height:265px}
+  .hero .wrap{padding-left:18px;padding-right:18px}
+  .hero-shot{margin:0 -18px;height:265px}
   .hero-cta .btn{flex:1 1 100%;text-align:center}
   .wrap{padding-left:18px;padding-right:18px}
   .p-grid{grid-template-columns:1fr;gap:22px}
