@@ -9,7 +9,8 @@
   /* ---- Palette: NSJW Brand System 2027 (Sheraton Green, Dec 2026) ----
      MAIN charcoal, red, taupe, mustard.  SECONDARY olive, rose.
      There is no navy in this system; it was replaced by charcoal. */
-  --taupe:#dbd2c6; --taupe-2:#d2c7b8; --charcoal:#3f3f3f; --charcoal-d:#2f2f2f;
+  --taupe:#dbd2c6; --taupe-2:#d2c7b8; --taupe-lt:#e6dfd4;
+  --charcoal:#3f3f3f; --charcoal-d:#2f2f2f;
   --red:#c6373e; --mustard:#deab22; --olive:#677259; --rose:#d08188;
 
   /* Text-safe variants. Red, olive and mustard all fail AA as small text on
@@ -147,31 +148,50 @@ nav{position:sticky;top:0;z-index:40;background:rgba(219,210,198,.94);
   .nav-cta .btn{padding:11px 15px;font-size:11px}
 }
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;background:var(--charcoal);
-  min-height:clamp(580px,88vh,960px);display:flex;align-items:flex-end;padding:0}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;
-  display:block;filter:grayscale(1) contrast(1.05)}
-.hero-bg::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(100deg,rgba(31,31,31,.90) 0%,rgba(31,31,31,.72) 42%,
-    rgba(31,31,31,.34) 78%,rgba(31,31,31,.22) 100%),
-    linear-gradient(to top,rgba(31,31,31,.68) 0%,rgba(31,31,31,0) 48%)}
-.hero .wrap{position:relative;z-index:3;width:100%}
-.hero-copy{max-width:900px;padding:150px 0 82px;color:var(--taupe)}
-.hero .eyebrow{color:var(--mustard)}
-.hero h1{color:var(--taupe)}
-.hero h1 .red{color:var(--red)}
-.hero .lede{font-size:19px;max-width:32em;margin-top:24px;color:rgba(219,210,198,.9)}
-.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
-.hero .btn-ghost{border-color:var(--taupe);color:var(--taupe)}
-.hero .btn-ghost:hover{background:var(--taupe);color:var(--charcoal)}
-.hero .d1{top:-120px;right:-80px;width:340px;height:340px;background:var(--rose);
-  opacity:.3;border-radius:50%;z-index:2}
-.hero .d9{bottom:16%;right:9%;width:120px;height:120px;border:14px solid rgba(222,171,34,.42);
-  border-radius:50%;z-index:2}
-.hero .m1{bottom:0;left:0;width:34%;height:16px;background:var(--mustard);z-index:4}
-.hero .m3{bottom:0;left:38%;width:92px;height:16px;background:var(--red);z-index:4}
+/* ---------- hero ----------
+   Two columns: copy left on a gradient field, photo right in its own framed
+   card. The headline used to sit on top of the photo, and that photo's
+   subjects are on the right, exactly where the headline ran -- so the busiest
+   part of the picture was behind the type.
+
+   The field is a gradient, not a flat colour. Flat charcoal and flat taupe
+   were both tried: charcoal ran straight into the charcoal events band below
+   with no seam, and both read as dead space behind the type. Two soft radial
+   blooms give depth without needing a second photo. Mustard and olive only --
+   rose at any useful strength turns the whole field pink.
+
+   The nav is untouched: still the full-width taupe bar, not a floating card. */
+.hero{position:relative;overflow:hidden;padding:0;
+  background:
+    radial-gradient(70% 75% at 100% 0%, rgba(222,171,34,.62) 0, rgba(222,171,34,0) 100%),
+    radial-gradient(85% 100% at -8% 70%, rgba(103,114,89,.60) 0, rgba(103,114,89,0) 100%),
+    linear-gradient(160deg,var(--taupe-lt) 0%, var(--taupe) 55%, var(--taupe-2) 100%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.14fr .86fr;
+  gap:34px;align-items:center;min-height:clamp(430px,56vh,560px)}
+.hero-copy{padding:54px 0 64px}
+
+/* The block behind the second line runs wider than the words and off to the
+   left past the gutter, so it reads as a design element rather than as a
+   highlighter pen. */
+.hero h1{font-family:var(--accent);font-weight:var(--accent-weight);color:var(--charcoal);
+  font-size:clamp(32px,3.75vw,54px);line-height:.99;letter-spacing:-.01em;text-transform:uppercase}
+.hero-block{display:block;position:relative;width:max-content;max-width:100%;
+  margin-left:-32px;padding:5px 24px 9px 32px;background:var(--red);color:#fff}
+.hero .lede{margin:28px 0 0;padding-left:17px;border-left:5px solid var(--mustard);
+  font-size:17px;max-width:29em;color:var(--ink-3)}
+.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.hero .btn-ghost{border-color:var(--charcoal);color:var(--charcoal)}
+.hero .btn-ghost:hover{background:var(--charcoal);color:var(--taupe)}
+
+/* Photo card. Bleeds off the right edge and sits taller than the copy column,
+   which is what stops the split reading as two flat rectangles side by side. */
+.hero-shot{position:relative;align-self:stretch;margin:30px -32px 30px 0}
+.hero-frame{position:relative;height:100%;border:2px solid var(--charcoal);
+  overflow:hidden;background:var(--charcoal)}
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;
+  display:block;filter:grayscale(1) contrast(1.06)}
+.hero-shot::after{content:'';position:absolute;right:-16px;bottom:-16px;width:60%;height:46%;
+  background:var(--mustard);z-index:-1}
 
 /* ---------- events (navy band) ---------- */
 .band{background:var(--charcoal);color:var(--taupe);padding:84px 0 90px;position:relative;overflow:hidden}
