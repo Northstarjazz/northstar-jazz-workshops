@@ -1142,6 +1142,15 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .foot-grid{grid-template-columns:1fr;gap:26px}
   .chero{min-height:auto;padding:0}
   .chero-copy{padding:56px 0 46px}
+  /* The floating bar overlaps whatever is under it, and on every other section
+     the clearance comes from nav + section's padding-top. .chero drops that
+     padding here to kill its min-height, so the clearance has to be put back
+     on the copy. Without this the eyebrow sits behind the bar and the first
+     line of the headline is cut in half -- which it had been doing on all ten
+     programme pages at phone width. Found when the homepage became the
+     eleventh. Needs the nav + section.chero prefix to outrank the 12px set at
+     the 900px breakpoint, where the section still carries its own padding. */
+  nav + section.chero .chero-copy{padding-top:calc(var(--navh, 78px) + 18px)}
   .chero .lede{font-size:17px}
   .facts{gap:22px;margin-top:28px}
   .fact .v{font-size:1.35rem}
