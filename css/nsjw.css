@@ -161,64 +161,41 @@ nav{position:sticky;top:0;z-index:40;background:transparent;border-bottom:0;
    section is pulled up by the bar's height; their top padding was
    already generous enough to clear it. */
 nav{margin-bottom:calc(-1 * var(--navh, 86px))}
-/* The homepage hero centres its content in a fixed height, so it needs the
-   space given back as padding rather than taken out of its own. */
-body:has(.hero) .hero .wrap{padding-top:var(--navh, 86px)}
 
-/* ---------- hero ----------
-   Two columns: copy left on a gradient field, photo right in its own framed
-   card. The headline used to sit on top of the photo, and that photo's
-   subjects are on the right, exactly where the headline ran -- so the busiest
-   part of the picture was behind the type.
+/* ---------- homepage hero ----------
+   The homepage used to run its own two-column hero: copy left on a gradient
+   field, photo right in a framed card. It was the only page on the site that
+   opened that way -- the ten programme pages all use .chero, a full-bleed
+   grayscale photo under a three-part scrim. The split never stopped reading
+   as two rectangles meeting at a line, and every attempt to fix the empty
+   gradient half (texture, grain, a ring print, a glow) was treating the
+   symptom. The homepage now uses .chero like everything else, so this file
+   carries one hero system instead of two.
 
-   The field is a gradient, not a flat colour. Flat charcoal and flat taupe
-   were both tried: charcoal ran straight into the charcoal events band below
-   with no seam, and both read as dead space behind the type. Two soft radial
-   blooms give depth without needing a second photo. Mustard and olive only --
-   rose at any useful strength turns the whole field pink.
+   What survives from the old hero is the strip behind the second line of the
+   headline, now mustard instead of charcoal. It bleeds off the left edge of
+   the page rather than stopping at the 1180px column, which is what stops it
+   reading as a highlighter pen. .chero-copy sits inside the centred wrap, so
+   the bleed is a negative margin of exactly the gutter, with the same value
+   added back as padding so the words stay on the column.
 
-   The nav is untouched: still the full-width taupe bar, not a floating card. */
-.hero{position:relative;overflow:hidden;padding:0;
-  background:
-    radial-gradient(66% 72% at 99% 2%, rgba(222,171,34,.85) 0, rgba(222,171,34,0) 100%),
-    radial-gradient(80% 95% at -6% 62%, rgba(103,114,89,.78) 0, rgba(103,114,89,0) 100%),
-    linear-gradient(160deg,var(--taupe-lt) 0%, var(--taupe) 55%, var(--taupe-2) 100%)}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;
-  /* max-width and the right padding are dropped so the photo runs to the edge
-     of the screen the way the reference does. The left padding keeps the copy
-     aligned to the same 1180px column as every other section. */
-  max-width:none;padding-right:0;
-  padding-left:max(32px, calc((100vw - 1180px) / 2 + 32px));
-  gap:46px;align-items:center;
-  /* Fills the screen below the chrome, then spills about 90px past the
-     fold so there is a visible hint that the page keeps going. --chrome
-     is the topbar plus the nav, measured in nsjw.js; the 120px fallback
-     keeps a no-JS page close. svh is the small viewport height, so the
-     hero does not jump as Safari's address bar collapses. */
-  min-height:clamp(560px, calc(100svh - var(--chrome,120px) + 90px), 860px)}
-.hero-copy{padding:54px 0 64px}
-
-/* The block behind the second line runs wider than the words and off to the
-   left past the gutter, so it reads as a design element rather than as a
-   highlighter pen. */
-.hero h1{font-family:var(--accent);font-weight:var(--accent-weight);color:var(--charcoal);
-  font-size:clamp(32px,4.3vw,64px);line-height:.98;letter-spacing:-.015em;text-transform:uppercase}
-.hero-block{display:block;position:relative;width:max-content;max-width:none;
+   Keep .hero-cta: the mobile rules below make these buttons full-width. */
+/* The programme pages set their h1 in Poppins like every other heading. The
+   homepage headline was in BN Cringe before this change and stays there: it is
+   the one headline on the site that is a wordmark more than a heading, and the
+   mustard strip was designed around that face. Scoped by :has() rather than a
+   body class so it cannot leak onto a programme page that gains a strip. */
+.chero h1:has(.hero-block){font-family:var(--accent);font-weight:var(--accent-weight);
+  font-size:clamp(32px,4.3vw,64px);line-height:.98;letter-spacing:-.015em;
+  text-transform:uppercase}
+.chero h1 .hero-block{display:block;position:relative;width:max-content;
+  max-width:100%;margin-top:6px;
   margin-left:calc(-1 * max(32px, calc((100vw - 1180px) / 2 + 32px)));
-  padding:4px 120px 14px max(32px, calc((100vw - 1180px) / 2 + 32px));
-  background:var(--charcoal-d);color:var(--taupe-lt);white-space:nowrap}
-.hero .lede{margin:30px 0 0;font-size:18px;max-width:26em;color:var(--ink-3)}
-.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:28px}
-.hero .btn-ghost{border-color:var(--charcoal);color:var(--charcoal)}
-.hero .btn-ghost:hover{background:var(--charcoal);color:var(--taupe)}
-
-/* Photo card. Bleeds off the right edge and sits taller than the copy column,
-   which is what stops the split reading as two flat rectangles side by side. */
-.hero-shot{position:relative;align-self:stretch;margin:0}
-.hero-frame{position:relative;height:100%;border:0;
-  overflow:hidden;background:var(--charcoal)}
-.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:62% 38%;
-  display:block;filter:grayscale(1) contrast(1.06)}
+  padding:6px 64px 16px max(32px, calc((100vw - 1180px) / 2 + 32px));
+  background:var(--mustard);color:var(--charcoal-d)}
+.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.chero .btn-ghost{border-color:var(--taupe-lt);color:var(--taupe-lt)}
+.chero .btn-ghost:hover{background:var(--taupe-lt);color:var(--charcoal-d)}
 
 
 /* ---------- events (navy band) ---------- */
@@ -1095,23 +1072,18 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   .shot-olive .s2{width:28px;height:28px;bottom:-20px;right:36px}
   .prog .d4{display:none}
   .wrap,.nav-in{padding-left:22px;padding-right:22px}
-  /* Hero stacks: photo band on top, copy beneath. The grid, the offset slab
-     and the negative margins all assume two columns, so they are undone here
-     rather than left to fight the single-column layout. */
-  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0;
-    padding-left:22px;padding-right:22px}
 
-  /* Clearance under the floating bar, since the sections now run behind it. */
-  nav + section:not(.hero){padding-top:calc(var(--navh, 78px) + 34px)}
+  /* Clearance under the floating bar, since the sections now run behind it.
+     This used to read :not(.hero); the homepage hero it excluded is gone, so
+     the exception went with it. The .chero pair below is unchanged and still
+     governs all eleven photo heroes. */
+  nav + section{padding-top:calc(var(--navh, 78px) + 34px)}
   nav + section.chero .chero-copy{padding-top:12px}
-  .hero-copy{order:2;padding:34px 0 44px}
-  .hero-shot{order:1;margin:0 -22px;height:320px;align-self:auto}
-  .hero-shot::after{display:none}
-  .hero-block{margin-left:0;padding-left:16px;padding-right:22px;
-    max-width:100%;white-space:normal}
-  .hero{background:
-    radial-gradient(90% 46% at -14% 80%, rgba(103,114,89,.55) 0, rgba(103,114,89,0) 100%),
-    linear-gradient(165deg,var(--taupe-lt) 0%, var(--taupe) 60%, var(--taupe-2) 100%)}
+  /* The bleed costs more than it earns at 390px: the gutter is 22px, so the
+     strip runs a thumb's width off the edge and the words sit almost on the
+     screen edge. Pull it back onto the column and let it wrap. */
+  .chero h1 .hero-block{margin-left:0;padding:5px 22px 12px 16px;
+    max-width:100%;width:auto}
   .split,.tgrid,.detail-grid{grid-template-columns:1fr;gap:38px}
   .facts{gap:28px}
   .sec{padding:60px 0}
@@ -1164,9 +1136,6 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
   h1{font-size:clamp(2.35rem,9.6vw,3.3rem)}
   h2{font-size:clamp(2rem,8.4vw,2.8rem)}
   .hero-cta{gap:10px;margin-top:26px}
-  .hero-cta .btn{flex:1 1 100%;text-align:center}
-  .hero .wrap{padding-left:18px;padding-right:18px}
-  .hero-shot{margin:0 -18px;height:265px}
   .hero-cta .btn{flex:1 1 100%;text-align:center}
   .wrap{padding-left:18px;padding-right:18px}
   .p-grid{grid-template-columns:1fr;gap:22px}

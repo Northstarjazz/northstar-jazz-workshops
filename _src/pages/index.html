@@ -1,17 +1,23 @@
-<!-- Hero. The headline used to sit on top of this photo, whose subjects are on
-     the right, exactly where the headline ran. Darkening the photo enough to
-     read the words killed the photo; leaving it light made the words hard to
-     read. Type and photo now have a side each.
+<!-- Hero. This was a two-column split for a while: copy left on a gradient
+     field, photo right in its own card. It was the only hero on the site built
+     that way; the ten programme pages all use .chero, the same photo-under-a-
+     scrim treatment used here now. The split kept reading as two rectangles
+     meeting at a line, and the empty gradient half resisted every fix thrown at
+     it. Matching the programme pages makes the whole site open the same way and
+     deletes a second hero system from the stylesheet.
 
-     The field behind the type is a gradient rather than a flat colour. Flat
-     charcoal and flat taupe were both tried and both read as dead space; two
-     soft blooms give it depth without another photo. Mustard and olive only;
-     rose at any useful strength turns the whole field pink.
+     The one thing kept from the old hero is the strip behind the second line,
+     now mustard. It bleeds off the left edge of the page; see .chero h1
+     .hero-block in nsjw.css for why the negative margin is the gutter.
 
-     The nav above this is unchanged and still full width. -->
-<section class="hero">
+     The photo was framed for the split, so its subjects sit right of centre,
+     which happens to be where this scrim is lightest. If it ever gets replaced,
+     check object-position: 62% 38% still lands sensibly. -->
+<section class="chero">
+  <div class="chero-bg"><img src="/img/hero-trumpet-sax.jpg" alt="Two musicians playing trumpet and saxophone at North Star HQ"></div>
+  <span class="deco d1"></span>
   <div class="wrap">
-    <div class="hero-copy">
+    <div class="chero-copy">
       <h1>A jazz community<span class="hero-block">in the Twin Cities.</span></h1>
       <p class="lede">Ensembles, classes, private lessons, jam sessions and workshops — for jazz
         musicians at every level, in Minneapolis.</p>
@@ -20,10 +26,8 @@
         <a class="btn btn-ghost" href="/events">See what's coming up</a>
       </div>
     </div>
-    <div class="hero-shot">
-      <div class="hero-frame"><img src="/img/hero-trumpet-sax.jpg" alt="Two musicians playing trumpet and saxophone at North Star HQ"></div>
-    </div>
   </div>
+  <span class="deco m1"></span><span class="deco m3"></span>
 </section>
 
 <section class="band">
