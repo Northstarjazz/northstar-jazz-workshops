@@ -172,27 +172,22 @@ nav{margin-bottom:calc(-1 * var(--navh, 86px))}
    symptom. The homepage now uses .chero like everything else, so this file
    carries one hero system instead of two.
 
-   What survives from the old hero is the strip behind the second line of the
-   headline, now mustard instead of charcoal. It bleeds off the left edge of
-   the page rather than stopping at the 1180px column, which is what stops it
-   reading as a highlighter pen. .chero-copy sits inside the centred wrap, so
-   the bleed is a negative margin of exactly the gutter, with the same value
-   added back as padding so the words stay on the column.
+   The second line of the headline carried a coloured strip behind it for a
+   while: charcoal under the old hero, then mustard here. With the photo and
+   the scrim already doing the work, the strip plus the two accent bars along
+   the bottom edge added up to three coloured rectangles fighting in one view.
+   All three are gone. The line break stays, because the headline reads better
+   on two lines than wrapped.
 
    Keep .hero-cta: the mobile rules below make these buttons full-width. */
 /* The programme pages set their h1 in Poppins like every other heading. The
-   homepage headline was in BN Cringe before this change and stays there: it is
-   the one headline on the site that is a wordmark more than a heading, and the
-   mustard strip was designed around that face. Scoped by :has() rather than a
-   body class so it cannot leak onto a programme page that gains a strip. */
-.chero h1:has(.hero-block){font-family:var(--accent);font-weight:var(--accent-weight);
+   homepage headline is BN Cringe and stays there: it is the one headline on
+   the site that is a wordmark more than a heading. Scoped by :has() rather
+   than a body class so it cannot leak onto a programme page. */
+.chero h1:has(.hero-line2){font-family:var(--accent);font-weight:var(--accent-weight);
   font-size:clamp(32px,4.3vw,64px);line-height:.98;letter-spacing:-.015em;
   text-transform:uppercase}
-.chero h1 .hero-block{display:block;position:relative;width:max-content;
-  max-width:100%;margin-top:6px;
-  margin-left:calc(-1 * max(32px, calc((100vw - 1180px) / 2 + 32px)));
-  padding:6px 64px 16px max(32px, calc((100vw - 1180px) / 2 + 32px));
-  background:var(--mustard);color:var(--charcoal-d)}
+.chero h1 .hero-line2{display:block;margin-top:4px}
 .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px}
 .chero .btn-ghost{border-color:var(--taupe-lt);color:var(--taupe-lt)}
 .chero .btn-ghost:hover{background:var(--taupe-lt);color:var(--charcoal-d)}
@@ -1079,11 +1074,6 @@ h1 .red,h2 .red,h3 .red{color:var(--red)}
      governs all eleven photo heroes. */
   nav + section{padding-top:calc(var(--navh, 78px) + 34px)}
   nav + section.chero .chero-copy{padding-top:12px}
-  /* The bleed costs more than it earns at 390px: the gutter is 22px, so the
-     strip runs a thumb's width off the edge and the words sit almost on the
-     screen edge. Pull it back onto the column and let it wrap. */
-  .chero h1 .hero-block{margin-left:0;padding:5px 22px 12px 16px;
-    max-width:100%;width:auto}
   .split,.tgrid,.detail-grid{grid-template-columns:1fr;gap:38px}
   .facts{gap:28px}
   .sec{padding:60px 0}
